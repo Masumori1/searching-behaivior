@@ -1,0 +1,12 @@
+[submodule "Assets/Libraries/VGent"]
+	path = Assets/Libraries/VGent
+	url = git@github.com:haselab-net/VGent.git
+	branch = develop
+[submodule "Assets/Libraries/VGentCore"]
+	path = Assets/Libraries/VGentCore
+	url = git@github.com:haselab-net/VGentCore.git
+	branch = develop
+[submodule "Assets/Libraries/SprUnity"]
+	path = Assets/Libraries/SprUnity
+	url = http://git.haselab.net/haselab/SprUnity.git
+	branch = develop

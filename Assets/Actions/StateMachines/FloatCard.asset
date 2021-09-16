@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5441824370993915596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c224446bb7d7ddc4481f1f9ca524e07f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateMachine: {fileID: 11400000}
+  fromState: {fileID: 0}
+  toState: {fileID: 4889395605658423520}
+  time: 2.5
+  intervalMode: 0
+  timeCoefficient: 1
+  intervalNoise: 0
+  floatParam: 
+  minInterval: 0.2
+  maxInterval: 0.5
+  conditions: []
+  transitionNumber: 0
+  transitionCountSamePairs: 1
+--- !u!114 &-5263034401386393391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275c31091ebe1ee459a314a1056ab35f, type: 3}
+  m_Name: End
+  m_EditorClassIdentifier: 
+  stateMachine: {fileID: 11400000}
+  transitions: []
+  position: {x: -4, y: 228.5}
+  nodes: []
+  durationMode: 0
+  duration: 0
+  fittsA: 0.5
+  fittsB: 0
+  accuracy: 0.01
+  floatParam: 
+  durationNoise: 0
+  useSpringDamper: 1
+  spring: 1
+  damper: 1
+  applyControllers: []
+  pullbackGain: 1
+  useFace: 0
+  blend: 
+  blendv: 1
+  time: 0.3
+  interval: 0
+  posture: {fileID: 0}
+--- !u!114 &-2114181765564064249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c224446bb7d7ddc4481f1f9ca524e07f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stateMachine: {fileID: 11400000}
+  fromState: {fileID: 4889395605658423520}
+  toState: {fileID: -5263034401386393391}
+  time: 2.1
+  intervalMode: 0
+  timeCoefficient: 1
+  intervalNoise: 0
+  floatParam: 
+  minInterval: 0.2
+  maxInterval: 0.5
+  conditions: []
+  transitionNumber: 0
+  transitionCountSamePairs: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5686ab7be0f67e14c967e5824f4f13e9, type: 3}
+  m_Name: FloatCard
+  m_EditorClassIdentifier: 
+  states:
+  - {fileID: 4889395605658423520}
+  - {fileID: -5263034401386393391}
+  DefaultState: {fileID: 0}
+  entryTransitions:
+  - {fileID: -5441824370993915596}
+  entryPosition: {x: 0, y: 0}
+  exitPosition: {x: -4, y: 379}
+  priority: 0
+  backgroundModeSamePriority: 2
+  backgroundModeHigherPriority: 2
+  parameters: []
+  energy: 0
+  accuracy: 0
+  noiseCapacity: 0
+  collisionWarningLevel: 0
+  defaultSequence: []
+--- !u!114 &4889395605658423520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275c31091ebe1ee459a314a1056ab35f, type: 3}
+  m_Name: Float
+  m_EditorClassIdentifier: 
+  stateMachine: {fileID: 11400000}
+  transitions:
+  - {fileID: -2114181765564064249}
+  position: {x: -5, y: 121.5}
+  nodes:
+  - {fileID: 29340050225176766, guid: 8bc5b9e4ca9350d478953c1fb6b28074, type: 2}
+  durationMode: 0
+  duration: 2
+  fittsA: 0.5
+  fittsB: 0
+  accuracy: 0.01
+  floatParam: 
+  durationNoise: 0
+  useSpringDamper: 1
+  spring: 1
+  damper: 1
+  applyControllers: []
+  pullbackGain: 1
+  useFace: 0
+  blend: 
+  blendv: 1
+  time: 0.3
+  interval: 0
+  posture: {fileID: 0}
