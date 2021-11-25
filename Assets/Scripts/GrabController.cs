@@ -2,16 +2,13 @@
 using UnityEngine;
 using static GoalManager;
 
-public class GrabController : BaseController
+public class GrabController : AllowCollideController
 {
     private bool grabbing;
 
-    public void Awake()
+    override public void Awake()
     {
-        // 次の３行はBaseControllerのもの
-        actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
-        col = false;
-        doing = false;
+        base.Awake();
 
         grabbing = true;
     }
@@ -23,7 +20,7 @@ public class GrabController : BaseController
             action.name = "Grab" + action.target.name;
             if (base.DoAction(action) == 1)
             {
-                if (GameObject.Find(action.target.name).GetComponent<TargetObject>().Grabed())
+                if (action.target.GetComponent<TargetObject>().Grabed())
                 {
                     return 1;
                 }
@@ -33,6 +30,7 @@ public class GrabController : BaseController
         }
         else
         {
+            Debug.Log("MissGrabbing");
             action.name = "GrabMiss" + action.target.name;
             if (base.DoAction(action) == 1)
             {

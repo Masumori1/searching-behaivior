@@ -53,7 +53,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -63,8 +63,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.006986347, y: 0.040663335, z: -0.07630118}
-    rotation: {x: -0.06759374, y: -0.71362394, z: 0.06370353, w: 0.6943443}
+    position: {x: 0.007020722, y: 0.062025722, z: -0.07698351}
+    rotation: {x: 0.082904026, y: -0.7151471, z: 0.009624807, w: 0.6939733}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-6389116074518232834
@@ -256,8 +256,8 @@ MonoBehaviour:
     rotation: {x: -0.00031375693, y: -0.00040802674, z: -0.00072704203, w: 0.9999996}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.005651606, y: 0.039112743, z: -0.076301046}
-    rotation: {x: -0.080299966, y: -0.7059467, z: 0.106396034, w: 0.6956085}
+    position: {x: 0.0057260324, y: 0.050834578, z: -0.07732726}
+    rotation: {x: 0.1707325, y: -0.73908913, z: -0.029594118, w: 0.6509392}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-5065700956822460381
@@ -384,14 +384,14 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   perceptionObj: {fileID: 0}
   dummyPosRotScale:
-    position: {x: 0.16738397, y: 0.92611533, z: 0.29924726}
+    position: {x: 0.16738397, y: 0.92611533, z: 0.37242925}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   posRotScale:
-    position: {x: 0.16738397, y: 0.92611533, z: 0.29924726}
+    position: {x: 0.16738397, y: 0.92611533, z: 0.37242925}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   pos: {x: 0, y: 0, z: 0}
@@ -516,7 +516,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   boneKeyPose:
     boneId: 0
     boneIdString: 

@@ -60,7 +60,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 275c31091ebe1ee459a314a1056ab35f, type: 3}
-  m_Name: New Action State
+  m_Name: End
   m_EditorClassIdentifier: 
   stateMachine: {fileID: 11400000}
   transitions: []
@@ -94,7 +94,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 275c31091ebe1ee459a314a1056ab35f, type: 3}
-  m_Name: New Action State
+  m_Name: StandBy
   m_EditorClassIdentifier: 
   stateMachine: {fileID: 11400000}
   transitions:

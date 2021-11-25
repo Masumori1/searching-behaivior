@@ -3,19 +3,23 @@
 public class Memory : MonoBehaviour
 {
     public float confidence;
-    public float FalureReductionRate;
+    public float falureReductionRate;
     private bool touched, looked;
     private GameObject dummyObject;
+    private TactileSensor getContact;
 
     private void Start()
     {
         touched = false;
         looked = false;
         dummyObject = GameObject.Find(gameObject.name + "Dummy");
+        getContact = GameObject.Find("GoalManager").GetComponent<TactileSensor>();
     }
 
     private void FixedUpdate()
     {
+        touched = getContact.CheckRightHandCollideWith(this.gameObject);
+
         if (looked || touched)
         {
             AddConfidence();
@@ -45,21 +49,11 @@ public class Memory : MonoBehaviour
 
     public void AddConfidence()
     {
-        confidence = Mathf.Clamp(confidence + 60 * Time.deltaTime, 0, 100f);
+        confidence = Mathf.Clamp(confidence + 20 * Time.deltaTime, 0, 100f);
     }
 
     public void MinusConfidence()
     {
-        confidence = Mathf.Clamp(confidence - FalureReductionRate, 0f, 100f);
-    }
-
-    public void OnCollisionEnter ()
-    {
-        touched = true;
-    }
-
-    public void OnCollisionExit()
-    {
-        touched = false;
+        confidence = Mathf.Clamp(confidence - falureReductionRate, 0f, 100f);
     }
 }

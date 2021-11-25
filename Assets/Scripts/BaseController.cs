@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 using VGent;
 using System.Linq;
 using static GoalManager;
@@ -6,25 +7,24 @@ using static GoalManager;
 public class BaseController : MonoBehaviour
 {
     protected ActionManager actionManager;
+    protected TactileSensor tactileSensor;
 
     protected bool col;
     public bool doing;
 
-    public void Awake()
+    virtual public void Awake()
     {
         actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
+        tactileSensor = GameObject.Find("GoalManager").GetComponent<TactileSensor>();
         col = false;
         doing = false;
     }
 
     virtual public int DoAction(ActionStruct action)
     {
-        try
+        if (action.target.transform.childCount > 0)
         {
-            action.target = action.target.transform.GetChild(0).gameObject.gameObject;
-        }
-        catch
-        {
+            action.target = action.target.transform.GetChild(0).gameObject;
         }
 
         if (!doing && actionManager.CurrentActions.Where(s => s.name == action.name).Count() == 0)
@@ -43,23 +43,12 @@ public class BaseController : MonoBehaviour
         }
 
         // 何かにぶつかったら失敗
-        if (col)
+        if (tactileSensor.CheckRightHandCollide().Count > 0)
         {
             doing = false;
             return -1;
         }
 
         return 0;
-    }
-
-    public void OnCollisionEnter(Collision collision)
-    {
-        Debug.Log(col);
-        col = true;
-    }
-
-    public void OnCollisionExit(Collision collision)
-    {
-        col = false;
     }
 }

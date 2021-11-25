@@ -63,7 +63,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: -0.004782483, y: 0.03716743, z: -0.062303454}
+    position: {x: 0.15042192, y: 0.03716743, z: -0.06135705}
     rotation: {x: 0.009679562, y: -0.5434322, z: -0.014948953, w: 0.8392642}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
@@ -256,7 +256,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   boneKeyPose:
     boneId: 0
     boneIdString: 
@@ -332,14 +332,14 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   perceptionObj: {fileID: 0}
   dummyPosRotScale:
-    position: {x: 0.15967594, y: 0.9210527, z: 0.24959618}
+    position: {x: 0.024329647, y: 0.9210527, z: 0.20290333}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   posRotScale:
-    position: {x: 0.15967594, y: 0.9210527, z: 0.24959618}
+    position: {x: 0.024329647, y: 0.9210527, z: 0.20290333}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   pos: {x: 0, y: 0, z: 0}

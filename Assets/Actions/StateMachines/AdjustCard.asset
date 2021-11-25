@@ -15,7 +15,7 @@ MonoBehaviour:
   stateMachine: {fileID: 11400000}
   transitions:
   - {fileID: 7288792974224085464}
-  position: {x: -0.13646317, y: 163.13525}
+  position: {x: -4.136463, y: 164.13525}
   nodes:
   - {fileID: -3681942847582955069, guid: b590500bb6f58f64c90ac8284b70023f, type: 2}
   durationMode: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
   fromState: {fileID: 0}
   toState: {fileID: -8036803590620183653}
   time: 0
-  intervalMode: 0
+  intervalMode: 1
   timeCoefficient: 1
   intervalNoise: 0
   floatParam: 
@@ -139,7 +139,7 @@ MonoBehaviour:
   stateMachine: {fileID: 11400000}
   fromState: {fileID: -8036803590620183653}
   toState: {fileID: -2945788593883437153}
-  time: 0.7
+  time: 0.8
   intervalMode: 0
   timeCoefficient: 1
   intervalNoise: 0

@@ -7,12 +7,9 @@ public class ReachController : BaseController
     private Transform bodyTransform;
     private Transform rightHandTransform;
 
-    public void Awake()
+    override public void Awake()
     {
-        // 次の３行はBaseControllerのもの
-        actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
-        col = false;
-        doing = false;
+        base.Awake();
 
         bodyTransform = GameObject.Find("BodyPhysicsModel").transform;
         rightHandTransform = transform.parent.transform;
@@ -32,7 +29,7 @@ public class ReachController : BaseController
                 {
                     judge = base.DoAction(action);
                 }
-                else // 目的地に到達して場合
+                else // 目的地に到達した場合
                 {
                     return 1;
                 }

@@ -4,10 +4,18 @@ using static GoalManager;
 
 public class RecoveryController : BaseController
 {
-    public override int DoAction(ActionStruct action)
+    GameObject target;
+
+    public override void Awake()
+    {
+        base.Awake();
+        target = GameObject.Find("BodyPhysicsModel");
+    }
+
+    override public int DoAction(ActionStruct action)
     {
         action.name = "PullHand";
-        action.target = GameObject.Find("BodyPhysicsModel");
+        action.target = target;
         return base.DoAction(action);
     }
 }

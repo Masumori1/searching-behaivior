@@ -53,7 +53,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -63,7 +63,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.06537396, y: 1.4394045, z: 0.11560716}
+    position: {x: 0.06537396, y: 1.4394045, z: 0.11301555}
     rotation: {x: -0.42016634, y: -0.69434804, z: 0.27002245, w: 0.51810133}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   boneKeyPose:
     boneId: 0
     boneIdString: 
@@ -227,6 +227,8 @@ MonoBehaviour:
   ports:
     keys:
     - posRotScale
+    - pos
+    - rot
     values:
     - _fieldName: posRotScale
       _node: {fileID: 9149784735428063756}
@@ -240,8 +242,28 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
+    - _fieldName: pos
+      _node: {fileID: 9149784735428063756}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: rot
+      _node: {fileID: 9149784735428063756}
+      _typeQualifiedName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
   visualize: 0
   posRotScale:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: -0, y: -0, z: -0, w: 1}
     scale: {x: 1.0785494, y: 1.0785494, z: 1.0785494}
+  pos: {x: 0, y: 0, z: 0}
+  rot: {x: 0, y: 0, z: 0, w: 0}

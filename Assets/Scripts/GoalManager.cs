@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using VGent;
 
 public class GoalManager : MonoBehaviour
@@ -13,6 +14,8 @@ public class GoalManager : MonoBehaviour
         public string controller;
         public int afterFail;
 
+        public List<GameObject> allowCollide;
+
         // 目標物がない場合のコンストラクタ
         public ActionStruct(string a, string b, int c)
         {
@@ -21,6 +24,7 @@ public class GoalManager : MonoBehaviour
             destination = default;
             controller = b;
             afterFail = c;
+            allowCollide = new List<GameObject>();
         }
 
         // 目標物がある場合のコンストラクタ
@@ -31,6 +35,7 @@ public class GoalManager : MonoBehaviour
             destination = default;
             controller = c;
             afterFail = d;
+            allowCollide = new List<GameObject>();
         }
 
         // 目標物はあるがアクション名はコントローラーが決める場合
@@ -41,6 +46,7 @@ public class GoalManager : MonoBehaviour
             destination = default;
             controller = b;
             afterFail = c;
+            allowCollide = new List<GameObject>();
         }
 
         // 目標が座標の場合
@@ -51,6 +57,7 @@ public class GoalManager : MonoBehaviour
             destination = c;
             controller = d;
             afterFail = e;
+            allowCollide = new List<GameObject>();
         }
     }
 
@@ -58,6 +65,7 @@ public class GoalManager : MonoBehaviour
 
     public GameObject attentionTarget;
     public GameObject table;
+    public GameObject tableOverThere;
     public GameObject target;
     public GameObject floatTarget;
     public GameObject body;
@@ -76,11 +84,20 @@ public class GoalManager : MonoBehaviour
 
         actionStruct = new ActionStruct[6];
         actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
-        actionStruct[1] = new ActionStruct("UpHand", body, 0.6f, "ReachController", 1);
-        actionStruct[2] = new ActionStruct("AdjustCard", target, "BodyController", 2);
+        actionStruct[1] = new ActionStruct("UpHand", body, 0.9f, "ReachController", 1);
+        actionStruct[2] = new ActionStruct("AdjustCard", target, "AllowCollideController", 2);
         actionStruct[3] = new ActionStruct(target, "GrabController", 2);
-        actionStruct[4] = new ActionStruct("DragCard", floatTarget, "BodyController", 4);
-        actionStruct[5] = new ActionStruct("FloatCard", floatTarget, "BodyController", 3);
+        actionStruct[3].allowCollide.Add(table);
+        actionStruct[3].allowCollide.Add(tableOverThere);
+        actionStruct[3].allowCollide.Add(target);
+        actionStruct[4] = new ActionStruct("DragCard", table, "AllowCollideController", 4);
+        actionStruct[4].allowCollide.Add(table);
+        actionStruct[4].allowCollide.Add(tableOverThere);
+        actionStruct[4].allowCollide.Add(target);
+        actionStruct[5] = new ActionStruct("FloatCard", floatTarget, "AllowCollideController", 2);
+        actionStruct[5].allowCollide.Add(table);
+        actionStruct[5].allowCollide.Add(tableOverThere);
+        actionStruct[5].allowCollide.Add(target);
 
         actionNum = 0;
         judge = 1;
@@ -102,7 +119,7 @@ public class GoalManager : MonoBehaviour
                 {
                     controllerObject.AddComponent<RecoveryController>();
                 }
-                controllerObject.GetComponent<RecoveryController>().DoAction(actionStruct[actionNum]);
+                controllerObject.GetComponent<RecoveryController>().DoAction(new ActionStruct());
                 lookController.target = actionStruct[actionNum].target.transform.GetChild(0).GetComponent<MentalObject>();
                 return;
             }
@@ -115,17 +132,6 @@ public class GoalManager : MonoBehaviour
         {
             lookController.target = attentionTarget.GetComponent<MentalObject>();
         }
-
-        // デバッグ用
-        if (actionStruct[actionNum].name != null)
-        {
-            Debug.Log(actionNum + actionStruct[actionNum].name);
-        }
-        else
-        {
-            Debug.Log(actionNum);
-        }
-
 
         if (controllerObject.GetComponent<BaseController>() == null)
         {
@@ -140,17 +146,34 @@ public class GoalManager : MonoBehaviour
                 case "GrabController":
                     judge = controllerObject.AddComponent<GrabController>().DoAction(actionStruct[actionNum]);
                     break;
+                case "AllowCollideController":
+                    judge = controllerObject.AddComponent<AllowCollideController>().DoAction(actionStruct[actionNum]);
+                    break;
+                default:
+                    judge = -1;
+                    break;
+
             }
         }
         else
         {
             judge = controllerObject.GetComponent<BaseController>().DoAction(actionStruct[actionNum]);
         }
-        NextMove(judge);
+        JudgeNextMove(judge);
     }
 
-    private void NextMove(int judge)
+    private void JudgeNextMove(int judge)
     {
+        // デバッグ用
+        /*if (actionStruct[actionNum].name != null)
+        {
+            Debug.Log(actionNum + actionStruct[actionNum].name + ", Judge : " + judge);
+        }
+        else
+        {
+            Debug.Log(actionNum + ", Judge : " + judge);
+        }*/
+
         // 動作が終了したらコントローラを壊す
         if (judge != 0)
         {
@@ -173,7 +196,6 @@ public class GoalManager : MonoBehaviour
             {
                 actionStruct[actionNum].target.GetComponent<Memory>().MinusConfidence();
             }
-
             actionNum = actionStruct[actionNum].afterFail;
         }
     }

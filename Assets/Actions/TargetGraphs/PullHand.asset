@@ -53,7 +53,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -63,8 +63,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.15447152, y: 0.9410238, z: 0.11319497}
-    rotation: {x: -0.41035277, y: -0.4915806, z: 0.17615925, w: 0.74761426}
+    position: {x: 0.15447152, y: 0.9410238, z: 0.081402905}
+    rotation: {x: -0.38769323, y: -0.5096419, z: 0.1421564, w: 0.7548183}
     scale: {x: 0.9271713, y: 0.9271713, z: 0.9271713}
   saveWorldPose: 0
 --- !u!114 &11400000
@@ -184,7 +184,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   boneKeyPose:
     boneId: 0
     boneIdString: 
@@ -227,6 +227,8 @@ MonoBehaviour:
   ports:
     keys:
     - posRotScale
+    - pos
+    - rot
     values:
     - _fieldName: posRotScale
       _node: {fileID: 7086175140245472006}
@@ -240,8 +242,28 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
+    - _fieldName: pos
+      _node: {fileID: 7086175140245472006}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: rot
+      _node: {fileID: 7086175140245472006}
+      _typeQualifiedName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
   visualize: 1
   posRotScale:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: -0, y: -0, z: -0, w: 1}
     scale: {x: 1.0785494, y: 1.0785494, z: 1.0785494}
+  pos: {x: 0, y: 0, z: 0}
+  rot: {x: 0, y: 0, z: 0, w: 0}
