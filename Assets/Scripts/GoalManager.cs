@@ -73,6 +73,7 @@ public class GoalManager : MonoBehaviour
     [SerializeField] private GameObject controllerObject;   // RightHandCollider
 
     private LookController lookController;
+    private TactileSensor tactileSensor;
 
     private int actionNum;
     public float minConfidence;
@@ -80,12 +81,13 @@ public class GoalManager : MonoBehaviour
 
     void Start()
     {
-        lookController = GameObject.Find("BodyPhysicsModel").GetComponent<LookController>();
-
+/*
         actionStruct = new ActionStruct[6];
         actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
         actionStruct[1] = new ActionStruct("UpHand", body, 0.9f, "ReachController", 1);
         actionStruct[2] = new ActionStruct("AdjustCard", target, "AllowCollideController", 2);
+        actionStruct[2].allowCollide.Add(table);
+        actionStruct[2].allowCollide.Add(target);
         actionStruct[3] = new ActionStruct(target, "GrabController", 2);
         actionStruct[3].allowCollide.Add(table);
         actionStruct[3].allowCollide.Add(tableOverThere);
@@ -98,9 +100,44 @@ public class GoalManager : MonoBehaviour
         actionStruct[5].allowCollide.Add(table);
         actionStruct[5].allowCollide.Add(tableOverThere);
         actionStruct[5].allowCollide.Add(target);
+/*
+        actionStruct = new ActionStruct[5];
+        actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
+        actionStruct[1] = new ActionStruct("AdjustCard", target, "AllowCollideController", 1);
+        actionStruct[2] = new ActionStruct(target, "GrabController", 1);
+        actionStruct[2].allowCollide.Add(table);
+        actionStruct[2].allowCollide.Add(tableOverThere);
+        actionStruct[2].allowCollide.Add(target);
+        actionStruct[3] = new ActionStruct("DragCard", table, "AllowCollideController", 3);
+        actionStruct[3].allowCollide.Add(table);
+        actionStruct[3].allowCollide.Add(tableOverThere);
+        actionStruct[3].allowCollide.Add(target);
+        actionStruct[4] = new ActionStruct("FloatCard", floatTarget, "AllowCollideController", 1);
+        actionStruct[4].allowCollide.Add(table);
+        actionStruct[4].allowCollide.Add(tableOverThere);
+        actionStruct[4].allowCollide.Add(target);
+*/
+        actionStruct = new ActionStruct[5];
+        actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
+        actionStruct[1] = new ActionStruct("UpHand", body, 0.9f, "ReachController", 1);
+        actionStruct[2] = new ActionStruct("AdjustTeacup", target, "AllowCollideController", 2);
+        actionStruct[2].allowCollide.Add(target);
+        actionStruct[2].allowCollide.Add(table);
+        actionStruct[2].allowCollide.Add(tableOverThere);
+        actionStruct[3] = new ActionStruct(target, "GrabController", 2);
+        actionStruct[3].allowCollide.Add(table);
+        actionStruct[3].allowCollide.Add(tableOverThere);
+        actionStruct[3].allowCollide.Add(target);
+        actionStruct[4] = new ActionStruct("FloatTeacup", floatTarget, "AllowCollideController", 2);
+        actionStruct[4].allowCollide.Add(table);
+        actionStruct[4].allowCollide.Add(tableOverThere);
+        actionStruct[4].allowCollide.Add(target);
 
         actionNum = 0;
         judge = 1;
+        
+        lookController = GameObject.Find("BodyPhysicsModel").GetComponent<LookController>();
+        tactileSensor = this.GetComponent<TactileSensor>();
     }
 
     void Update()
@@ -165,14 +202,14 @@ public class GoalManager : MonoBehaviour
     private void JudgeNextMove(int judge)
     {
         // デバッグ用
-        /*if (actionStruct[actionNum].name != null)
+        if (actionStruct[actionNum].name != null)
         {
             Debug.Log(actionNum + actionStruct[actionNum].name + ", Judge : " + judge);
         }
         else
         {
             Debug.Log(actionNum + ", Judge : " + judge);
-        }*/
+        }
 
         // 動作が終了したらコントローラを壊す
         if (judge != 0)
@@ -191,12 +228,27 @@ public class GoalManager : MonoBehaviour
         }
         else if (judge == -1)   // 失敗
         {
-            // actionごとに注意するオブジェクトがあればその自信を下げる
-            if (actionStruct[actionNum].target.GetComponent<Memory>() != null)
-            {
-                actionStruct[actionNum].target.GetComponent<Memory>().MinusConfidence();
-            }
+            // 行動の基準の記憶の信頼度も下げる
+            actionStruct[actionNum].target.GetComponent<Memory>()?.MinusConfidence();
+            // ぶつかったらダメなのにぶつかった物の記憶の信頼度を下げる
+            FindNotAllowedCollisionAndMinusConfidence();
             actionNum = actionStruct[actionNum].afterFail;
         }
     }
+
+    void FindNotAllowedCollisionAndMinusConfidence ()
+    {
+        List<GameObject> collisions = tactileSensor.CheckRightHandCollide();
+        foreach (GameObject collision in collisions)
+        {
+            if (actionStruct[actionNum].allowCollide.IndexOf(collision) < 0)
+            {
+                if (collision.GetComponent<Memory>() != null)
+                {
+                    collision.GetComponent<Memory>().MinusConfidence();
+                }
+            }
+        }
+    }
 }
+

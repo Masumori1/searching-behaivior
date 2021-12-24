@@ -15,18 +15,9 @@ public class AllowCollideController : BaseController
 
         if (judge == -1)
         {
-            if (action.name != null)
-            {
-                Debug.Log(action.name + ", Judge : " + judge);
-            }
-            else
-            {
-                Debug.Log(", Judge : " + judge);
-            }
             List<GameObject> collisions = tactileSensor.CheckRightHandCollide();
             foreach (GameObject collision in collisions)
             {
-                Debug.Log(collision.name);
                 if (action.allowCollide.IndexOf(collision) >= 0)
                 {
                     Debug.Log(collision.name);
@@ -35,6 +26,7 @@ public class AllowCollideController : BaseController
                 }
                 else
                 {
+                    Debug.Log(collision.name);
                     judge = -1;
                     doing = false;
                     break;

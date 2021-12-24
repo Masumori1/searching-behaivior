@@ -53,11 +53,11 @@ MonoBehaviour:
   visualize: 1
   perceptionObj: {fileID: 0}
   dummyPosRotScale:
-    position: {x: 0.20260343, y: 0.91202736, z: 0.29751244}
+    position: {x: 0.2511139, y: 0.91202736, z: 0.30509534}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   posRotScale:
-    position: {x: 0.20260343, y: 0.91202736, z: 0.29751244}
+    position: {x: 0.2511139, y: 0.91202736, z: 0.30509534}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   pos: {x: 0, y: 0, z: 0}
@@ -269,7 +269,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0.000109393, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.016616223, y: 0.122617245, z: -0.07776722}
+    position: {x: 0.027719289, y: 0.13469195, z: -0.07246019}
     rotation: {x: -0.66909266, y: -0.34666952, z: -0.27618918, w: 0.5965358}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0

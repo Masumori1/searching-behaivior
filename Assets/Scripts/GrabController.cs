@@ -18,6 +18,7 @@ public class GrabController : AllowCollideController
         if (grabbing)
         {
             action.name = "Grab" + action.target.name;
+            Debug.Log(action.name);
             if (base.DoAction(action) == 1)
             {
                 if (action.target.GetComponent<TargetObject>().Grabed())

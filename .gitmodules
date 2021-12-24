@@ -8,5 +8,5 @@
 	branch = develop
 [submodule "Assets/Libraries/SprUnity"]
 	path = Assets/Libraries/SprUnity
-	url = http://git.haselab.net/haselab/SprUnity.git
+	url = https://github.com/Springhead/SprUnity.git
 	branch = develop
