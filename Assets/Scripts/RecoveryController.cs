@@ -4,7 +4,7 @@ using static GoalManager;
 
 public class RecoveryController : BaseController
 {
-    GameObject target;
+    public GameObject target;
 
     public override void Awake()
     {

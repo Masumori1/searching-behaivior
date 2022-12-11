@@ -106,7 +106,7 @@ MonoBehaviour:
   - {fileID: 103426950253302059}
   position: {x: -4, y: 101}
   nodes:
-  - {fileID: -6389116074518232834, guid: 1760e2bff228e9548bcd388bc5fe1b7c, type: 2}
+  - {fileID: -6389116074518232834, guid: b3e71c87365425749888d826bb571f25, type: 2}
   durationMode: 0
   duration: 0.3
   fittsA: 0.5
@@ -192,7 +192,7 @@ MonoBehaviour:
   - {fileID: 5567094131644007595}
   position: {x: -4, y: 229}
   nodes:
-  - {fileID: 2832832414931584953, guid: 1760e2bff228e9548bcd388bc5fe1b7c, type: 2}
+  - {fileID: 2832832414931584953, guid: b3e71c87365425749888d826bb571f25, type: 2}
   durationMode: 0
   duration: 0.3
   fittsA: 0.5

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 using SprUnity;
 using SprCs;
 
@@ -23,7 +24,7 @@ public class TargetObject : MonoBehaviour
 
     public bool Grabed()
     {
-        if (Vector3.Distance(handleTransform.position, rightHandTransform.position) > 0.1f)
+        if (Vector3.Distance(handleTransform.position, rightHandTransform.position) > 0.5f)
         {
             Debug.Log(Vector3.Distance(handleTransform.position, rightHandTransform.position));
             return false;

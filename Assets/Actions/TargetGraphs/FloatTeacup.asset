@@ -90,7 +90,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b2328e59ccc5a44a94a50152db978ff, type: 3}
-  m_Name: Action Target Output
+  m_Name: FloatTeacup
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
   position: {x: 584, y: -56}

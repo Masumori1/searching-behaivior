@@ -1,43 +1,38 @@
-﻿using VGent;
-using UnityEngine;
-using static GoalManager;
+﻿using UnityEngine;
+using System.Collections.Generic;
 
-public class GrabController : AllowCollideController
+public class GrabController : MonoBehaviour
 {
-    private bool grabbing;
+    [SerializeField]
+    private List<TargetObject> grabObjects;
 
-    override public void Awake()
+    // 目標達成したか失敗を返す関数
+    public void MoveTowardGoal (bool grab, TargetObject target)
     {
-        base.Awake();
-
-        grabbing = true;
+        if (grab == ReplyIfGrab(target))    // すでに目標を達成している場合
+        {
+            // 次に進む
+        }
+        else            // 目標未達成の場合
+        {
+            // それぞれの動作を指示する
+            
+        }
     }
 
-    override public int DoAction(ActionStruct action)
+    // 掴んでいるかを返す関数
+    private bool ReplyIfGrab (TargetObject target)
     {
-        if (grabbing)
-        {
-            action.name = "Grab" + action.target.name;
-            Debug.Log(action.name);
-            if (base.DoAction(action) == 1)
-            {
-                if (action.target.GetComponent<TargetObject>().Grabed())
-                {
-                    return 1;
-                }
+        return grabObjects.Contains(target);
+    }
 
-                grabbing = false;
-            }
-        }
-        else
-        {
-            Debug.Log("MissGrabbing");
-            action.name = "GrabMiss" + action.target.name;
-            if (base.DoAction(action) == 1)
-            {
-                return -1;
-            }
-        }
-        return 0;
+    public void Add(TargetObject target)
+    {
+        grabObjects.Add(target);
+    }
+
+    public void Remove(TargetObject target)
+    {
+        grabObjects.Remove(target);
     }
 }

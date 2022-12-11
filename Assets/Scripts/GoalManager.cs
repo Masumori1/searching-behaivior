@@ -82,8 +82,9 @@ public class GoalManager : MonoBehaviour
     void Start()
     {
 /*
+        // カードを引きずって持ち上げる
         actionStruct = new ActionStruct[6];
-        actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
+        actionStruct[0] = new ActionStruct("StandBy", body, "BodyController", 0);
         actionStruct[1] = new ActionStruct("UpHand", body, 0.9f, "ReachController", 1);
         actionStruct[2] = new ActionStruct("AdjustCard", target, "AllowCollideController", 2);
         actionStruct[2].allowCollide.Add(table);
@@ -100,39 +101,44 @@ public class GoalManager : MonoBehaviour
         actionStruct[5].allowCollide.Add(table);
         actionStruct[5].allowCollide.Add(tableOverThere);
         actionStruct[5].allowCollide.Add(target);
-/*
+*/
+        // カードを持ち上げる
         actionStruct = new ActionStruct[5];
         actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
-        actionStruct[1] = new ActionStruct("AdjustCard", target, "AllowCollideController", 1);
-        actionStruct[2] = new ActionStruct(target, "GrabController", 1);
-        actionStruct[2].allowCollide.Add(table);
-        actionStruct[2].allowCollide.Add(tableOverThere);
-        actionStruct[2].allowCollide.Add(target);
-        actionStruct[3] = new ActionStruct("DragCard", table, "AllowCollideController", 3);
+        actionStruct[1] = new ActionStruct("UpHand", body, 0.75f, "ReachController", 1);
+        actionStruct[2] = new ActionStruct("AdjustCard", target, "AllowCollideController", 2);
+        actionStruct[3] = new ActionStruct(target, "GrabController", 2);
         actionStruct[3].allowCollide.Add(table);
         actionStruct[3].allowCollide.Add(tableOverThere);
         actionStruct[3].allowCollide.Add(target);
-        actionStruct[4] = new ActionStruct("FloatCard", floatTarget, "AllowCollideController", 1);
+        actionStruct[4] = new ActionStruct("FloatCard", floatTarget, "AllowCollideController", 2);
         actionStruct[4].allowCollide.Add(table);
         actionStruct[4].allowCollide.Add(tableOverThere);
         actionStruct[4].allowCollide.Add(target);
-*/
+/*
+        // カップを掴んで持ち上げる
         actionStruct = new ActionStruct[5];
         actionStruct[0] = new ActionStruct("StandBy",body, "BodyController", 0);
-        actionStruct[1] = new ActionStruct("UpHand", body, 0.9f, "ReachController", 1);
+        actionStruct[1] = new ActionStruct("UpHand", body, 0.85f, "ReachController", 1);
         actionStruct[2] = new ActionStruct("AdjustTeacup", target, "AllowCollideController", 2);
         actionStruct[2].allowCollide.Add(target);
         actionStruct[2].allowCollide.Add(table);
         actionStruct[2].allowCollide.Add(tableOverThere);
         actionStruct[3] = new ActionStruct(target, "GrabController", 2);
+        actionStruct[3].allowCollide.Add(target);
         actionStruct[3].allowCollide.Add(table);
         actionStruct[3].allowCollide.Add(tableOverThere);
-        actionStruct[3].allowCollide.Add(target);
         actionStruct[4] = new ActionStruct("FloatTeacup", floatTarget, "AllowCollideController", 2);
+        actionStruct[4].allowCollide.Add(target);
         actionStruct[4].allowCollide.Add(table);
         actionStruct[4].allowCollide.Add(tableOverThere);
-        actionStruct[4].allowCollide.Add(target);
 
+        // 棚に手を伸ばす
+        actionStruct = new ActionStruct[2];
+        actionStruct[0] = new ActionStruct("StandBy", body, "BodyController", 0);
+        actionStruct[1] = new ActionStruct("AdjustShelf", target, "BodyController", 1);
+        actionStruct[1].allowCollide.Add(target);
+*/
         actionNum = 0;
         judge = 1;
         
@@ -179,9 +185,6 @@ public class GoalManager : MonoBehaviour
                     break;
                 case "ReachController":
                     judge = controllerObject.AddComponent<ReachController>().DoAction(actionStruct[actionNum]);
-                    break;
-                case "GrabController":
-                    judge = controllerObject.AddComponent<GrabController>().DoAction(actionStruct[actionNum]);
                     break;
                 case "AllowCollideController":
                     judge = controllerObject.AddComponent<AllowCollideController>().DoAction(actionStruct[actionNum]);
@@ -246,9 +249,12 @@ public class GoalManager : MonoBehaviour
                 if (collision.GetComponent<Memory>() != null)
                 {
                     collision.GetComponent<Memory>().MinusConfidence();
+                    controllerObject.AddComponent<RecoveryController>();
+                    controllerObject.GetComponent<RecoveryController>().DoAction(new ActionStruct());
+                    ActionStruct recoveryAction = new ActionStruct(collision, "BodyController", actionNum);
+                    lookController.target = recoveryAction.target.transform.GetChild(0).GetComponent<MentalObject>();
                 }
             }
         }
     }
 }
-

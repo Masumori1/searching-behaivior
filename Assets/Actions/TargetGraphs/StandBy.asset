@@ -296,6 +296,8 @@ MonoBehaviour:
   ports:
     keys:
     - posRotScale
+    - pos
+    - rot
     values:
     - _fieldName: posRotScale
       _node: {fileID: 4855302898408383350}
@@ -312,11 +314,31 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
+    - _fieldName: pos
+      _node: {fileID: 4855302898408383350}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: rot
+      _node: {fileID: 4855302898408383350}
+      _typeQualifiedName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
   visualize: 1
   posRotScale:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: -0, y: -0, z: -0, w: 1}
     scale: {x: 1.0785494, y: 1.0785494, z: 1.0785494}
+  pos: {x: 0, y: 0, z: 0}
+  rot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &6508166602943087256
 MonoBehaviour:
   m_ObjectHideFlags: 0

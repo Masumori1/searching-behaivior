@@ -36,7 +36,6 @@ public class TactileSensor : MonoBehaviour
         PHSceneIf phScene = rightHand.phScene;
         List<GameObject> tempList = new List<GameObject>();
 
-        int count = 0;
         for (int i = 0; i < phScene.NContacts(); i++)
         {
             PHContactPointIf contactPoint = phScene.GetContact(i);
