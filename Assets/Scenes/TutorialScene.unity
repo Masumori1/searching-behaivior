@@ -367,6 +367,7 @@ MonoBehaviour:
       mu: 0.35
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -1579,6 +1580,7 @@ MonoBehaviour:
       mu: 0.35
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -2759,6 +2761,7 @@ MonoBehaviour:
       mu: 0.35
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -2933,6 +2936,7 @@ MonoBehaviour:
       mu: 0.35
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -6767,8 +6771,9 @@ GameObject:
   - component: {fileID: 2136085257}
   - component: {fileID: 2136085258}
   - component: {fileID: 2136085259}
-  - component: {fileID: 2136085260}
   - component: {fileID: 2136085261}
+  - component: {fileID: 2136085260}
+  - component: {fileID: 2136085262}
   m_Layer: 0
   m_Name: GoalManager
   m_TagString: Untagged
@@ -6844,22 +6849,23 @@ MonoBehaviour:
   resetValuesOnRestart: 0
   externalBehavior: {fileID: 0}
   mBehaviorSource:
-    behaviorName: Behavior
+    behaviorName: Drink
     behaviorDescription: 
     mTaskData:
       types: []
       parentIndex: 
       startIndex: 
       variableStartIndex: 
-      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(299.089844,-71.73184)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-2.74138451,135.176773)"},"ID":1,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(-280,150)"},"ID":2,"Name":"GrabTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-242.439056,150)"},"ID":3,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBase[]nodes":[0,1],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoReach","NodeData":{"Offset":"(-98.79521,157.878967)"},"ID":4,"Name":"UpHandToTeacup","Instant":true,"Singledestination":0.5,"ActionTargetOutputNodeBase[]nodes":[2],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(28.572998,151.031235)"},"ID":5,"Name":"ReachTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[3],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(141.979721,147.384354)"},"ID":6,"Name":"GrabTeacup","Instant":true,"BooleanwantToGrab":true,"TargetObjecttarget":4,"ActionTargetOutputNodeBasegrabAction":5,"ActionTargetOutputNodeBasereleaseAction":6,"ActionTargetOutputNodeBase[]nodes":[],"Singlespeed":0.1,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(253.785034,147.171692)"},"ID":7,"Name":"FloatTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[7],"Singlespeed":0.1,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(119.48716,135.897308)"},"ID":8,"Name":"Drink","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-26.9278831,150)"},"ID":9,"Name":"ReachMouth","Instant":true,"ActionTargetOutputNodeBase[]nodes":[8,9],"Singlespeed":0.2,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(80.07475,150)"},"ID":10,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBase[]nodes":[10,11],"Singlespeed":0.05,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(200.280609,146.101471)"},"ID":11,"Name":"ReleaseMouth","Instant":true,"ActionTargetOutputNodeBase[]nodes":[12,13],"Singlespeed":0.1,"SinglestartTime":1,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(441.640167,137.62)"},"ID":12,"Name":"ReleaseTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-7.692566,146.035492)"},"ID":13,"Name":"PutTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[14],"Singlespeed":0.15,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(114.219315,160)"},"ID":14,"Name":"ReleaseTeacup","Instant":true,"BooleanwantToGrab":false,"TargetObjecttarget":15,"ActionTargetOutputNodeBasereleaseAction":16,"ActionTargetOutputNodeBase[]nodes":[],"Singlespeed":0.01,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(689.7509,135.385437)"},"ID":15,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-14.7581787,148.52179)"},"ID":16,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBase[]nodes":[17],"Singlespeed":0.3,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.066772,148.2529)"},"ID":17,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBase[]nodes":[18,19],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]}]}}'
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(299.089844,-71.73184)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.GameManagerTest","NodeData":{"Offset":"(-4.57763672E-05,140)"},"ID":1,"Name":"Game
+        Manager Test","Instant":true,"Int32currentChildIndexTest":0,"BooleanchangeCurrentChildIndex":false,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(-526.154968,150.000031)"},"ID":2,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-10.1441231,133.181549)"},"ID":3,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBase[]nodes":[0,1],"Singlespeed":0.4,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(-280,150)"},"ID":4,"Name":"GrabTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoReach","NodeData":{"Offset":"(-98.79521,141.7195)"},"ID":5,"Name":"UpHandToTeacup","Instant":true,"Singledestination":0.9,"ActionTargetOutputNodeBase[]nodes":[2],"Singlespeed":0.4,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(28.572998,151.031235)"},"ID":6,"Name":"ReachTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[3],"Singlespeed":0.4,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(141.979721,147.384354)"},"ID":7,"Name":"GrabTeacup","Instant":true,"BooleanwantToGrab":true,"TargetObjecttarget":4,"ActionTargetOutputNodeBasegrabAction":5,"ActionTargetOutputNodeBasereleaseAction":6,"ActionTargetOutputNodeBase[]nodes":[],"Singlespeed":0.03,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(253.785034,147.171692)"},"ID":8,"Name":"FloatTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[7],"Singlespeed":0.1,"SinglestartTime":0.3,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(120,140)"},"ID":9,"Name":"Drink","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-26.9278831,150)"},"ID":10,"Name":"ReachMouth","Instant":true,"ActionTargetOutputNodeBase[]nodes":[8,9],"Singlespeed":0.2,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(80.07475,150)"},"ID":11,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBase[]nodes":[10,11],"Singlespeed":0.05,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(200.280609,146.101471)"},"ID":12,"Name":"ReleaseMouth","Instant":true,"ActionTargetOutputNodeBase[]nodes":[12,13],"Singlespeed":0.1,"SinglestartTime":1,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(440,140)"},"ID":13,"Name":"ReleaseTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-7.692566,146.035492)"},"ID":14,"Name":"PutTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[14],"Singlespeed":0.15,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(114.219315,160)"},"ID":15,"Name":"ReleaseTeacup","Instant":true,"BooleanwantToGrab":false,"TargetObjecttarget":15,"ActionTargetOutputNodeBasereleaseAction":16,"ActionTargetOutputNodeBase[]nodes":[],"Singlespeed":0.01,"SinglestartTime":0.1,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(690,140)"},"ID":16,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-14.7581787,148.52179)"},"ID":17,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBase[]nodes":[17],"Singlespeed":0.3,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.066772,148.2529)"},"ID":18,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBase[]nodes":[18,19],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]}]}}'
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
         startIndex: 
         dataPosition: 
         unityObjects:
-        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
         - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
         - {fileID: 870145174417770181, guid: ef79727fd475a1549bf64ba4c8a004bb, type: 2}
         - {fileID: -3681942847582955069, guid: 0824c79d64acc5244ba4da30a7f69690, type: 2}
         - {fileID: 689224722}
@@ -6896,6 +6902,67 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   grabObjects: []
+--- !u!114 &2136085262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136085256}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d7b55c7ecdb49a4a89fa5e6f9022861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startWhenEnabled: 1
+  asynchronousLoad: 0
+  pauseWhenDisabled: 0
+  restartWhenComplete: 0
+  logTaskChanges: 0
+  group: 0
+  resetValuesOnRestart: 0
+  externalBehavior: {fileID: 0}
+  mBehaviorSource:
+    behaviorName: GrabCard
+    behaviorDescription: 
+    mTaskData:
+      types: []
+      parentIndex: 
+      startIndex: 
+      variableStartIndex: 
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(299.089844,-71.73184)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.GameManagerTest","NodeData":{"Offset":"(-4.57763672E-05,140)"},"ID":1,"Name":"Game
+        Manager Test","Instant":true,"Int32currentChildIndexTest":0,"BooleanchangeCurrentChildIndex":false,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(-526.154968,150.000031)"},"ID":2,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-14.7923908,139.8793)"},"ID":3,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBase[]nodes":[0,1],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(-280,150)"},"ID":4,"Name":"GrabTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoReach","NodeData":{"Offset":"(-98.79521,157.878967)"},"ID":5,"Name":"UpHandToTeacup","Instant":true,"Singledestination":0.5,"ActionTargetOutputNodeBase[]nodes":[2],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(28.572998,151.031235)"},"ID":6,"Name":"ReachCard","Instant":true,"ActionTargetOutputNodeBase[]nodes":[3],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(141.979721,147.384354)"},"ID":7,"Name":"GrabCard","Instant":true,"BooleanwantToGrab":true,"TargetObjecttarget":4,"ActionTargetOutputNodeBasegrabAction":5,"ActionTargetOutputNodeBasereleaseAction":6,"ActionTargetOutputNodeBase[]nodes":[],"Singlespeed":0.1,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(253.785034,147.171692)"},"ID":8,"Name":"FloatCard","Instant":true,"ActionTargetOutputNodeBase[]nodes":[7],"Singlespeed":0.1,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(120,140)"},"ID":9,"Name":"Control","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-26.9278831,150)"},"ID":10,"Name":"ReachMouth","Instant":true,"ActionTargetOutputNodeBase[]nodes":[8,9],"Singlespeed":0.2,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(80.07475,150)"},"ID":11,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBase[]nodes":[10,11],"Singlespeed":0.05,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(200.280609,146.101471)"},"ID":12,"Name":"ReleaseMouth","Instant":true,"ActionTargetOutputNodeBase[]nodes":[12,13],"Singlespeed":0.1,"SinglestartTime":1,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(440,140)"},"ID":13,"Name":"ReleaseCard","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-7.692566,146.035492)"},"ID":14,"Name":"PutTeacup","Instant":true,"ActionTargetOutputNodeBase[]nodes":[14],"Singlespeed":0.15,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(114.219315,160)"},"ID":15,"Name":"ReleaseTeacup","Instant":true,"BooleanwantToGrab":false,"TargetObjecttarget":15,"ActionTargetOutputNodeBasereleaseAction":16,"ActionTargetOutputNodeBase[]nodes":[],"Singlespeed":0.01,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence2","NodeData":{"Offset":"(690,140)"},"ID":16,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-14.7581787,148.52179)"},"ID":17,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBase[]nodes":[17],"Singlespeed":0.3,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.066772,148.2529)"},"ID":18,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBase[]nodes":[18,19],"Singlespeed":0.5,"SinglestartTime":0,"START_REFERENCEstartReference":"PRE_END"}]}]}}'
+      fieldSerializationData:
+        typeName: []
+        fieldNameHash: 
+        startIndex: 
+        dataPosition: 
+        unityObjects:
+        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 870145174417770181, guid: ef79727fd475a1549bf64ba4c8a004bb, type: 2}
+        - {fileID: -3681942847582955069, guid: b590500bb6f58f64c90ac8284b70023f, type: 2}
+        - {fileID: 689224722}
+        - {fileID: 6117088142486399356, guid: 32fd74cb32426004ba6de683062bd03c, type: 2}
+        - {fileID: -6389116074518232834, guid: 2e66dc01ea631d741b5b68fa61a986ca, type: 2}
+        - {fileID: 29340050225176766, guid: 8bc5b9e4ca9350d478953c1fb6b28074, type: 2}
+        - {fileID: -5954515512334988839, guid: 3d6398631440d2d47b3598328e272826, type: 2}
+        - {fileID: -8947111769280264586, guid: 3d6398631440d2d47b3598328e272826, type: 2}
+        - {fileID: -6808921318798858529, guid: 3d6398631440d2d47b3598328e272826, type: 2}
+        - {fileID: 2465665509062908943, guid: 3d6398631440d2d47b3598328e272826, type: 2}
+        - {fileID: -8947111769280264586, guid: 3d6398631440d2d47b3598328e272826, type: 2}
+        - {fileID: -5954515512334988839, guid: 3d6398631440d2d47b3598328e272826, type: 2}
+        - {fileID: -3062453975832088456, guid: c294080901f392f4c8af2b33488ca7f3, type: 2}
+        - {fileID: 689224722}
+        - {fileID: -6389116074518232834, guid: 2e66dc01ea631d741b5b68fa61a986ca, type: 2}
+        - {fileID: 1155974799678971312, guid: 7784eb9c16c4a2740bb06819551e300b, type: 2}
+        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        byteData: 
+        byteDataArray: 
+      Version: 1.6.7
+  gizmoViewMode: 2
+  showBehaviorDesignerGizmo: 1
 --- !u!4 &56314144975581465
 Transform:
   m_ObjectHideFlags: 0
@@ -8168,6 +8235,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -8671,6 +8739,7 @@ MonoBehaviour:
       mu: 0.35
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -10060,6 +10129,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -10529,6 +10599,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -12139,6 +12210,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -12461,6 +12533,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -12817,6 +12890,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -13274,6 +13348,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -13339,6 +13414,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -14549,6 +14625,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -14900,6 +14977,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -15248,6 +15326,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -15570,6 +15649,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -16149,6 +16229,7 @@ MonoBehaviour:
       mu: 0.1
       mu0: 0.1
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -16201,6 +16282,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -17120,6 +17202,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -17855,6 +17938,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -18416,6 +18500,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -18468,6 +18553,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5
@@ -18919,6 +19005,7 @@ MonoBehaviour:
       mu: 0.3
       mu0: 0.5
       e: 0.4
+      rotationFriction: 0.001
       spring: 0
       damper: 0
       reflexSpring: 5

@@ -40,7 +40,7 @@ MonoBehaviour:
   stateMachine: {fileID: 11400000}
   transitions:
   - {fileID: 3556593756647659243}
-  position: {x: -263, y: -7}
+  position: {x: -164, y: -8}
   nodes:
   - {fileID: 1967820563109460150, guid: ef79727fd475a1549bf64ba4c8a004bb, type: 2}
   durationMode: 0
