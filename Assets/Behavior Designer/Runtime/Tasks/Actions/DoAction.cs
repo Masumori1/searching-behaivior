@@ -5,7 +5,7 @@ using SimpleStateMachine;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
-    public class DoAction : Action
+    public class DoAction : Action, DurationInterface
     {
         protected ActionManager actionManager;
         protected StateMachine.ExecutionStatus executer;
@@ -15,20 +15,20 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float spring = 1.0f;
         protected float damper = 1.0f;
         public float speed;
-        private float duration;
+        private float actionTime;
 
-
-        protected TactileSensor tactileSensor;
+        private float movingTime = 0f;
 
         protected bool col;
 
-        protected enum Status
+        protected enum STATUS
         {
-            BeforeMove,
-            doing,
-            End
+            BEFORE_WAIT,
+            BEFORE_MOVE,
+            MOVING,
+            AFTER_MOVE
         }
-        protected Status nowStatus;
+        protected STATUS nowStatus;
 
         [SerializeField]
         private float startTime = 0;
@@ -67,7 +67,6 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             base.OnAwake();
             actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
-            tactileSensor = GameObject.Find("GoalManager").GetComponent<TactileSensor>();
             executer = new StateMachine.ExecutionStatus();
             body = GameObject.Find("ActionManager").GetComponent<ActionManager>().body;
             ResetStatus();
@@ -75,68 +74,85 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override TaskStatus OnUpdate()
         {
-            if (nowStatus == Status.BeforeMove)
+            switch (nowStatus)
             {
-                // モーションスタート
-                Debug.Log("Start " + FriendlyName);
-                SimpleStateMachine.StateMachine stateMachine = new SimpleStateMachine.StateMachine();
-                ActionStateMachine astateMachine = stateMachine as ActionStateMachine;
-                if (nodes != null && body != null) {
-                    // 設定された動作を全て実行する
-                    // その中で一番時間がかかる動作分待つ
-                    float max_duration = 0;
-                    foreach (var actionTarget in nodes) {
-                        if (actionTarget == null) continue;
-
-                        SubMovement subMoveMent = actionTarget.GetActionTarget().ActionWithBoneController
-                            (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
-                        
-                        duration = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
-                        if (duration > max_duration)
-                        {
-                            max_duration = duration;
-                        }
+                case STATUS.BEFORE_WAIT:
+                    if (startTime == 0)
+                    {
+                        // 開始時間になっているので、状態を更新してもう一度行う
+                        nowStatus++;
+                        OnUpdate();
+                        return TaskStatus.Running;
                     }
-                    StartCoroutine(WaitActionEnd(max_duration));
-                    nowStatus = Status.doing;
-                }
-            }
-            else if (nowStatus == Status.End)
-            {
-                // Debug.Log(Time.time);
-                // モーション終了
-                return TaskStatus.Success;  // 成功を返し次に進む
+                    else
+                    {
+                        // 開始時間まで待って状態を更新してもらう
+                        StartCoroutine(WaitAndUpdateStatus(startTime));
+                    }
+                    break;
+
+                case STATUS.BEFORE_MOVE:
+                    // モーションスタート
+                    Debug.Log("Start " + FriendlyName);
+                    SimpleStateMachine.StateMachine stateMachine = new SimpleStateMachine.StateMachine();
+                    ActionStateMachine astateMachine = stateMachine as ActionStateMachine;
+                    if (nodes != null && body != null)
+                    {
+                        // 設定された動作を全て実行する
+                        // その中で一番時間がかかる動作分待つ
+                        actionTime = 0f;
+                        foreach (var actionTarget in nodes)
+                        {
+                            if (actionTarget == null) continue;
+
+                            SubMovement subMoveMent = actionTarget.GetActionTarget().ActionWithBoneController
+                                (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
+
+                            float duration = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
+                            if (duration > actionTime)
+                            {
+                                actionTime = duration;
+                            }
+                        }
+                        nowStatus = STATUS.MOVING;
+                    }
+                    break;
+
+                case STATUS.MOVING:
+                    // 動いている時間を計測する
+                    movingTime += Time.deltaTime;
+                    StartCoroutine(WaitAndUpdateStatus(actionTime));
+                    break;
+
+                case STATUS.AFTER_MOVE:
+                    // Debug.Log(Time.time);
+                    // モーション終了
+                    return TaskStatus.Success;  // 成功を返し次に進む
             }
 
-            // 何かにぶつかったら失敗
-            if (tactileSensor.CheckRightHandCollide().Count > 0)
-            {
-                return TaskStatus.Failure;  // 失敗を返し上に戻る
-            }
 
             return TaskStatus.Running;      // 動作中を返し続行する
         }
 
-        // 動作が複数選ばれていたら、一番早いものに従う
-        private IEnumerator WaitActionEnd (float waitTime)
+        // 動作の終わるまでにかかる時間を返す
+        public float Duration ()
         {
-            // 次の動作の開始基準に応じて次の動作に移るまでの時間を決める
-            if (nextReference == START_REFERENCE.PRE_END)
-            {
-                yield return new WaitForSeconds(waitTime + nextStartTime);
-            }
-            else
-            {
-                yield return new WaitForSeconds(nextStartTime);
-            }
-            nowStatus = Status.End;
+            return actionTime - movingTime;
+        }
+
+        // 動作開始時間まで待って状態を進める
+        private IEnumerator WaitAndUpdateStatus (float waitTime)
+        {
+            yield return new WaitForSeconds(waitTime);
+            nowStatus++;
         }
 
         public virtual void ResetStatus ()
         {
             // Debug.Log("Reset " + FriendlyName);
             col = false;
-            nowStatus = (int) Status.BeforeMove;
+            nowStatus = (int) STATUS.BEFORE_WAIT;
+            movingTime = 0f;
         }
     }
 }
