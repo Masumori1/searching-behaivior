@@ -53,7 +53,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     grabbing = false;
 
                     nodes[0] = releaseAction;
-                    nowStatus = (int) Status.BeforeMove;
+                    nowStatus = STATUS.BEFORE_MOVE;
                 }
             }
             else
@@ -75,6 +75,15 @@ namespace BehaviorDesigner.Runtime.Tasks
                 }
             }
             return TaskStatus.Running;
+        }
+
+        public float Duration ()
+        {
+            // TODO
+            // 掴むのに成功した場合と失敗した場合の時間の平均をdurationとし、
+            // それと動作実行時間の差を返す
+            // 掴み損なった後にどれだけかかるかはわからないので、定数であらかじめ適当に決めておくでも良いかも
+            return float.MaxValue;
         }
 
         public override void ResetStatus ()

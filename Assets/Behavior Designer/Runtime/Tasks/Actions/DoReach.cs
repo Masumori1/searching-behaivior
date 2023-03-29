@@ -26,6 +26,13 @@ namespace BehaviorDesigner.Runtime.Tasks
             TaskStatus result;
             Vector3 rightHandPos = rightHandTransform.position - bodyTransform.position;
 
+            // 目標位置を知るためにbaseに頼らず動作を始める
+            if (nowStatus == STATUS.BEFORE_MOVE)
+            {
+                // TODO
+                // 動作にかかりそうな時間を求めながら動作を始める
+            }
+
             switch (nodes[0].name)
             {
                 case "UpHand":
