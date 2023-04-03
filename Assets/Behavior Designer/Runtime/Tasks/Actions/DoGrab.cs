@@ -27,6 +27,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         public ActionTargetOutputNodeBase releaseAction;
 
         private GrabController grabController;
+        static float releaseExpTime = 0.5f;
 
         public override void OnAwake()
         {
@@ -77,13 +78,16 @@ namespace BehaviorDesigner.Runtime.Tasks
             return TaskStatus.Running;
         }
 
-        public float Duration ()
+        public override float Duration ()
         {
-            // TODO
             // 掴むのに成功した場合と失敗した場合の時間の平均をdurationとし、
             // それと動作実行時間の差を返す
-            // 掴み損なった後にどれだけかかるかはわからないので、定数であらかじめ適当に決めておくでも良いかも
-            return float.MaxValue;
+            // 掴み損なった後にどれだけかかるかはわからないので、定数であらかじめ適当に決めておく
+            if (wantToGrab && grabbing)
+            {
+                return actionTime + releaseExpTime - movingTime;
+            }
+            return actionTime - movingTime;
         }
 
         public override void ResetStatus ()

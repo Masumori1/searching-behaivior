@@ -15,10 +15,9 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float spring = 1.0f;
         protected float damper = 1.0f;
         public float speed;
-        private float actionTime;
+        protected float actionTime;
 
-        private float movingTime = 0f;
-
+        protected float movingTime = 0;
         protected bool col;
 
         protected enum STATUS
@@ -115,13 +114,13 @@ namespace BehaviorDesigner.Runtime.Tasks
                             }
                         }
                         nowStatus = STATUS.MOVING;
+                        movingTime = 0;
+                        StartCoroutine(WaitAndUpdateStatus(actionTime));
                     }
                     break;
 
                 case STATUS.MOVING:
-                    // 動いている時間を計測する
                     movingTime += Time.deltaTime;
-                    StartCoroutine(WaitAndUpdateStatus(actionTime));
                     break;
 
                 case STATUS.AFTER_MOVE:
@@ -135,13 +134,13 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
 
         // 動作の終わるまでにかかる時間を返す
-        public float Duration ()
+        public virtual float Duration ()
         {
             return actionTime - movingTime;
         }
 
         // 動作開始時間まで待って状態を進める
-        private IEnumerator WaitAndUpdateStatus (float waitTime)
+        protected IEnumerator WaitAndUpdateStatus (float waitTime)
         {
             yield return new WaitForSeconds(waitTime);
             nowStatus++;
