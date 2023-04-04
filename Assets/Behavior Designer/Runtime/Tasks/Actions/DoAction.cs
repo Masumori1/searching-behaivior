@@ -5,7 +5,7 @@ using SimpleStateMachine;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
-    public class DoAction : Action, DurationInterface
+    public class DoAction : Action, NodeInterface
     {
         protected ActionManager actionManager;
         protected StateMachine.ExecutionStatus executer;
@@ -18,7 +18,6 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float actionTime;
 
         protected float movingTime = 0;
-        protected bool col;
 
         protected enum STATUS
         {
@@ -29,38 +28,9 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         protected STATUS nowStatus;
 
+        // 前ノードからの開始タイミング
         [SerializeField]
         private float startTime = 0;
-        public float StartTime
-        {
-            get { return startTime; }
-        }
-
-        public enum START_REFERENCE
-        {
-            PRE_START,
-            PRE_END
-        }
-        
-        [SerializeField]
-        private START_REFERENCE startReference = START_REFERENCE.PRE_END;
-        public START_REFERENCE StartReference
-        {
-            get { return startReference; }
-        }
-
-        // 次の動作の開始時刻と開始の基準
-        private float nextStartTime;
-        public float NextStartTime
-        {
-            set { nextStartTime = value; }
-        }
-        private START_REFERENCE nextReference;
-        public START_REFERENCE NextReference
-        {
-            set { nextReference = value; }
-        }
-        
 
         public override void OnAwake()
         {
@@ -73,10 +43,11 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override TaskStatus OnUpdate()
         {
+            Debug.Log("OnUpdate呼ばれた");
             switch (nowStatus)
             {
                 case STATUS.BEFORE_WAIT:
-                    if (startTime == 0)
+                    if (startTime <= 0)
                     {
                         // 開始時間になっているので、状態を更新してもう一度行う
                         nowStatus++;
@@ -139,6 +110,11 @@ namespace BehaviorDesigner.Runtime.Tasks
             return actionTime - movingTime;
         }
 
+        public virtual float StartTime ()
+        {
+            return startTime;
+        }
+
         // 動作開始時間まで待って状態を進める
         protected IEnumerator WaitAndUpdateStatus (float waitTime)
         {
@@ -149,7 +125,6 @@ namespace BehaviorDesigner.Runtime.Tasks
         public virtual void ResetStatus ()
         {
             // Debug.Log("Reset " + FriendlyName);
-            col = false;
             nowStatus = (int) STATUS.BEFORE_WAIT;
             movingTime = 0f;
         }
