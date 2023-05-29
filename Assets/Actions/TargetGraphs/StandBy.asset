@@ -63,7 +63,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1.0785494, y: 1.0785494, z: 1.0785494}
   relative:
-    position: {x: 0.22872673, y: 0.65317196, z: 0.0006066574}
+    position: {x: 0.22872673, y: 0.65317196, z: 0}
     rotation: {x: 0.11381939, y: -0.21789294, z: -0.45135397, w: 0.8578155}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1.0785494, y: 1.0785494, z: 1.0785494}
   relative:
-    position: {x: -0.22099088, y: 0.6507708, z: 0.018307542}
+    position: {x: -0.22099088, y: 0.6507708, z: 0}
     rotation: {x: 0.079962105, y: -0.029305955, z: 0.52487206, w: 0.84691}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
