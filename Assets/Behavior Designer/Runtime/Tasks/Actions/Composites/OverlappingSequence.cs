@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -17,22 +18,20 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         private bool ifWatch = false;
 
+        private Coroutine updateCoroutine;
+
 
         public override void OnAwake()
         {
             executionStatus = new TaskStatus[children.Count];
             base.OnAwake();
             
-            // 子ノードにDoActionノードがあればそれの開始時間と開始基準を取得する
-            float[] childrenStartTime; 
-            childrenStartTime = new float[children.Count];
-            int nextMoveID = children.Count;
+            // 子ノードにNodeInterfaceがあれば取得する
             actionChildlen = new NodeInterface[children.Count];
             for (int i = 0; i < children.Count; i++)
             {
                 if (children[i] is NodeInterface)
                 {
-                    NodeInterface childTemp = (NodeInterface) children[i];
                     actionChildlen[i] = (NodeInterface) children[i];
                 }
                 else
@@ -42,6 +41,52 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
         }
 
+        public override void OnStart ()
+        {
+            // 毎フレームOnUpdate関数を呼ぶコルーチンを開始
+            StartCoroutine("CallOnUpdatePerFlame");
+        }
+
+
+        public override TaskStatus OnUpdate()
+        {
+            // currentChildIndexを元に次の子ノードを始めるべきか調べる
+            if (currentChildIndex + 1 >= children.Count)
+            {
+                return TaskStatus.Running;
+            }
+            if (ifWatch)
+            {
+                if (actionChildlen[currentChildIndex].Duration()  < -actionChildlen[currentChildIndex + 1].StartTime())
+                {
+                    OnChildExecuted(currentChildIndex, TaskStatus.Running);
+                }
+            }
+            return TaskStatus.Running;
+        }
+
+        public override void OnChildStarted(int childIndex)
+        {
+            Debug.Log("sdadaa");
+            executionStatus[childIndex] = TaskStatus.Running;
+            if (currentChildIndex + 1 < executionStatus.Length)
+            {
+                if (actionChildlen[currentChildIndex + 1].StartTime() < 0)
+                {
+                    ifWatch = true;
+                }
+                else
+                {
+                    ifWatch = false;
+                }
+            }
+        }
+
+        public override bool CanRunParallelChildren()
+        {
+            // This task can run parallel children.
+            return true;
+        }
 
         public override int CurrentChildIndex()
         {
@@ -86,40 +131,6 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
         }
 
-        public override bool CanRunParallelChildren()
-        {
-            // This task can run parallel children.
-            return true;
-        }
-
-        public override TaskStatus OnUpdate()
-        {
-            // currentChildIndexを元に次の子ノードを始めるべきか調べる
-            if (ifWatch)
-            {
-                if (actionChildlen[currentChildIndex].Duration()  < -actionChildlen[currentChildIndex + 1].StartTime())
-                {
-                    OnChildExecuted(TaskStatus.Running);
-                }
-            }
-            return TaskStatus.Running;
-        }
-
-        public override void OnChildStarted(int childIndex)
-        {
-            executionStatus[childIndex] = TaskStatus.Running;
-            if (currentChildIndex + 1 < executionStatus.Length)
-            {
-                if (actionChildlen[currentChildIndex + 1].StartTime() < 0)
-                {
-                    ifWatch = true;
-                }
-                else
-                {
-                    ifWatch = false;
-                }
-            }
-        }
 
         public override void OnChildExecuted(int childIndex, TaskStatus childStatus)
         {
@@ -156,12 +167,22 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnEnd()
         {
+            StopCoroutine("CallOnUpdatePerFlame");
             // All of the children have run. Reset the variables back to their starting values.
             for (int i = 0; i < executionStatus.Length; ++i)
             {
                 executionStatus[i] = TaskStatus.Inactive;
             }
             currentChildIndex = 0;
+        }
+
+        private IEnumerator CallOnUpdatePerFlame ()
+        {
+            while (true)
+            {
+                yield return null;
+                OnUpdate();
+            }
         }
     }
 }
