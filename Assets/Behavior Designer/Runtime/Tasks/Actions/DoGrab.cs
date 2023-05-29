@@ -1,11 +1,5 @@
-using BehaviorDesigner.Runtime;
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using VGent;
-using System.Linq;
-using static GoalManager;
-using SimpleStateMachine;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -20,11 +14,11 @@ namespace BehaviorDesigner.Runtime.Tasks
         [SerializeField]
         private bool wantToGrab;
         private bool grabbing;
-        [SerializeField]
-        private TargetObject target;
 
         public ActionTargetOutputNodeBase grabAction;
         public ActionTargetOutputNodeBase releaseAction;
+
+        private TargetObject target;
 
         private GrabController grabController;
         static float releaseExpTime = 0.5f;
@@ -33,8 +27,37 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             base.OnAwake();
             ResetStatus();
-          
-            grabController = GameObject.Find("GoalManager").GetComponent<GrabController>();
+
+            // TODO
+            // 実際の位置で合わせてしまっているので、これを記憶上の位置に合わせたい
+            // 記憶の方の環境が整ったら変える
+            if (perceptionObject == null)
+            {
+                // 動作対象も掴む対象もわからないのでデバッグを残す
+                Debug.Log("掴む/放す対象がありません");
+            }
+            else
+            {
+                target = perceptionObject.GetComponent<TargetObject>();
+                if (target == null)
+                {
+                    Debug.Log("PerceptionObjectにTargetObjectクラスが入っていません");
+                }
+                else
+                {
+                    if (grabAction != null)
+                    {
+                        ActionTargetGraph graph1 = (ActionTargetGraph)grabAction.graph;
+                        graph1.SetInput<GameObject>(grabAction.name, target.gameObject);
+                    }
+                    ActionTargetGraph graph2 = (ActionTargetGraph)releaseAction.graph;
+                    graph2.SetInput<GameObject>(releaseAction.name, target.gameObject);
+                }
+            }
+
+            // TODO
+            // GrabControllerの取得方法これで良いか悩む
+            grabController = this.gameObject.GetComponent<GrabController>();
         }
 
         public override TaskStatus OnUpdate()
@@ -53,8 +76,12 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // 放す動作を開始するための準備
                     grabbing = false;
 
-                    nodes[0] = releaseAction;
+                    action = releaseAction;
                     nowStatus = STATUS.BEFORE_MOVE;
+                }
+                else if (nowStatus == STATUS.BEFORE_MOVE)
+                {
+                    base.OnUpdate();
                 }
             }
             else
@@ -92,21 +119,19 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void ResetStatus ()
         {
+            base.ResetStatus();
             grabbing = wantToGrab;
 
             if (grabbing)
             {
                 // 最初に行う動作をgrabActionに設定する
-                nodes = new ActionTargetOutputNodeBase[1];
-                nodes[0] = grabAction;
+                action = grabAction;
             }
             else
             {
                 // 最初に行う動作をreleaseActionに設定する
-                nodes = new ActionTargetOutputNodeBase[1];
-                nodes[0] = releaseAction;
+                action = releaseAction;
             }
-            base.ResetStatus();
         }
     }
 }

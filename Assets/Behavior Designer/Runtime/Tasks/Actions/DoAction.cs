@@ -9,12 +9,13 @@ namespace BehaviorDesigner.Runtime.Tasks
     {
         protected ActionManager actionManager;
         protected StateMachine.ExecutionStatus executer;
-        public ActionTargetOutputNodeBase[] nodes = new ActionTargetOutputNodeBase[] { };
-        protected Body body;
-        
+        public ActionTargetOutputNodeBase action;
+        public GameObject perceptionObject;
+        protected static Body body;
+
         protected float spring = 1.0f;
         protected float damper = 1.0f;
-        public float speed;
+        public float speed = 0.1f;
         protected float actionTime;
 
         protected float movingTime = 0;
@@ -37,13 +38,21 @@ namespace BehaviorDesigner.Runtime.Tasks
             base.OnAwake();
             actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
             executer = new StateMachine.ExecutionStatus();
-            body = GameObject.Find("ActionManager").GetComponent<ActionManager>().body;
+            if (body == null)
+            {
+                body = this.gameObject.GetComponent<Character>().Body;
+            }
+            if (perceptionObject != null && action != null)
+            {
+                // 動作対象が指定されていればそれに合わせる
+                ActionTargetGraph graph = (ActionTargetGraph)action.graph;
+                graph.SetInput<GameObject>(action.name, perceptionObject);
+            }
             ResetStatus();
         }
 
         public override TaskStatus OnUpdate()
         {
-            Debug.Log("OnUpdate呼ばれた");
             switch (nowStatus)
             {
                 case STATUS.BEFORE_WAIT:
@@ -64,28 +73,18 @@ namespace BehaviorDesigner.Runtime.Tasks
                 case STATUS.BEFORE_MOVE:
                     // モーションスタート
                     Debug.Log("Start " + FriendlyName);
-                    SimpleStateMachine.StateMachine stateMachine = new SimpleStateMachine.StateMachine();
-                    ActionStateMachine astateMachine = stateMachine as ActionStateMachine;
-                    if (nodes != null && body != null)
+                    // SimpleStateMachine.StateMachine stateMachine = new SimpleStateMachine.StateMachine();
+                    // ActionStateMachine astateMachine = stateMachine as ActionStateMachine;
+                    if (action != null && body != null)
                     {
-                        // 設定された動作を全て実行する
-                        // その中で一番時間がかかる動作分待つ
-                        actionTime = 0f;
-                        foreach (var actionTarget in nodes)
-                        {
-                            if (actionTarget == null) continue;
+                        // 設定された動作を実行する
+                        SubMovement subMoveMent = action.GetActionTarget().ActionWithBoneController
+                            (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
 
-                            SubMovement subMoveMent = actionTarget.GetActionTarget().ActionWithBoneController
-                                (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
-
-                            float duration = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
-                            if (duration > actionTime)
-                            {
-                                actionTime = duration;
-                            }
-                        }
+                        actionTime = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
                         nowStatus = STATUS.MOVING;
                         movingTime = 0;
+                        // 動作分待つ
                         StartCoroutine(WaitAndUpdateStatus(actionTime));
                     }
                     break;

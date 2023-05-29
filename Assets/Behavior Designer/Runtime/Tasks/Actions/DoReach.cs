@@ -1,6 +1,4 @@
 using UnityEngine;
-using VGent;
-using SimpleStateMachine;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -12,7 +10,18 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         [SerializeField]
         private float destination;
-        private string actionName;
+
+        public enum REACH_DIR
+        {
+            UP,
+            DOWN,
+            RIGHT,
+            LEFT,
+            FORWARD,
+            BACK
+        }
+        [SerializeField]
+        private REACH_DIR direction;
 
         public override void OnAwake()
         {
@@ -20,7 +29,6 @@ namespace BehaviorDesigner.Runtime.Tasks
 
             bodyTransform = GameObject.Find("BodyPhysicsModel").transform;
             rightHandTransform = GameObject.Find("RightHandCollider").transform;
-            actionName = nodes[0].name;
         }
 
         public override TaskStatus OnUpdate()
@@ -44,30 +52,17 @@ namespace BehaviorDesigner.Runtime.Tasks
                     case STATUS.BEFORE_MOVE:
                         // 動作にかかりそうな時間を求めながら動作を始める
                         Debug.Log("Start " + FriendlyName);
-                        SimpleStateMachine.StateMachine stateMachine = new SimpleStateMachine.StateMachine();
-                        ActionStateMachine astateMachine = stateMachine as ActionStateMachine;
-                        if (nodes != null && body != null)
+                        // 設定された動作を全て実行する
+                        if (action != null && body != null)
                         {
-                            // 設定された動作を全て実行する
-                            // その中で一番時間がかかる動作分待つ
-                            actionTime = 0f;
-                            foreach (var actionTarget in nodes)
-                            {
-                                if (actionTarget == null) continue;
+                            SubMovement subMoveMent = action.GetActionTarget().ActionWithBoneController
+                                (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
 
-                                SubMovement subMoveMent = actionTarget.GetActionTarget().ActionWithBoneController
-                                    (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
-
-                                float duration = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
-                                duration = FindReachTime(subMoveMent.p0, subMoveMent.p1, duration);
-                                if (duration > actionTime)
-                                {
-                                    actionTime = duration;
-                                }
-                            }
-                            nowStatus = STATUS.MOVING;
-                            StartCoroutine(WaitAndUpdateStatus(actionTime));
+                            float duration = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
+                            actionTime = FindReachTime(subMoveMent.p0, subMoveMent.p1, duration);
                         }
+                        nowStatus = STATUS.MOVING;
+                        StartCoroutine(WaitAndUpdateStatus(actionTime));
                         return TaskStatus.Running;
 
                     case STATUS.AFTER_MOVE:
@@ -91,29 +86,29 @@ namespace BehaviorDesigner.Runtime.Tasks
             Vector3 startPos = p0 - bodyTransform.position;
             Vector3 movePos = p1 - p0;
             Vector3 dir;
-            switch (actionName)
+            switch (direction)
             {
-                case "UpHand":
+                case REACH_DIR.UP:
                     dir = bodyTransform.up;
                     break;
 
-                case "DownHand":
+                case REACH_DIR.DOWN:
                     dir = bodyTransform.up;
                     break;
 
-                case "RightHand":
+                case REACH_DIR.RIGHT:
                     dir = bodyTransform.right;
                     break;
 
-                case "LeftHand":
+                case REACH_DIR.LEFT:
                     dir = -bodyTransform.right;
                     break;
 
-                case "ForwardHand":
+                case REACH_DIR.FORWARD:
                     dir = bodyTransform.forward;
                     break;
 
-                case "BackHand":
+                case REACH_DIR.BACK:
                     dir = -bodyTransform.forward;
                     break;
 
@@ -130,24 +125,24 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             Vector3 rightHandPos = rightHandTransform.position - bodyTransform.position;
 
-            switch (actionName)
+            switch (direction)
             {
-                case "UpHand":
+                case REACH_DIR.UP:
                     return (Vector3.Dot(rightHandPos, bodyTransform.up) > destination);
 
-                case "DownHand":
+                case REACH_DIR.DOWN:
                     return (Vector3.Dot(rightHandPos, bodyTransform.up) < destination);
 
-                case "RightHand":
+                case REACH_DIR.RIGHT:
                     return (Vector3.Dot(rightHandPos, bodyTransform.right) > destination);
 
-                case "LeftHand":
+                case REACH_DIR.LEFT:
                     return (Vector3.Dot(rightHandPos, bodyTransform.right) < -destination);
 
-                case "ForwardHand":
+                case REACH_DIR.FORWARD:
                     return (Vector3.Dot(rightHandPos, bodyTransform.forward) > destination);
 
-                case "BackHand":
+                case REACH_DIR.BACK:
                     return (Vector3.Dot(rightHandPos, bodyTransform.forward) < -destination);
 
                 default:
