@@ -2832,7 +2832,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: -0}
   m_UseBoundingSphereOverride: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
@@ -3143,7 +3143,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724297171}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d7b55c7ecdb49a4a89fa5e6f9022861, type: 3}
   m_Name: 
@@ -3157,50 +3157,23 @@ MonoBehaviour:
   resetValuesOnRestart: 0
   externalBehavior: {fileID: 0}
   mBehaviorSource:
-    behaviorName: Drink
+    behaviorName: Behavior
     behaviorDescription: 
     mTaskData:
       types: []
       parentIndex: 
       startIndex: 
       variableStartIndex: 
-      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(299.089844,-71.73184)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.GameManagerTest","NodeData":{"Offset":"(-4.57763672E-05,140)"},"ID":1,"Name":"Game
-        Manager Test","Instant":true,"Int32currentChildIndexTest":0,"BooleanchangeCurrentChildIndex":false,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(-585.8921,150)"},"ID":2,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.MyParallel","NodeData":{"Offset":"(-3.72176552,141.768234)"},"ID":3,"Name":"My
-        Parallel","Instant":true,"SinglestartTime":0,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-55.7582932,132.879135)","Comment":"Stand
-        By\nRight Hand"},"ID":4,"Name":"StandByRH","Instant":true,"ActionTargetOutputNodeBaseaction":0,"Singlespeed":0.5,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(67.51018,132.879135)","Comment":"Stand
-        By\nLeft Hand"},"ID":5,"Name":"StandByLH","Instant":true,"ActionTargetOutputNodeBaseaction":1,"Singlespeed":0.5,"SinglestartTime":0}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(-280,150)"},"ID":6,"Name":"GrabTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoReach","NodeData":{"Offset":"(-125.624992,140)"},"ID":7,"Name":"UpHandToTeacup","Instant":true,"Singledestination":0.5,"REACH_DIRdirection":"UP","ActionTargetOutputNodeBaseaction":2,"GameObjectperceptionObject":3,"Singlespeed":0.5,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(20,150)"},"ID":8,"Name":"ReachTeacup","Instant":true,"ActionTargetOutputNodeBaseaction":4,"GameObjectperceptionObject":5,"Singlespeed":0.3,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(140,150)"},"ID":9,"Name":"GrabTeacup","Instant":true,"BooleanwantToGrab":true,"ActionTargetOutputNodeBasegrabAction":6,"ActionTargetOutputNodeBasereleaseAction":7,"GameObjectperceptionObject":8,"Singlespeed":0.01,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(250,150)"},"ID":10,"Name":"FloatTeacup","Instant":true,"ActionTargetOutputNodeBaseaction":9,"GameObjectperceptionObject":10,"Singlespeed":0.1,"SinglestartTime":0.1}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(120,140)"},"ID":11,"Name":"Drink","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-30,150)"},"ID":12,"Name":"ReachMouth","Instant":true,"ActionTargetOutputNodeBaseaction":11,"Singlespeed":0.2,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(80,150)","Comment":"Drink\nRight
-        Hand"},"ID":13,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBaseaction":12,"Singlespeed":0.05,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(200,150)"},"ID":14,"Name":"ReleaseMouth","Instant":true,"ActionTargetOutputNodeBaseaction":13,"Singlespeed":0.05,"SinglestartTime":1}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(440,140)"},"ID":15,"Name":"PutTeacup","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-10,150)"},"ID":16,"Name":"PutTeacup","Instant":true,"ActionTargetOutputNodeBaseaction":14,"GameObjectperceptionObject":15,"Singlespeed":0.15,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(110,160)"},"ID":17,"Name":"ReleaseTeacup","Instant":true,"BooleanwantToGrab":false,"ActionTargetOutputNodeBasereleaseAction":16,"GameObjectperceptionObject":17,"Singlespeed":0.01,"SinglestartTime":0.1}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(690,140)"},"ID":18,"Name":"StandBy","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-10,150)"},"ID":19,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBaseaction":18,"Singlespeed":0.3,"SinglestartTime":0},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100,150)","Comment":"Stand
-        By\nRight Hand"},"ID":20,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBaseaction":19,"GameObjectperceptionObject":20,"Singlespeed":0.5,"SinglestartTime":0}]}]}}'
+      JSONSerialization: 
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
         startIndex: 
         dataPosition: 
-        unityObjects:
-        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
-        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
-        - {fileID: -6002843070801299946, guid: 2c0765e94093e0345b80d01bc0457c66, type: 2}
-        - {fileID: 689224718}
-        - {fileID: -6389116074518232834, guid: b3e71c87365425749888d826bb571f25, type: 2}
-        - {fileID: 689224718}
-        - {fileID: 2832832414931584953, guid: b3e71c87365425749888d826bb571f25, type: 2}
-        - {fileID: -8967429719152033744, guid: b3e71c87365425749888d826bb571f25, type: 2}
-        - {fileID: 689224718}
-        - {fileID: -4130156549264766949, guid: b3e71c87365425749888d826bb571f25, type: 2}
-        - {fileID: 1744032785}
-        - {fileID: 5926008618781241983, guid: 972639f0b6d21694995c6cc24bf1056a, type: 2}
-        - {fileID: -5975957953848531629, guid: 972639f0b6d21694995c6cc24bf1056a, type: 2}
-        - {fileID: 5926008618781241983, guid: 972639f0b6d21694995c6cc24bf1056a, type: 2}
-        - {fileID: -4346279643485887687, guid: b3e71c87365425749888d826bb571f25, type: 2}
-        - {fileID: 1744032785}
-        - {fileID: -8967429719152033744, guid: b3e71c87365425749888d826bb571f25, type: 2}
-        - {fileID: 689224718}
-        - {fileID: 1155974799678971312, guid: 7784eb9c16c4a2740bb06819551e300b, type: 2}
-        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
-        - {fileID: 1744032785}
+        unityObjects: []
         byteData: 
         byteDataArray: 
-      Version: 1.6.7
+      Version: 
   gizmoViewMode: 2
   showBehaviorDesignerGizmo: 1
 --- !u!114 &724297174
