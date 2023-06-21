@@ -7,7 +7,7 @@ namespace BehaviorDesigner.Runtime.Tasks
     {
         // The index of the child that is currently running or is about to run.
         private int currentChildIndex = 0;
-        public int currentChildIndexTest = 1;
+        public int currentChildIndexTest = 0;
         public bool changeCurrentChildIndex = false;
         // The task status of the last child ran.
         private TaskStatus executionStatus = TaskStatus.Inactive;

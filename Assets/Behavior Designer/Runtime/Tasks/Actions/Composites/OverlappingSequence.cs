@@ -67,7 +67,6 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnChildStarted(int childIndex)
         {
-            Debug.Log("sdadaa");
             executionStatus[childIndex] = TaskStatus.Running;
             if (currentChildIndex + 1 < executionStatus.Length)
             {
