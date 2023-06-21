@@ -17,6 +17,13 @@ public class UseVRMLookAtForVGentLookController : MonoBehaviour {
 
     private GameObject eyeTarget;
 
+    // 目が向いている方向を返す
+    public Vector3 FindEyeDir ()
+    {
+        Vector3 result = eyeTarget.transform.position - body["Head"].transform.position;
+        return result.normalized;
+    }
+
     // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- -----
 
     void Start() {
