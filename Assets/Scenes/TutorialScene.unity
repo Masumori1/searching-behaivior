@@ -2613,7 +2613,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 9.1837e-41, z: -3.11e-43, w: 4.33e-43}
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
@@ -3019,8 +3019,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   memories:
   - isDrawing: 1
+    target: {fileID: 689224726}
     gameObject: {fileID: 689224718}
-    memoryPos: {x: -0.2210129, y: 1.0024002, z: 0.4982773}
+    transform: {fileID: 0}
+    phSolidBehaviour: {fileID: 0}
+    memoryPos: {x: -0.23949935, y: 1.0024148, z: 0.50295293}
     memoryRot: {x: 359.62677, y: 200.99997, z: -0.0000000066702475}
     confidence: 80
   defaultConfidence: 60

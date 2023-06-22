@@ -1,37 +1,31 @@
 ﻿using UnityEditor;
 using UnityEngine;
-using System;
 using System.Collections.Generic;
 using VGent;
 
 public class Memory : MonoBehaviour
 {
     // 下のEditorのためにpublicだけど他から直接取得して欲しくない
-    public MemoryStruct[] memories;
-    private Transform[] memoryTransforms;
-    private PHSolidBehaviour[] memoryPHSolidBehaviours;
-
-    [SerializeField] float defaultConfidence = 60f;
+    [SerializeField] private List<MemoryStruct> memories;
+    public List<MemoryStruct> Memories
+    {
+        get { return memories; }
+    }
+    [SerializeField] float defaultConfidence = 60f;     // 0 ～ 100
 
     [System.Serializable]
     public struct MemoryStruct
     {
         public bool isDrawing;
+        public MemoryTarget target;
+        [HideInInspector]
         public GameObject gameObject;
+        [HideInInspector]
+        public Transform transform;
+        [HideInInspector]
+        public PHSolidBehaviour phSolidBehaviour;
         public Vector3 memoryPos, memoryRot;
         public float confidence;
-    }
-
-    // 視覚に使う
-    public Transform[] MemoryTransforms
-    {
-        get { return memoryTransforms; }
-    }
-
-    // 触覚に使う
-    public PHSolidBehaviour[] MemoryPHSolidBehaiours
-    {
-        get { return memoryPHSolidBehaviours; }
     }
 
     public void Start()
@@ -40,113 +34,122 @@ public class Memory : MonoBehaviour
         InitMemories();
     }
 
-    // 記憶を更新する
-    void UpdateMemories (GameObject target, float confidence, Vector3 position, Vector3 Rotation)
-    {
-
-    }
-
     private void FixedUpdate()
     {
         // TODO
         // 誤差乗せる
+
     }
 
+    // 実際の位置を記憶上の位置に変える
     public void ChangePostureToMemories ()
     {
+        foreach (MemoryStruct memory in memories)
+        {
+            memory.transform.position = memory.memoryPos;
+            memory.transform.rotation = Quaternion.Euler(memory.memoryRot);
+        }
     }
 
     // 記憶情報の初期化
     public void InitMemories ()
     {
-        // 記憶対象の取得
-        MemoryTarget[] memoryTargets = FindObjectsOfType<MemoryTarget>();
-        List<GameObject> memoryObjects = new List<GameObject>();
-        foreach (MemoryTarget memory in memoryTargets)
-        {
-            memoryObjects.Add(memory.gameObject);
-        }
-
-        // それぞれの配列のサイズを確定する
-        int length = memoryTargets.Length;
-        memoryTransforms = new Transform[length];
-        memoryPHSolidBehaviours = new PHSolidBehaviour[length];
-
-        // すでにmemoriesに入っているもののTransformとPHSolidBehaviourを同じIndexにセットしてmemoryObjectsから消す
-        // memoriesにあってMemoryTargetが付いていないものがあればログを残して中断
+        // Inspectorで設定した数だけにサイズを絞る
         foreach (MemoryStruct memory in memories)
         {
-            int index = memoryObjects.IndexOf(memory.gameObject);
-            if (index < 0)
+            if (memory.gameObject == null)
             {
-                Debug.Log(memory.gameObject.name + "はMemoryTargetが付いてない");
-                return;
-            }
-
-            memoryTransforms[index] = memoryObjects[index].transform;
-            memoryPHSolidBehaviours[index] = memoryObjects[index].GetComponent<PHSolidBehaviour>();
-            memoryObjects.Remove(memory.gameObject);
-        }
-
-        Array.Resize(ref memories, length);
-
-        int startIndex = length - 1;
-        for (int i = 0; i < length; i++)
-        {
-            if (memories[i].gameObject == null)
-            {
-                startIndex = i;
-                break;
+                memories.Remove(memory);
             }
         }
+        int initLength = memories.Count;   // Inspectorウィンドウで設定した記憶対象数
 
-        // memoriesも含め残りの要素を追加していく
-        for (int i = startIndex; i < length; i++)
+        // Scene上の全ての記憶対象の取得
+        List<MemoryTarget> memoryTargets = new List<MemoryTarget>( FindObjectsOfType<MemoryTarget>() );
+
+        // すでにmemoriesに入っているものをmemoryTargetsから抜き、要素を詰めていく
+        for (int i = 0; i < initLength; i++)
         {
-            memories[i].gameObject = memoryObjects[0];
-            memoryTransforms[i] = memoryObjects[0].transform;
-            memoryPHSolidBehaviours[i] = memoryObjects[0].GetComponent<PHSolidBehaviour>();
+            memoryTargets.Remove(memories[i].target);
+            MemoryStruct temp = memories[i];
+            SetComponentsFromMemoryTarget(temp);
+            memories[i] = temp;
+        }
 
+        // memoriesにmemoryTargetsに残っているものを追加していく
+        foreach (MemoryTarget target in memoryTargets)
+        {
+            MemoryStruct temp = new MemoryStruct();
+            temp.target = target;
+            SetComponentsFromMemoryTarget(temp);
             // 今の位置姿勢を記憶上の位置姿勢とする
-            memories[i].memoryPos = memoryTransforms[i].position;
-            memories[i].memoryRot = memoryTransforms[i].rotation.eulerAngles;
-            memories[i].confidence = defaultConfidence;
+            temp.memoryPos = temp.transform.position;
+            temp.memoryRot = temp.transform.rotation.eulerAngles;
+            temp.confidence = defaultConfidence;
 
-            memoryObjects.Remove(memoryObjects[0]);
+            memories.Add(temp);
         }
+    }
+
+    // MemoryTargetがセットされたMemoryStructに対して他の要素を入れていく
+    private void SetComponentsFromMemoryTarget (MemoryStruct memory)
+    {
+        memory.gameObject = memory.target.gameObject;
+        memory.transform = memory.gameObject.transform;
+        memory.phSolidBehaviour = memory.gameObject.GetComponent<PHSolidBehaviour>();
+    }
+
+    // 記憶上の位置と信頼度を更新する
+    public void UpdateMemoryPostureAndConfidence (MemoryStruct memory, float percentage, float confidence)
+    {
+        CorrectMemoryPostureByPercentage(memory, percentage);
+        memory.confidence = confidence;
+    }
+
+    // percentageが1に近いほど正確に誤差を直し、0に近いほどそのまま
+    public void CorrectMemoryPostureByPercentage (MemoryStruct memory, float percentage)
+    {
+        memory.memoryPos = (1 - percentage) * memory.transform.position + percentage * memory.memoryPos;
+        memory.memoryRot = (1 - percentage) * memory.transform.rotation.eulerAngles + percentage * memory.memoryRot;
+    }
+
+    public void SetConfidence (MemoryStruct memory, float confidence)
+    {
+        memory.confidence = confidence;
     }
 }
 
 [CustomEditor(typeof(Memory)), CanEditMultipleObjects]
 public class MemoryEditor : Editor
 {
-    Memory.MemoryStruct[] memories;
+    List<Memory.MemoryStruct> memories;
     GUIStyle style = new GUIStyle();
 
     private void Awake()
     {
         Memory originScript = target as Memory;
-        memories = originScript.memories;
+        memories = originScript.Memories;
         style = new GUIStyle();
     }
 
     void OnSceneGUI()
     {
-
         //　記憶の位置姿勢をSceneで調整する
-        for (int i = 0; i < memories.Length; i++)
+        for (int i = 0; i < memories.Count; i++)
         {
             if (memories[i].isDrawing && memories[i].gameObject != null)
             {
                 // ハンドルのオブジェクト名表示
                 Handles.Label(memories[i].memoryPos, memories[i].gameObject.transform.gameObject.name, style);
 
+                Memory.MemoryStruct temp = memories[i];
+
                 // 位置のハンドル
                 EditorGUI.BeginChangeCheck();
                 Vector3 newPos = Handles.PositionHandle(memories[i].memoryPos, Quaternion.Euler(memories[i].memoryRot));
                 if (EditorGUI.EndChangeCheck())
                 {
-                    memories[i].memoryPos = newPos;
+                    temp.memoryPos = newPos;
                 }
 
                 // 姿勢のハンドル
@@ -154,8 +157,10 @@ public class MemoryEditor : Editor
                 Quaternion newRot = Handles.RotationHandle(Quaternion.Euler(memories[i].memoryRot), memories[i].memoryPos);
                 if (EditorGUI.EndChangeCheck())
                 {
-                    memories[i].memoryRot = newRot.eulerAngles;
+                    temp.memoryRot = newRot.eulerAngles;
                 }
+
+                memories[i] = temp;
             }
         }
     }
