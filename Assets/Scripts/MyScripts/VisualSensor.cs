@@ -1,9 +1,7 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 using SprCs;
-using SprUnity;
 using VGent;
 
 #if UNITY_EDITOR
@@ -14,6 +12,7 @@ public class VisualSensor : MonoBehaviour
 {
     private Character character;
     [SerializeField] private UseVRMLookAtForVGentLookController vrmLookController;
+    [SerializeField] private float viewingAngle = 30;
 
     private Vector3 currentEyeDir;
     private Transform headTransform;
@@ -21,11 +20,9 @@ public class VisualSensor : MonoBehaviour
 
     public struct VisualStruct
     {
-        public GameObject target;
-        public float angle;
+        public bool isVisual;   // 見えているか
+        public float angle;     // 視線からの角度（これがviewingAngle以下なら見える）
     };
-
-    private Vec3d zeros;
 
     // Start is called before the first frame update
     void Start()
@@ -58,26 +55,24 @@ public class VisualSensor : MonoBehaviour
         currentHeadPos = headTransform.position;
 
         // 記憶対象に対して視覚情報を取る
-        /*foreach (GameObject target in character.Memory.MemoryTargets)
+        foreach (Memory.MemoryStruct memory in character.Memory.Memories)
         {
             VisualStruct temp = new VisualStruct();
-            Vector3 targetPos = target.transform.position;
+            Vector3 targetPos = memory.transform.position;
             Vector3 headToTarget = targetPos - currentHeadPos;
-            temp.target = target;
             temp.angle = Vector3.Angle(currentEyeDir, headToTarget);
+            if (temp.angle <= viewingAngle)
+            {
+                temp.isVisual = true;
+            }
+            else
+            {
+                temp.isVisual = false;
+            }
             visuaList.Add(temp);
-        }*/
+        }
         return visuaList;
     }
-
-    float FindAngle (Vector3 otherPos)
-    {
-        // 視界の方向と、目に対するオブジェクトの位置から角度を求める
-        Vector3 eyeToOther = otherPos - currentHeadPos;
-        float angle = Vector3.Angle(currentEyeDir, eyeToOther);
-        return angle;
-    }
-
 
     // 視線のギズモ表示
     void OnDrawGizmosSelected()
