@@ -51,6 +51,18 @@ public class Memory : MonoBehaviour
         }
     }
 
+    // 記憶上の位置を今のTransformの位置に更新する（感覚予測のためのstep分の更新）
+    public void UpdateMemoryPostureFromTransform ()
+    {
+        for (int i = 0; i < memories.Count; i++)
+        {
+            MemoryStruct temp = memories[i];
+            temp.memoryPos = memories[i].transform.position;
+            temp.memoryRot = memories[i].transform.rotation.eulerAngles;
+            memories[i] = temp;
+        }
+    }
+
     // 記憶情報の初期化
     public void InitMemories ()
     {
@@ -72,7 +84,7 @@ public class Memory : MonoBehaviour
         {
             memoryTargets.Remove(memories[i].target);
             MemoryStruct temp = memories[i];
-            SetComponentsFromMemoryTarget(temp);
+            temp = SetComponentsFromMemoryTarget(temp);
             memories[i] = temp;
         }
 
@@ -81,7 +93,7 @@ public class Memory : MonoBehaviour
         {
             MemoryStruct temp = new MemoryStruct();
             temp.target = target;
-            SetComponentsFromMemoryTarget(temp);
+            temp = SetComponentsFromMemoryTarget(temp);
             // 今の位置姿勢を記憶上の位置姿勢とする
             temp.memoryPos = temp.transform.position;
             temp.memoryRot = temp.transform.rotation.eulerAngles;
@@ -92,30 +104,38 @@ public class Memory : MonoBehaviour
     }
 
     // MemoryTargetがセットされたMemoryStructに対して他の要素を入れていく
-    private void SetComponentsFromMemoryTarget (MemoryStruct memory)
+    private MemoryStruct SetComponentsFromMemoryTarget (MemoryStruct memory)
     {
         memory.gameObject = memory.target.gameObject;
         memory.transform = memory.gameObject.transform;
         memory.phSolidBehaviour = memory.gameObject.GetComponent<PHSolidBehaviour>();
+        return memory;
     }
 
     // 記憶上の位置と信頼度を更新する
-    public void UpdateMemoryPostureAndConfidence (MemoryStruct memory, float percentage, float confidence)
+    public void UpdateMemory(MemoryStruct memory, float revisionRate, float confidence)
     {
-        CorrectMemoryPostureByPercentage(memory, percentage);
+        int index = memories.IndexOf(memory);
+        memory.memoryPos = revisionRate * memory.transform.position + (1 - revisionRate) * memory.memoryPos;
+        memory.memoryRot = revisionRate * memory.transform.rotation.eulerAngles + (1 - revisionRate) * memory.memoryRot;
         memory.confidence = confidence;
+        memories[index] = memory;
     }
 
-    // percentageが1に近いほど正確に誤差を直し、0に近いほどそのまま
-    public void CorrectMemoryPostureByPercentage (MemoryStruct memory, float percentage)
+    // revisionRateが1に近いほど正確に誤差を直し、0に近いほどそのまま
+    public void UpdatePosture (MemoryStruct memory, float revisionRate)
     {
-        memory.memoryPos = (1 - percentage) * memory.transform.position + percentage * memory.memoryPos;
-        memory.memoryRot = (1 - percentage) * memory.transform.rotation.eulerAngles + percentage * memory.memoryRot;
+        int index = memories.IndexOf(memory);
+        memory.memoryPos = revisionRate * memory.transform.position + (1 - revisionRate) * memory.memoryPos;
+        memory.memoryRot = revisionRate * memory.transform.rotation.eulerAngles + (1 - revisionRate) * memory.memoryRot;
+        memories[index] = memory;
     }
 
-    public void SetConfidence (MemoryStruct memory, float confidence)
+    public void UpdateConfidence (MemoryStruct memory, float confidence)
     {
+        int index = memories.IndexOf(memory);
         memory.confidence = confidence;
+        memories[index] = memory;
     }
 }
 
@@ -140,7 +160,7 @@ public class MemoryEditor : Editor
             if (memories[i].isDrawing && memories[i].gameObject != null)
             {
                 // ハンドルのオブジェクト名表示
-                Handles.Label(memories[i].memoryPos, memories[i].gameObject.transform.gameObject.name, style);
+                Handles.Label(memories[i].memoryPos, memories[i].gameObject.name, style);
 
                 Memory.MemoryStruct temp = memories[i];
 
