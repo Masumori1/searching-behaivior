@@ -7,56 +7,60 @@ using SprCs;
 using VGent;
 
 [DefaultExecutionOrder(0)]
-public class Comparison : MonoBehaviour
+public class CompareAndUpdate : MonoBehaviour
 {
-    [SerializeField] private PHSceneBehaviour phSceneBehaviour;
-    private PHSceneIf phScene;
-
-    private List<VisualSensor.VisualStruct> realVisual, expectedVisual;
-    private List<TactileSensor.TactileStruct> realTactile, expectedTactile;
+    private VisualSensor.VisualStruct[] realVisual, expectedVisual;
+    private TactileSensor.TactileStruct[] realTactile, expectedTactile;
 
     private Character character;
 
     private void Start()
     {
-        phScene = phSceneBehaviour.phScene;
         character = GetComponent<Character>();
     }
 
     private void FixedUpdate()
     {
-        if (phScene == null)
+        if (character.PHScene == null)
         {
             return;
         }
 
         // 実際の感覚情報を受け取る
         realVisual = character.VisualSensor.FindVisualInfo();
-        //realTactile = character.TactileSensor.FindTactileInfo();
+        realTactile = character.TactileSensor.FindTactileInfo();
 
 
-        // 感覚情報の統合
-
-
-
-        // 記憶の更新
+        // 感覚情報の比較、更新
+        CompareResultAndUpdateMemories();
 
 
         // 今の状態を保存する
         ObjectStatesIf state = ObjectStatesIf.Create();
-        state.SaveState(phScene);
+        state.SaveState(character.PHScene);
 
         // 記憶位置にオブジェクトを置きなおす
 
         // １ステップ進めて次の予測感覚情報を受け取る
-        phScene.Step();
+        character.PHScene.Step();
         expectedVisual = character.VisualSensor.FindVisualInfo();
         expectedTactile = character.TactileSensor.FindTactileInfo();
 
+        // 予測のための記憶位置の更新
+        character.Memory.UpdateMemoryPostureFromTransform();
+
 
         // 元の状態に戻す
-        state.LoadState(phScene);
+        state.LoadState(character.PHScene);
 
         // 外で本来の1ステップ分進むので、ここはこれで終了
+    }
+
+    private void CompareResultAndUpdateMemories ()
+    {
+        if (expectedVisual == null)
+        {
+
+        }
     }
 }

@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-using SprCs;
 using VGent;
 
 #if UNITY_EDITOR
@@ -22,16 +21,15 @@ public class VisualSensor : MonoBehaviour
     {
         public bool isVisual;   // 見えているか
         public float angle;     // 視線からの角度（これがviewingAngle以下なら見える）
+        public float depth;     // 奥行き
     };
 
-    // Start is called before the first frame update
     void Start()
     {
         character = GetComponent<Character>();
         headTransform = character.Body["Head"].transform;
     }
 
-    // Update is called once per frame
     void FixedUpdate()
     {
         // 視界の向き調整
@@ -48,19 +46,21 @@ public class VisualSensor : MonoBehaviour
     }
 
     // 頭から記憶対象までと目の角度を視覚情報としてまとめて返す
-    public List<VisualStruct> FindVisualInfo ()
+    public VisualStruct[] FindVisualInfo ()
     {
-        List<VisualStruct> visuaList = new List<VisualStruct>();
+        VisualStruct[] visuaList = new VisualStruct[character.Memory.Memories.Count];
         currentEyeDir = vrmLookController.FindEyeDir();
         currentHeadPos = headTransform.position;
+        List<Memory.MemoryStruct> memories = character.Memory.Memories;
 
         // 記憶対象に対して視覚情報を取る
-        foreach (Memory.MemoryStruct memory in character.Memory.Memories)
+        for (int i = 0; i < character.Memory.Memories.Count; i++)
         {
             VisualStruct temp = new VisualStruct();
-            Vector3 targetPos = memory.transform.position;
+            Vector3 targetPos = memories[i].transform.position;
             Vector3 headToTarget = targetPos - currentHeadPos;
             temp.angle = Vector3.Angle(currentEyeDir, headToTarget);
+            temp.depth = Vector3.Distance(currentHeadPos, targetPos);
             if (temp.angle <= viewingAngle)
             {
                 temp.isVisual = true;
@@ -69,7 +69,7 @@ public class VisualSensor : MonoBehaviour
             {
                 temp.isVisual = false;
             }
-            visuaList.Add(temp);
+            visuaList[i] = temp;
         }
         return visuaList;
     }

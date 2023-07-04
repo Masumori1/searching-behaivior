@@ -3084,6 +3084,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vrmLookController: {fileID: 7962441013160689465}
+  viewingAngle: 30
 --- !u!114 &724297179
 MonoBehaviour:
   m_ObjectHideFlags: 0

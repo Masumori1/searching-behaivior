@@ -11,6 +11,7 @@ public class Memory : MonoBehaviour
     {
         get { return memories; }
     }
+
     [SerializeField] float defaultConfidence = 60f;     // 0 ～ 100
 
     [System.Serializable]
@@ -18,12 +19,9 @@ public class Memory : MonoBehaviour
     {
         public bool isDrawing;
         public MemoryTarget target;
-        [HideInInspector]
-        public GameObject gameObject;
-        [HideInInspector]
-        public Transform transform;
-        [HideInInspector]
-        public PHSolidBehaviour phSolidBehaviour;
+        [HideInInspector] public GameObject gameObject;
+        [HideInInspector] public Transform transform;
+        [HideInInspector] public PHSolidBehaviour phSolidBehaviour;
         public Vector3 memoryPos, memoryRot;
         public float confidence;
     }

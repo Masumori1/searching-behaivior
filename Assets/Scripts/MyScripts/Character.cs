@@ -7,6 +7,12 @@ namespace VGent
 {
     public class Character : MonoBehaviour
     {
+        [SerializeField] PHSceneIf phScene;
+        public PHSceneIf PHScene
+        {
+            get { return phScene; }
+        }
+
         [SerializeField] Body body;
         public Body Body
         {
@@ -44,20 +50,6 @@ namespace VGent
                 }
                 return tactileSensor;
             }
-        }
-
-        public bool IfIncludeBody(PHSolidIf other)
-        {
-            // bodyの持つ全てのboneについてのforループ
-            foreach (var bone in body.bones)
-            {
-                // boneから取り出したPHSolidがnullでなく、otherと合えばotherは体の一部
-                if (bone.solid != null && bone.solid.phSolid == other)
-                {
-                    return true;
-                }
-            }
-            return false;
         }
     }
 }
