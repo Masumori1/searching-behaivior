@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 using SprCs;
 using VGent;
@@ -11,8 +12,8 @@ public class TactileSensor : MonoBehaviour
 
     public struct TactileStruct
     {
-        public GameObject other;
-        public float collisionForce;
+        public List<GameObject> other;
+        public List<float> collisionForce;
     };
 
     void Start ()
@@ -26,6 +27,12 @@ public class TactileSensor : MonoBehaviour
     public TactileStruct[] FindTactileInfo ()
     {
         TactileStruct[] result = new TactileStruct[character.Memory.Memories.Count];
+        for (int i = 0; i < result.Length; i++)
+        {
+            result[i].other = new List<GameObject>();
+            result[i].collisionForce = new List<float>();
+
+        }
 
         // 衝突している内、体に当たっている体以外の物を、その力も含めてリストに入れる
         // 2重ループなので衝突点が多いと計算量が大きくなりすぎるかも
@@ -69,8 +76,8 @@ public class TactileSensor : MonoBehaviour
                 int ind = FindIndexOfMemories(other);
                 if (ind >= 0)
                 {
-                    result[ind].other = other;
-                    result[ind].collisionForce = (float)force.norm();
+                    result[ind].other.Add(other);
+                    result[ind].collisionForce.Add((float)force.norm());
                 }
             }
         }

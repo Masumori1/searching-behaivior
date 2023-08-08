@@ -5,7 +5,6 @@ using VGent;
 
 public class Memory : MonoBehaviour
 {
-    // 下のEditorのためにpublicだけど他から直接取得して欲しくない
     [SerializeField] private List<MemoryStruct> memories;
     public List<MemoryStruct> Memories
     {
@@ -111,6 +110,7 @@ public class Memory : MonoBehaviour
     }
 
     // 記憶上の位置と信頼度を更新する
+    // revisionRateが1に近いほど正確に誤差を直し、0に近いほどそのまま
     public void UpdateMemory(MemoryStruct memory, float revisionRate, float confidence)
     {
         int index = memories.IndexOf(memory);
@@ -120,7 +120,6 @@ public class Memory : MonoBehaviour
         memories[index] = memory;
     }
 
-    // revisionRateが1に近いほど正確に誤差を直し、0に近いほどそのまま
     public void UpdatePosture (MemoryStruct memory, float revisionRate)
     {
         int index = memories.IndexOf(memory);
