@@ -3,7 +3,10 @@ using UnityEngine;
 using SprUnity;
 using SprCs;
 
-public class TargetObject : MonoBehaviour
+// 掴む対象に付けるクラス、掴まれた場合、手とバネで結ぶ
+// バネのsocketとかを渡すのが面倒なので、複数キャラの場合はバネを増やしたい
+// 他の方法も考えられるけど、とりあえずは簡単のため一人用、右手のみで作る
+public class GrabbedObject : MonoBehaviour
 {
     private Transform handleTransform;
     private Transform rightHandTransform;

@@ -21,21 +21,21 @@ public class Memory : MonoBehaviour
         [HideInInspector] public GameObject gameObject;
         [HideInInspector] public Transform transform;
         [HideInInspector] public PHSolidBehaviour phSolidBehaviour;
+        [HideInInspector] public STATE state;
         public Vector3 memoryPos, memoryRot;
         public float confidence;
+    }
+
+    public enum STATE
+    {
+        RELEASED,   // 放されている状態、シミュレーションに誤差付ける
+        GRABBED     // 掴まれている状態、シミュレーションに誤差を付けない
     }
 
     public void Start()
     {
         // 記憶情報の初期化
         InitMemories();
-    }
-
-    private void FixedUpdate()
-    {
-        // TODO
-        // 誤差乗せる
-
     }
 
     // 実際の位置を記憶上の位置に変える
@@ -97,6 +97,21 @@ public class Memory : MonoBehaviour
             temp.confidence = defaultConfidence;
 
             memories.Add(temp);
+        }
+    }
+
+    // 状態更新
+    public void UpdateMemoryState (GameObject target, STATE state)
+    {
+        for (int i = 0; i < memories.Count; i++)
+        {
+            if (memories[i].gameObject == target)
+            {
+                MemoryStruct tempMemory = memories[i];
+                tempMemory.state = state;
+                memories[i] = tempMemory;
+                return;
+            }
         }
     }
 

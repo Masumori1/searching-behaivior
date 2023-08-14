@@ -1,38 +1,35 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
+using VGent;
 
 public class GrabController : MonoBehaviour
 {
+    // 今掴んでいるオブジェクト
     [SerializeField]
-    private List<TargetObject> grabObjects;
+    private List<GrabbedObject> grabObjects;
 
-    // 目標達成したか失敗を返す関数
-    public void MoveTowardGoal (bool grab, TargetObject target)
+    private Character character;
+
+    private void Start()
     {
-        if (grab == ReplyIfGrab(target))    // すでに目標を達成している場合
-        {
-            // 次に進む
-        }
-        else            // 目標未達成の場合
-        {
-            // それぞれの動作を指示する
-            
-        }
+        character = GetComponent<Character>();
     }
 
     // 掴んでいるかを返す関数
-    private bool ReplyIfGrab (TargetObject target)
+    private bool ReplyIfGrab (GrabbedObject target)
     {
         return grabObjects.Contains(target);
     }
 
-    public void Add(TargetObject target)
+    public void Add(GrabbedObject target)
     {
         grabObjects.Add(target);
+        character.Memory.UpdateMemoryState(target.gameObject, Memory.STATE.GRABBED);
     }
 
-    public void Remove(TargetObject target)
+    public void Remove(GrabbedObject target)
     {
         grabObjects.Remove(target);
+        character.Memory.UpdateMemoryState(target.gameObject, Memory.STATE.RELEASED);
     }
 }

@@ -18,7 +18,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         public ActionTargetOutputNodeBase grabAction;
         public ActionTargetOutputNodeBase releaseAction;
 
-        private TargetObject target;
+        private GrabbedObject target;
 
         private GrabController grabController;
         static float releaseExpTime = 0.5f;
@@ -38,7 +38,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
             else
             {
-                target = perceptionObject.GetComponent<TargetObject>();
+                target = perceptionObject.GetComponent<GrabbedObject>();
                 if (target == null)
                 {
                     Debug.Log("PerceptionObjectにTargetObjectクラスが入っていません");
