@@ -12,6 +12,10 @@ public class VisualSensor : MonoBehaviour
     private Character character;
     [SerializeField] private UseVRMLookAtForVGentLookController vrmLookController;
     [SerializeField] private float viewingAngle = 30;
+    public float ViewingAngle
+    {
+        get { return viewingAngle; }
+    }
 
     private Vector3 currentEyeDir;
     private Transform headTransform;

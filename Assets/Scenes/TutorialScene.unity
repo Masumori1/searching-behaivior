@@ -3097,7 +3097,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee841a4c691562458d459a4f13d57f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anyPHSolidBehaviour: {fileID: 7962441012959451703}
 --- !u!114 &724297180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3107,10 +3106,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 724297171}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70a20aa9c56be12458034fd155c7c109, type: 3}
+  m_Script: {fileID: 11500000, guid: 703eac0eb5773c14e893ec8c6b9b6394, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  phSceneBehaviour: {fileID: 1614931196}
 --- !u!1 &775735043 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 447017102335322839, guid: d5fa8b51f299df746af94b1b63f9195c,

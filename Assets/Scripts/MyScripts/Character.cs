@@ -1,16 +1,14 @@
 ﻿using UnityEngine;
 
 using SprCs;
-using VGent;
-
 namespace VGent
 {
     public class Character : MonoBehaviour
     {
-        [SerializeField] PHSceneIf phScene;
+        [SerializeField] PHSceneBehaviour phSceneBehaviour;
         public PHSceneIf PHScene
         {
-            get { return phScene; }
+            get { return phSceneBehaviour.phScene; }
         }
 
         [SerializeField] Body body;

@@ -11,7 +11,7 @@ public class Memory : MonoBehaviour
         get { return memories; }
     }
 
-    [SerializeField] float defaultConfidence = 60f;     // 0 ～ 100
+    [SerializeField] float defaultConfidence = 0.6f;     // 0 ～ 1
 
     [System.Serializable]
     public struct MemoryStruct
