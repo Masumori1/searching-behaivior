@@ -9,11 +9,13 @@ public class TactileSensor : MonoBehaviour
     private Character character;
     private Vec3d zeros;
     private PHSceneIf phScene;
+    private PHSolidIf rightHand;
 
+    // 記憶上の物それぞれに対する触覚情報
+    // 今は要素が1つしかないけど、今後増えるかもしれないので構造体にしておく
     public struct TactileStruct
     {
-        public List<GameObject> other;
-        public List<float> collisionForce;
+        public bool ifTactile;  // 右手に触れているか
     };
 
     void Start ()
@@ -27,22 +29,15 @@ public class TactileSensor : MonoBehaviour
     public TactileStruct[] FindTactileInfo ()
     {
         TactileStruct[] result = new TactileStruct[character.Memory.Memories.Count];
-        for (int i = 0; i < result.Length; i++)
-        {
-            result[i].other = new List<GameObject>();
-            result[i].collisionForce = new List<float>();
 
-        }
-
-        // 衝突している内、体に当たっている体以外の物を、その力も含めてリストに入れる
-        // 2重ループなので衝突点が多いと計算量が大きくなりすぎるかも
+        // 衝突している内、手に当たっている体以外の物をリストに入れる
         for (int i = 0; i < phScene.NContacts(); i++)
         {
             PHContactPointIf contactPoint = phScene.GetContact(i);
             GameObject other;
 
             // 体以外で体とぶつかっている物があるか調べる
-            if (IfIncludeBody(contactPoint.GetSocketSolid()))
+            if (contactPoint.GetSocketSolid() == rightHand)
             {
                 if (IfIncludeBody(contactPoint.GetPlugSolid()))
                 {
@@ -56,7 +51,7 @@ public class TactileSensor : MonoBehaviour
             }
             else
             {
-                if (IfIncludeBody(contactPoint.GetPlugSolid()))
+                if (contactPoint.GetPlugSolid() == rightHand)
                 {
                     other = SprBehaviour.GetBehaviour<PHSolidBehaviour>(contactPoint.GetSocketSolid()).transform.gameObject;
                 }
@@ -76,8 +71,7 @@ public class TactileSensor : MonoBehaviour
                 int ind = FindIndexOfMemories(other);
                 if (ind >= 0)
                 {
-                    result[ind].other.Add(other);
-                    result[ind].collisionForce.Add((float)force.norm());
+                    result[ind].ifTactile = true;
                 }
             }
         }

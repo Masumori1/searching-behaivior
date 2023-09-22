@@ -17,6 +17,12 @@ namespace VGent
             get { return body; }
         }
 
+        [SerializeField] PHSolidBehaviour rightHand;
+        public PHSolidBehaviour RightHand
+        {
+            get { return rightHand; }
+        }
+
         [SerializeField] Memory memory;
         public Memory Memory
         {

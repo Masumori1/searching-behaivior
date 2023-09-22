@@ -479,6 +479,49 @@ MonoBehaviour:
       wx: 0
       wy: 0
       wz: 0
+--- !u!1 &56691282
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 56691284}
+  - component: {fileID: 56691283}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &56691283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56691282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8498a6fd9d9f6f4586eb861541c6a7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &56691284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56691282}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.12141294, y: 1.1442623, z: 0.26555985}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 12
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &66191882 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2944481832998224991, guid: d5fa8b51f299df746af94b1b63f9195c,
@@ -2990,6 +3033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 644457783e52552438a2c3ed62d6dc60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  phSceneBehaviour: {fileID: 1614931196}
   body: {fileID: 7962441013160689461}
   memory: {fileID: 724297176}
 --- !u!114 &724297175
@@ -3023,6 +3067,7 @@ MonoBehaviour:
     gameObject: {fileID: 689224718}
     transform: {fileID: 0}
     phSolidBehaviour: {fileID: 0}
+    state: 0
     memoryPos: {x: -0.23949935, y: 1.0024148, z: 0.50295293}
     memoryRot: {x: 359.62677, y: 200.99997, z: -0.0000000066702475}
     confidence: 80
@@ -3104,7 +3149,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724297171}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 703eac0eb5773c14e893ec8c6b9b6394, type: 3}
   m_Name: 
