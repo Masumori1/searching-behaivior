@@ -3035,6 +3035,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   phSceneBehaviour: {fileID: 1614931196}
   body: {fileID: 7962441013160689461}
+  rightHand: {fileID: 7962441012655123360}
   memory: {fileID: 724297176}
 --- !u!114 &724297175
 MonoBehaviour:

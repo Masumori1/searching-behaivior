@@ -15,7 +15,7 @@ public class TactileSensor : MonoBehaviour
     // 今は要素が1つしかないけど、今後増えるかもしれないので構造体にしておく
     public struct TactileStruct
     {
-        public bool ifTactile;  // 右手に触れているか
+        public bool isTactile;  // 右手に触れているか
     };
 
     void Start ()
@@ -71,7 +71,7 @@ public class TactileSensor : MonoBehaviour
                 int ind = FindIndexOfMemories(other);
                 if (ind >= 0)
                 {
-                    result[ind].ifTactile = true;
+                    result[ind].isTactile = true;
                 }
             }
         }

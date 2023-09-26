@@ -8,7 +8,7 @@ using VGent;
 
 [DefaultExecutionOrder(0)]
 public class CompareAndUpdate : MonoBehaviour
-{
+{/*
     private VisualSensor.VisualStruct[] realVisual, expectedVisual;
     private TactileSensor.TactileStruct[] realTactile, expectedTactile;
 
@@ -62,5 +62,5 @@ public class CompareAndUpdate : MonoBehaviour
         {
 
         }
-    }
+    }*/
 }

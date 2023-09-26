@@ -1,7 +1,6 @@
 ﻿using UnityEditor;
 using UnityEngine;
 using System.Collections.Generic;
-using VGent;
 
 public class Memory : MonoBehaviour
 {
@@ -11,7 +10,7 @@ public class Memory : MonoBehaviour
         get { return memories; }
     }
 
-    [SerializeField] float defaultConfidence = 0.6f;     // 0 ～ 1
+    [SerializeField] float defaultBelief = 0.6f;     // 0 ～ 1
 
     [System.Serializable]
     public struct MemoryStruct
@@ -22,8 +21,8 @@ public class Memory : MonoBehaviour
         [HideInInspector] public Transform transform;
         [HideInInspector] public PHSolidBehaviour phSolidBehaviour;
         [HideInInspector] public STATE state;
-        public Vector3 memoryPos, memoryRot;
-        public float confidence;
+        public Vector3 memoryPos;
+        public float belief;
     }
 
     public enum STATE
@@ -36,28 +35,6 @@ public class Memory : MonoBehaviour
     {
         // 記憶情報の初期化
         InitMemories();
-    }
-
-    // 実際の位置を記憶上の位置に変える
-    public void ChangePostureToMemories ()
-    {
-        foreach (MemoryStruct memory in memories)
-        {
-            memory.transform.position = memory.memoryPos;
-            memory.transform.rotation = Quaternion.Euler(memory.memoryRot);
-        }
-    }
-
-    // 記憶上の位置を今のTransformの位置に更新する（感覚予測のためのstep分の更新）
-    public void UpdateMemoryPostureFromTransform ()
-    {
-        for (int i = 0; i < memories.Count; i++)
-        {
-            MemoryStruct temp = memories[i];
-            temp.memoryPos = memories[i].transform.position;
-            temp.memoryRot = memories[i].transform.rotation.eulerAngles;
-            memories[i] = temp;
-        }
     }
 
     // 記憶情報の初期化
@@ -93,8 +70,7 @@ public class Memory : MonoBehaviour
             temp = SetComponentsFromMemoryTarget(temp);
             // 今の位置姿勢を記憶上の位置姿勢とする
             temp.memoryPos = temp.transform.position;
-            temp.memoryRot = temp.transform.rotation.eulerAngles;
-            temp.confidence = defaultConfidence;
+            temp.belief = defaultBelief;
 
             memories.Add(temp);
         }
@@ -103,16 +79,18 @@ public class Memory : MonoBehaviour
     // 状態更新
     public void UpdateMemoryState (GameObject target, STATE state)
     {
-        for (int i = 0; i < memories.Count; i++)
+        int ind = FindIndexOfMemories(target);
+        if (ind >= 0)
         {
-            if (memories[i].gameObject == target)
-            {
-                MemoryStruct tempMemory = memories[i];
-                tempMemory.state = state;
-                memories[i] = tempMemory;
-                return;
-            }
+            MemoryStruct tempMemory = memories[ind];
+            tempMemory.state = state;
+            memories[ind] = tempMemory;
         }
+        else
+        {
+            Debug.Log("記憶対象以外が渡された");
+        }
+        return;
     }
 
     // MemoryTargetがセットされたMemoryStructに対して他の要素を入れていく
@@ -126,28 +104,53 @@ public class Memory : MonoBehaviour
 
     // 記憶上の位置と信頼度を更新する
     // revisionRateが1に近いほど正確に誤差を直し、0に近いほどそのまま
-    public void UpdateMemory(MemoryStruct memory, float revisionRate, float confidence)
+    public void ReviseMemory(MemoryStruct memory, float revisionRate, float belief)
     {
         int index = memories.IndexOf(memory);
         memory.memoryPos = revisionRate * memory.transform.position + (1 - revisionRate) * memory.memoryPos;
-        memory.memoryRot = revisionRate * memory.transform.rotation.eulerAngles + (1 - revisionRate) * memory.memoryRot;
-        memory.confidence = confidence;
+        memory.belief = belief;
         memories[index] = memory;
     }
 
-    public void UpdatePosture (MemoryStruct memory, float revisionRate)
+    public void RevisePosture (int index, float revisionRate)
     {
-        int index = memories.IndexOf(memory);
+        MemoryStruct memory = memories[index];
         memory.memoryPos = revisionRate * memory.transform.position + (1 - revisionRate) * memory.memoryPos;
-        memory.memoryRot = revisionRate * memory.transform.rotation.eulerAngles + (1 - revisionRate) * memory.memoryRot;
         memories[index] = memory;
     }
 
-    public void UpdateConfidence (MemoryStruct memory, float confidence)
+    public void UpdateMemory (int index, Vector3 pos, float belief)
+    {
+        MemoryStruct memory = memories[index];
+        memory.memoryPos = pos;
+        memory.belief = belief;
+        memories[index] = memory;
+    }
+
+    public void UpdatePosture(int index, Vector3 pos)
+    {
+        MemoryStruct memory = memories[index];
+        memory.memoryPos = pos;
+        memories[index] = memory;
+    }
+
+    public void UpdateBelief (MemoryStruct memory, float belief)
     {
         int index = memories.IndexOf(memory);
-        memory.confidence = confidence;
+        memory.belief = belief;
         memories[index] = memory;
+    }
+
+    private int FindIndexOfMemories (GameObject obj)
+    {
+        for (int i = 0; i < memories.Count; i++)
+        {
+            if (memories[i].gameObject == obj)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 }
 
@@ -178,18 +181,10 @@ public class MemoryEditor : Editor
 
                 // 位置のハンドル
                 EditorGUI.BeginChangeCheck();
-                Vector3 newPos = Handles.PositionHandle(memories[i].memoryPos, Quaternion.Euler(memories[i].memoryRot));
+                Vector3 newPos = Handles.PositionHandle(memories[i].memoryPos, Quaternion.Euler(memories[i].gameObject.transform.rotation.eulerAngles));
                 if (EditorGUI.EndChangeCheck())
                 {
                     temp.memoryPos = newPos;
-                }
-
-                // 姿勢のハンドル
-                EditorGUI.BeginChangeCheck();
-                Quaternion newRot = Handles.RotationHandle(Quaternion.Euler(memories[i].memoryRot), memories[i].memoryPos);
-                if (EditorGUI.EndChangeCheck())
-                {
-                    temp.memoryRot = newRot.eulerAngles;
                 }
 
                 memories[i] = temp;
