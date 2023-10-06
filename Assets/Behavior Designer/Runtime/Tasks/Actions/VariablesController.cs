@@ -1,0 +1,62 @@
+﻿using UnityEditor;
+using UnityEngine;
+using VGent;
+
+namespace BehaviorDesigner.Runtime.Tasks
+{
+    public class VariablesController : Action
+    {
+        private bool ifAbove;
+        private const string ifAboveName = "aboveTable";
+        private bool isClose;
+        private const string isCloseName = "closeToGrab";
+        private bool isGrabbing;
+        private const string isGrabbingName = "grabbing";
+
+        private Character character;
+        private PHSolidBehaviour rightHandSolid;
+        [SerializeField] private GameObject table;
+        [SerializeField] private GameObject grabTarget;
+        [SerializeField] private float tableHight = 0.1f;
+        [SerializeField] private float grabbableDistance = 0.1f;
+
+        public override void OnAwake()
+        {
+            base.OnAwake();
+            ifAbove = (bool) this.Owner.GetVariable(ifAboveName).GetValue();
+            isClose = (bool)this.Owner.GetVariable(isCloseName).GetValue();
+            isGrabbing = (bool)this.Owner.GetVariable(isGrabbingName).GetValue();
+
+            character = this.GetComponent<Character>();
+            rightHandSolid = this.GetComponent<Character>().RightHand;
+        }
+
+        public override TaskStatus OnUpdate()
+        {
+            SprCs.Posed handPose = rightHandSolid.phSolid.GetPose();
+            Vector3 handPos = new Vector3((float)handPose.px, (float)handPose.py, (float)handPose.pz);
+
+            bool ifAboveTemp = handPos.y > (character.Memory.GetPos(table).y + tableHight);
+            if (ifAbove != ifAboveTemp)
+            {
+                ifAbove = !ifAbove;
+                this.Owner.GetVariable(ifAboveName).SetValue(ifAbove);
+            }
+
+            bool isCloseTemp = grabbableDistance > Vector3.Distance(handPos, character.Memory.GetPos(grabTarget));
+            if (isClose != isCloseTemp)
+            {
+                isClose = !isClose;
+                this.Owner.GetVariable(isCloseName).SetValue(isClose);
+            }
+
+            bool isGrabbingTemp = character.GrabController.IfGrab(grabTarget);
+            if (isGrabbing != isGrabbingTemp)
+            {
+                isGrabbing = !isGrabbing;
+                this.Owner.GetVariable(isGrabbingName).SetValue(isGrabbing);
+            }
+            return TaskStatus.Running;
+        }
+    }
+}

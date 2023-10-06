@@ -16,9 +16,21 @@ public class GrabController : MonoBehaviour
     }
 
     // 掴んでいるかを返す関数
-    private bool ReplyIfGrab (GrabbedObject target)
+    private bool IfGrab (GrabbedObject target)
     {
         return grabObjects.Contains(target);
+    }
+
+    public bool IfGrab(GameObject target)
+    {
+        foreach (GrabbedObject obj in grabObjects)
+        {
+            if (obj.gameObject == target)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void Add(GrabbedObject target)

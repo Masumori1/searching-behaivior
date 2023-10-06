@@ -55,9 +55,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                 }
             }
 
-            // TODO
-            // GrabControllerの取得方法これで良いか悩む
-            grabController = this.gameObject.GetComponent<GrabController>();
+            grabController = this.gameObject.GetComponent<Character>().GrabController;
         }
 
         public override TaskStatus OnUpdate()

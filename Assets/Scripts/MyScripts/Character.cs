@@ -1,8 +1,10 @@
 ﻿using UnityEngine;
 
 using SprCs;
+
 namespace VGent
 {
+    [DefaultExecutionOrder(-1)]
     public class Character : MonoBehaviour
     {
         [SerializeField] PHSceneBehaviour phSceneBehaviour;
@@ -53,6 +55,20 @@ namespace VGent
                     tactileSensor = GetComponent<TactileSensor>();
                 }
                 return tactileSensor;
+            }
+        }
+
+
+        GrabController grabController;
+        public GrabController GrabController
+        {
+            get
+            {
+                if (grabController == null)
+                {
+                    grabController = GetComponent<GrabController>();
+                }
+                return grabController;
             }
         }
     }
