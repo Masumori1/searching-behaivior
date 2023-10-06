@@ -141,6 +141,12 @@ public class Memory : MonoBehaviour
         memories[index] = memory;
     }
 
+    public Vector3 GetPos (GameObject obj)
+    {
+        int index = FindIndexOfMemories(obj);
+        return memories[index].memoryPos;
+    }
+
     private int FindIndexOfMemories (GameObject obj)
     {
         for (int i = 0; i < memories.Count; i++)

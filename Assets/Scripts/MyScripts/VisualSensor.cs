@@ -22,7 +22,6 @@ public class VisualSensor : MonoBehaviour
 
     private Vector3 currentEyeDir;
     private Transform headTransform;
-    private Vector3 currentHeadPos;
 
     private Matrix<float> toHeadLocalMatrix;    // 数式上のA
 
@@ -44,14 +43,13 @@ public class VisualSensor : MonoBehaviour
     void FixedUpdate()
     {
         toHeadLocalMatrix = FindToHeadLocalMatrix();    // 頭の姿勢に応じて毎ステップ更新
+        currentEyeDir = vrmLookController.FindEyeDir();
     }
 
     // 頭から記憶対象までと目の角度を視覚情報としてまとめて返す
     public VisualStruct[] FindVisualInfo ()
     {
         VisualStruct[] visualList = new VisualStruct[character.Memory.Memories.Count];
-        currentEyeDir = vrmLookController.FindEyeDir();
-        currentHeadPos = headTransform.position;
         List<Memory.MemoryStruct> memories = character.Memory.Memories;
 
         // 記憶対象に対して視覚情報を取る
@@ -59,7 +57,7 @@ public class VisualSensor : MonoBehaviour
         {
             VisualStruct temp = new VisualStruct();
             Vector3 targetPos = memories[i].transform.position;
-            Vector3 headToTarget = targetPos - currentHeadPos;
+            Vector3 headToTarget = targetPos - headTransform.position;
             temp.angle = Vector3.Angle(currentEyeDir, headToTarget);
             if (temp.angle <= viewingAngle)
             {
@@ -105,16 +103,18 @@ public class VisualSensor : MonoBehaviour
         return FindPolars(posW);
     }
 
+    // (x, y, z)から極座標を返す
     public Vector<float> FindPolars(Vector<float> posW)
     {
         Vector<float> result = Vector<float>.Build.Dense(3);
 
         // 頭中心のローカル変換
-        Vector<float> posL = toHeadLocalMatrix * posW;
+        Vector<float> posW2 = Vector<float>.Build.DenseOfArray(new float[]{ posW[0], posW[1], posW[2], 1});
+        Vector<float> posL = toHeadLocalMatrix * posW2;
 
         result[0] = Mathf.Sqrt(posL[0] * posL[0] + posL[1] * posL[1] + posL[2] * posL[2]);
-        result[1] = Mathf.Atan(-posL[1] / Mathf.Sqrt(posL[0] * posL[0] + posL[2] * posL[2]));
-        result[2] = Mathf.Atan(posL[0] / posL[2]);
+        result[1] = Mathf.Atan2(-posL[1], Mathf.Sqrt(posL[0] * posL[0] + posL[2] * posL[2]));
+        result[2] = Mathf.Atan2(posL[0], posL[2]);
 
         return result;
     }
@@ -123,14 +123,16 @@ public class VisualSensor : MonoBehaviour
     private Matrix<float> FindToHeadLocalMatrix ()
     {
         Matrix<float> mat;
-        Quaternion rot = headTransform.rotation;
+        Vector3 pos = headTransform.position;
+        Quaternion rot = Quaternion.FromToRotation(new Vector3(0, 0, 1), currentEyeDir);
 
         // ローカル→ワールドの行列を定義
         mat = Matrix<float>.Build.DenseOfArray(new float[,]
         {
-                { (rot.x*rot.x - rot.y*rot.y - rot.z*rot.z + rot.w*rot.w), (2*(rot.x*rot.y + rot.z*rot.w)), (2*(rot.x*rot.z - rot.y*rot.w)), currentHeadPos.x },
-                { (2*(rot.x*rot.y - rot.z*rot.w)), (-rot.x*rot.x + rot.y*rot.y - rot.z*rot.z + rot.w*rot.w), (2*(rot.y*rot.z + rot.x*rot.w)), currentHeadPos.y },
-                { (2*(rot.x*rot.z + rot.y*rot.w)), (2*(rot.y*rot.z - rot.x*rot.w)), (-rot.x*rot.x - rot.y*rot.y + rot.z*rot.z + rot.w*rot.w), currentHeadPos.z },
+                { (rot.x*rot.x - rot.y*rot.y - rot.z*rot.z + rot.w*rot.w), (2*(rot.x*rot.y + rot.z*rot.w)), (2*(rot.x*rot.z - rot.y*rot.w)), pos.x },
+                { (2*(rot.x*rot.y - rot.z*rot.w)), (-rot.x*rot.x + rot.y*rot.y - rot.z*rot.z + rot.w*rot.w), (2*(rot.y*rot.z + rot.x*rot.w)), pos.y },
+                { (2*(rot.x*rot.z + rot.y*rot.w)), (2*(rot.y*rot.z - rot.x*rot.w)), (-rot.x*rot.x - rot.y*rot.y + rot.z*rot.z + rot.w*rot.w), pos.z },
+                { 0, 0, 0, 1 }
         });
 
         mat = mat.Inverse();    // ワールド→ローカルにする

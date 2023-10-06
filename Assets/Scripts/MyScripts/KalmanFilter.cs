@@ -35,15 +35,15 @@ public class KalmanFilter : MonoBehaviour
         });
         matQ = Matrix<float>.Build.DenseOfArray(new float[,]
         {
-            { 0.02f, 0, 0, 0 },
-            { 0, 0.01f, 0, 0 },
-            { 0, 0, 0.02f, 0 },
+            { 0.5f, 0.1f, 0.1f, 0 },
+            { 0.1f, 0.3f, 0.2f, 0 },
+            { 0.1f, 0.2f, 0.5f, 0 },
             { 0, 0, 0, 0 }
         });
         matPs = new Matrix<float>[character.Memory.Memories.Count];
         for (int i = 0; i < matPs.Length; i++)
         {
-            matPs[i] = 2 * matQ;
+            matPs[i] = 1 * matQ;
         }
     }
 
@@ -78,9 +78,10 @@ public class KalmanFilter : MonoBehaviour
 
             Vector<float> e = Visual[i].polars - character.VisualSensor.FindPolars(x);
             Matrix<float> matS = matH * matPs[i] * matH.Transpose() + FindMatR(Visual[i], Tactile[i]);
-            Matrix<float> matK = matPs[i] * matH.Transpose().Transpose() * matS.Inverse();
+            Matrix<float> matK = matPs[i] * matH.Transpose() * matS.Inverse();
             x -= matK * e;
             matPs[i] = (matI - matK * matH) * matPs[i];
+            // Debug.Log("HPH : " + matH * matPs[i] * matH.Transpose() + "\nmatR : " + FindMatR(Visual[i], Tactile[i]));
 
             // 記憶の更新
             float belief = DevToBelief(character.Memory.Memories[i].belief, matPs[i]);
@@ -91,41 +92,31 @@ public class KalmanFilter : MonoBehaviour
     // 行列Rを求める
     private Matrix<float> FindMatR (VisualSensor.VisualStruct visual, TactileSensor.TactileStruct tactile)
     {
-        Matrix<float> matR;
+        Matrix<float> matR = Matrix<float>.Build.DenseOfArray(new float[,]
+        {
+            { 0.02f, 0.01f, 0.01f },
+            { 0.01f, 0.2f, 0.1f },
+            { 0.01f, 0.1f, 0.4f }
+        });
+        float scale;
         if (visual.isVisual)
         {
-            matR = Matrix<float>.Build.DenseOfArray(new float[,]
-            {
-                { 0.05f, 0.01f, 0.01f },
-                { 0.1f, 2f, 0.05f },
-                { 0.3f, 0.2f, 5f }
-            });
-            matR *= (visual.angle / character.VisualSensor.ViewingAngle + 3 * visual.polars[0]);
+            scale = 1e+5f * (visual.angle / character.VisualSensor.ViewingAngle + 3 * visual.polars[0]);
         }
         else if (tactile.isTactile)
         {
-            matR = Matrix<float>.Build.DenseOfArray(new float[,]
-            {
-                { 0.2f, 0.04f, 0.04f },
-                { 0.4f, 8f, 0.2f },
-                { 1.2f, 0.8f, 20f }
-            });
+            scale = 1e+2f;
         }
         else
         {
-            matR = Matrix<float>.Build.DenseOfArray(new float[,]
-            {
-                { float.MaxValue, float.MaxValue, float.MaxValue },
-                { float.MaxValue, float.MaxValue, float.MaxValue },
-                { float.MaxValue, float.MaxValue, float.MaxValue }
-            });
+            scale = 1e+6f;
         }
-        return matR;
+        return matR * scale;
     }
 
     // 分散から信念を求める
     private float DevToBelief (float currentBelief, Matrix<float> matP)
     {
-        return currentBelief + 0.2f / (1f + (float)matP.L2Norm());
+        return currentBelief + 0.2f / (1f + (float)matP.L1Norm());
     }
 }
