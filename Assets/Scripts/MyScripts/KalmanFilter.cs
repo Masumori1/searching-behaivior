@@ -7,6 +7,8 @@ using VGent;
 [DefaultExecutionOrder(0)]
 public class KalmanFilter : MonoBehaviour
 {
+    [SerializeField] private bool isUsing = true;   // falseの場合、フィルタを使わず正確な位置を記憶する
+
     private VisualSensor.VisualStruct[] Visual;
     private TactileSensor.TactileStruct[] Tactile;
 
@@ -49,6 +51,15 @@ public class KalmanFilter : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!isUsing)
+        {
+            for (int i = 0; i < matPs.Length; i++)
+            {
+                // 今の正確な位置で記憶を更新する
+                character.Memory.RevisePosture(i, 1);
+            }
+        }
+
         // 感覚情報を受け取る
         Visual = character.VisualSensor.FindVisualInfo();
         Tactile = character.TactileSensor.FindTactileInfo();
