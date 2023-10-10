@@ -29,6 +29,9 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         protected STATUS nowStatus;
 
+        protected bool actionEnd = false;   // 動作終了したか、親に戻ってもリセットされない
+        [SerializeField] protected SharedVariable[] endConditions;      // 終了条件
+
         // 前ノードからの開始タイミング
         [SerializeField]
         private float startTime = 0;
@@ -42,17 +45,20 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 body = this.gameObject.GetComponent<Character>().Body;
             }
-            if (perceptionObject != null && action != null)
-            {
-                // 動作対象が指定されていればそれに合わせる
-                ActionTargetGraph graph = (ActionTargetGraph)action.graph;
-                graph.SetInput<GameObject>(action.name, perceptionObject);
-            }
             ResetStatus();
         }
 
         public override TaskStatus OnUpdate()
         {
+            // 終了条件があり、それを満たしていれば成功とする
+            if (endConditions != null)
+            {
+                if (IfSatisfyEndConditions())
+                {
+                    return TaskStatus.Success;
+                }
+            }
+
             switch (nowStatus)
             {
                 case STATUS.BEFORE_WAIT:
@@ -73,8 +79,15 @@ namespace BehaviorDesigner.Runtime.Tasks
                 case STATUS.BEFORE_MOVE:
                     // モーションスタート
                     Debug.Log("Start " + FriendlyName);
-                    // SimpleStateMachine.StateMachine stateMachine = new SimpleStateMachine.StateMachine();
-                    // ActionStateMachine astateMachine = stateMachine as ActionStateMachine;
+                    // 対象位置の調整
+                    if (perceptionObject != null && action != null)
+                    {
+                        // 動作対象が指定されていればそれに合わせる
+                        // TargetGraph上で動作対象の名前はperceptionObjectの名前と同じ必要がある
+                        ActionTargetGraph graph = (ActionTargetGraph)action.graph;
+                        graph.SetInput<GameObject>(perceptionObject.name, perceptionObject);
+                    }
+
                     if (action != null && body != null)
                     {
                         // 設定された動作を実行する
@@ -94,9 +107,19 @@ namespace BehaviorDesigner.Runtime.Tasks
                     break;
 
                 case STATUS.AFTER_MOVE:
-                    // Debug.Log(Time.time);
                     // モーション終了
-                    return TaskStatus.Success;  // 成功を返し次に進む
+                    actionEnd = true;
+
+                    if ((endConditions == null) || IfSatisfyEndConditions())
+                    {
+                        // 終了条件が無い、もしくは終了条件を全て満たしていれば成功
+                        return TaskStatus.Success;
+                    }
+                    else
+                    {
+                        // 終了条件があるが満たされていなければ失敗
+                        return TaskStatus.Failure;
+                    }
             }
 
 
@@ -119,6 +142,18 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             yield return new WaitForSeconds(waitTime);
             nowStatus++;
+        }
+
+        protected bool IfSatisfyEndConditions ()
+        {
+            for (int i = 0; i < endConditions.Length; i++)
+            {
+                if (!(bool)endConditions[i].GetValue())
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         public virtual void ResetStatus ()
