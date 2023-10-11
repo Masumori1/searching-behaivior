@@ -28,7 +28,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             isGrabbing = (bool)this.Owner.GetVariable(isGrabbingName).GetValue();
 
             character = this.GetComponent<Character>();
-            rightHandSolid = this.GetComponent<Character>().RightHand;
+            rightHandSolid = character.Body[HumanBodyBones.RightHand].solid;
         }
 
         public override TaskStatus OnUpdate()

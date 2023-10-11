@@ -36,7 +36,7 @@ public class VisualSensor : MonoBehaviour
     void Start()
     {
         character = GetComponent<Character>();
-        headTransform = character.Body["Head"].transform;
+        headTransform = character.Body[HumanBodyBones.Head].transform;
         toHeadLocalMatrix = FindToHeadLocalMatrix();
     }
 
@@ -145,7 +145,7 @@ public class VisualSensor : MonoBehaviour
         if (EditorApplication.isPlaying)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawRay(character.Body["Head"].transform.position, vrmLookController.FindEyeDir() * 0.3f);
+            Gizmos.DrawRay(character.Body[HumanBodyBones.Head].transform.position, vrmLookController.FindEyeDir() * 0.3f);
         }
     }
 }
