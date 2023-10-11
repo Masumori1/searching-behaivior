@@ -7,11 +7,11 @@ namespace BehaviorDesigner.Runtime.Tasks
     public class VariablesController : Action
     {
         private bool ifAbove;
-        private const string ifAboveName = "aboveTable";
+        public const string ifAboveName = "aboveTable";
         private bool isClose;
-        private const string isCloseName = "closeToGrab";
+        public const string isCloseName = "closeToGrab";
         private bool isGrabbing;
-        private const string isGrabbingName = "grabbing";
+        public const string isGrabbingName = "grabbing";
 
         private Character character;
         private PHSolidBehaviour rightHandSolid;

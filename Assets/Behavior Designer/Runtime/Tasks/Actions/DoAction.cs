@@ -51,10 +51,11 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override TaskStatus OnUpdate()
         {
             // 終了条件があり、それを満たしていれば成功とする
-            if (endConditions != null)
+            if ((endConditions != null) && endConditions.Length > 0)
             {
                 if (IfSatisfyEndConditions())
                 {
+                    actionManager.QuitAction(action.name);
                     return TaskStatus.Success;
                 }
             }
@@ -93,7 +94,6 @@ namespace BehaviorDesigner.Runtime.Tasks
                         // 設定された動作を実行する
                         SubMovement subMoveMent = action.GetActionTarget().ActionWithBoneController
                             (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
-
                         actionTime = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
                         nowStatus = STATUS.MOVING;
                         movingTime = 0;
