@@ -11,7 +11,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected StateMachine.ExecutionStatus executer;
         public ActionTargetOutputNodeBase action;
         public GameObject perceptionObject;
-        protected static Body body;
+        protected static Character character;
 
         protected float spring = 1.0f;
         protected float damper = 1.0f;
@@ -41,10 +41,8 @@ namespace BehaviorDesigner.Runtime.Tasks
             base.OnAwake();
             actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
             executer = new StateMachine.ExecutionStatus();
-            if (body == null)
-            {
-                body = this.gameObject.GetComponent<Character>().Body;
-            }
+            character = this.gameObject.GetComponent<Character>();
+
             ResetStatus();
         }
 
@@ -86,14 +84,16 @@ namespace BehaviorDesigner.Runtime.Tasks
                         // 動作対象が指定されていればそれに合わせる
                         // TargetGraph上で動作対象の名前はperceptionObjectの名前と同じ必要がある
                         ActionTargetGraph graph = (ActionTargetGraph)action.graph;
-                        graph.SetInput<GameObject>(perceptionObject.name, perceptionObject);
+                        Vector3Node memoryPos = new Vector3Node();
+                        memoryPos.SetInput<Vector3>(character.Memory.GetPos(perceptionObject));
+                        graph.SetInput<Vector3Node>(perceptionObject.name, memoryPos);
                     }
 
-                    if (action != null && body != null)
+                    if (action != null && character.Body != null)
                     {
                         // 設定された動作を実行する
                         SubMovement subMoveMent = action.GetActionTarget().ActionWithBoneController
-                            (speed, body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
+                            (speed, character.Body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
                         actionTime = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
                         nowStatus = STATUS.MOVING;
                         movingTime = 0;
