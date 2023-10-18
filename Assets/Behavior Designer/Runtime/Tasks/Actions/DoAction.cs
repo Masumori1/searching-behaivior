@@ -84,9 +84,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                         // 動作対象が指定されていればそれに合わせる
                         // TargetGraph上で動作対象の名前はperceptionObjectの名前と同じ必要がある
                         ActionTargetGraph graph = (ActionTargetGraph)action.graph;
-                        Vector3Node memoryPos = new Vector3Node();
-                        memoryPos.SetInput<Vector3>(character.Memory.GetPos(perceptionObject));
-                        graph.SetInput<Vector3Node>(perceptionObject.name, memoryPos);
+                        graph.SetInput<Vector3>(perceptionObject.name, character.Memory.GetPos(perceptionObject));
                     }
 
                     if (action != null && character.Body != null)
