@@ -11,13 +11,12 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected StateMachine.ExecutionStatus executer;
         public ActionTargetOutputNodeBase action;
         public GameObject perceptionObject;
-        protected static Character character;
+        protected Character character;
 
         protected float spring = 1.0f;
         protected float damper = 1.0f;
         public float speed = 0.1f;
         protected float actionTime;
-
         protected float movingTime = 0;
 
         protected enum STATUS
@@ -29,19 +28,26 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         protected STATUS nowStatus;
 
+        [SerializeField] protected PreCondition[] preConditions;
+        public struct PreCondition
+        {
+            public GameObject target;
+            public float belief;
+        }
         protected bool actionEnd = false;   // 動作終了したか、親に戻ってもリセットされない
         [SerializeField] protected SharedVariable[] endConditions;      // 終了条件
 
         // 前ノードからの開始タイミング
         [SerializeField]
-        private float startTime = 0;
+        protected float startTime = 0;
+        protected float waitTime = 0;
 
         public override void OnAwake()
         {
             base.OnAwake();
             actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
             executer = new StateMachine.ExecutionStatus();
-            character = this.gameObject.GetComponent<Character>();
+            character = (Character)this.Owner.GetVariable("Character").GetValue();
 
             ResetStatus();
         }
@@ -61,7 +67,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             switch (nowStatus)
             {
                 case STATUS.BEFORE_WAIT:
-                    if (startTime <= 0)
+                    if ((startTime <= 0) || (startTime <= waitTime))
                     {
                         // 開始時間になっているので、状態を更新してもう一度行う
                         nowStatus++;
@@ -71,11 +77,17 @@ namespace BehaviorDesigner.Runtime.Tasks
                     else
                     {
                         // 開始時間まで待って状態を更新してもらう
-                        StartCoroutine(WaitAndUpdateStatus(startTime));
+                        waitTime += Time.deltaTime;
                     }
                     break;
 
                 case STATUS.BEFORE_MOVE:
+                    // 前提条件を満たしていなければ動作は開始しない
+                    if ((preConditions == null) || !IfSatisfyPreConditions())
+                    {
+                        break;
+                    }
+
                     // モーションスタート
                     Debug.Log("Start " + FriendlyName);
                     // 対象位置の調整
@@ -135,11 +147,23 @@ namespace BehaviorDesigner.Runtime.Tasks
             return startTime;
         }
 
-        // 動作開始時間まで待って状態を進める
+        // waitTime待って状態を進める
         protected IEnumerator WaitAndUpdateStatus (float waitTime)
         {
             yield return new WaitForSeconds(waitTime);
             nowStatus++;
+        }
+
+        protected bool IfSatisfyPreConditions ()
+        {
+            for (int i = 0; i < preConditions.Length; i++)
+            {
+                if (character.Memory.GetBelief(preConditions[i].target) < preConditions[i].belief)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         protected bool IfSatisfyEndConditions ()
@@ -158,6 +182,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             // Debug.Log("Reset " + FriendlyName);
             nowStatus = (int) STATUS.BEFORE_WAIT;
+            waitTime = 0f;
             movingTime = 0f;
         }
     }

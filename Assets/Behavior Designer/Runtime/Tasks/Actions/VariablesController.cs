@@ -12,8 +12,10 @@ namespace BehaviorDesigner.Runtime.Tasks
         public const string isCloseName = "closeToGrab";
         private bool isGrabbing;
         public const string isGrabbingName = "grabbing";
-
         private Character character;
+        public const string characterName = "Character";
+
+
         private PHSolidBehaviour rightHandSolid;
         [SerializeField] private GameObject table;
         [SerializeField] private GameObject grabTarget;
@@ -26,8 +28,8 @@ namespace BehaviorDesigner.Runtime.Tasks
             ifAbove = (bool) this.Owner.GetVariable(ifAboveName).GetValue();
             isClose = (bool)this.Owner.GetVariable(isCloseName).GetValue();
             isGrabbing = (bool)this.Owner.GetVariable(isGrabbingName).GetValue();
+            character = (Character)this.Owner.GetVariable(characterName).GetValue();
 
-            character = this.GetComponent<Character>();
             rightHandSolid = character.Body[HumanBodyBones.RightHand].solid;
         }
 

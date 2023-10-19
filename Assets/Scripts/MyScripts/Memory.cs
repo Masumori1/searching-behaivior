@@ -147,6 +147,12 @@ public class Memory : MonoBehaviour
         return memories[index].memoryPos;
     }
 
+    public float GetBelief (GameObject obj)
+    {
+        int index = FindIndexOfMemories(obj);
+        return memories[index].belief;
+    }
+
     private int FindIndexOfMemories (GameObject obj)
     {
         for (int i = 0; i < memories.Count; i++)

@@ -1,7 +1,5 @@
 using UnityEngine;
-using System.Collections;
 using VGent;
-using SimpleStateMachine;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -23,59 +21,32 @@ namespace BehaviorDesigner.Runtime.Tasks
         private float activeTime = 0;
         public float Duration ()
         {
-            return startTime + lookingTIme - activeTime;
+            return startTime - activeTime;
         }
 
         private LookController lookController;
-
-        private float lookingTIme = 1f;
-
-        private enum Status
-        {
-            INIT,
-            WAIT,
-            LOOKING,
-            LOOKED
-        }
-        Status nowStatus;
 
         public override void OnAwake()
         {
             base.OnAwake();
             ResetStatus();
-            lookController = GameObject.Find("BodyPhysicsModel").GetComponent<LookController>();
+            lookController = ((Character)this.Owner.GetVariable("Character").GetValue()).Body.gameObject.GetComponent<LookController>();
         }
 
         public override TaskStatus OnUpdate()
         {
-            // 見たら終わり
-            if (nowStatus == Status.LOOKED)
+            if (activeTime >= startTime)
             {
+                lookController.target = target;
                 return TaskStatus.Success;
-            }
-            else if (nowStatus == Status.INIT)
-            {
-                // 見るためのコルーチン始める
-                StartCoroutine(WaitAndLook());
             }
             activeTime += Time.deltaTime;
             return TaskStatus.Running;
         }
 
-        private IEnumerator WaitAndLook ()
-        {
-            nowStatus = Status.WAIT;
-            yield return new WaitForSeconds(startTime);
-            lookController.target = target;
-            nowStatus = Status.LOOKING;
-            yield return new WaitForSeconds(lookingTIme);
-            nowStatus = Status.LOOKED;
-        }
-
         public virtual void ResetStatus ()
         {
             // Debug.Log("Reset " + FriendlyName);
-            nowStatus = Status.INIT;
             activeTime = 0;
         }
     }
