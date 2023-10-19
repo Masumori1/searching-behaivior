@@ -7,8 +7,6 @@ namespace BehaviorDesigner.Runtime.Tasks
     [TaskIcon("{SkinColor}ParallelIcon.png")]
     public class MyParallel : Parallel, NodeInterface
     {
-        public float startTime;
-
         public float Duration ()
         {
             float duration = 0;
@@ -25,7 +23,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public float StartTime ()
         {
-            return startTime;
+            return 0f;
         }
 
         public void ResetStatus ()

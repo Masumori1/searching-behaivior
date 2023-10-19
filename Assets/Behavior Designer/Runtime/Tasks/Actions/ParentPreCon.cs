@@ -1,0 +1,68 @@
+using UnityEngine;
+using VGent;
+
+namespace BehaviorDesigner.Runtime.Tasks
+{
+    [TaskIcon("{SkinColor}PerformInterruptionIcon.png")]
+
+    public class ParentPreCon : Action, NodeInterface
+    {
+        [SerializeField] private DoAction.PreCondition[] preConditions;
+        [SerializeField] private float startTime;
+
+        private Character character;
+
+        private float activeTime = 0;
+
+        public float StartTime ()
+        {
+            return startTime;
+        }
+
+        public float Duration ()
+        {
+            return float.MaxValue;
+        }
+
+
+        public override void OnAwake()
+        {
+            base.OnAwake();
+            ResetStatus();
+            character = (Character)this.Owner.GetVariable("Character").GetValue();
+        }
+
+        public override TaskStatus OnUpdate()
+        {
+            if (activeTime >= startTime)
+            {
+                if (IfSatisfyPreConditions())
+                {
+                    startTime = 0;  // やり直し時にまた待つことが無いよう0にする
+                    return TaskStatus.Success;
+                }
+            }
+            activeTime += Time.deltaTime;
+            return TaskStatus.Running;
+        }
+
+        public virtual void ResetStatus ()
+        {
+            // Debug.Log("Reset " + FriendlyName);
+            activeTime = 0;
+        }
+
+        // 前提条件を満たしているか判定する
+        private bool IfSatisfyPreConditions()
+        {
+            for (int i = 0; i < preConditions.Length; i++)
+            {
+                if (character.Memory.GetBelief(preConditions[i].target) < preConditions[i].belief)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+}

@@ -83,7 +83,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 
                 case STATUS.BEFORE_MOVE:
                     // 前提条件を満たしていなければ動作は開始しない
-                    if ((preConditions == null) || !IfSatisfyPreConditions())
+                    if (!IfSatisfyPreConditions())
                     {
                         break;
                     }
@@ -120,7 +120,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // モーション終了
                     actionEnd = true;
 
-                    if ((endConditions == null) || IfSatisfyEndConditions())
+                    if (IfSatisfyEndConditions())
                     {
                         // 終了条件が無い、もしくは終了条件を全て満たしていれば成功
                         return TaskStatus.Success;
@@ -156,6 +156,11 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         protected bool IfSatisfyPreConditions ()
         {
+            if (preConditions == null)
+            {
+                return true;
+            }
+
             for (int i = 0; i < preConditions.Length; i++)
             {
                 if (character.Memory.GetBelief(preConditions[i].target) < preConditions[i].belief)
@@ -168,6 +173,11 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         protected bool IfSatisfyEndConditions ()
         {
+            if (endConditions == null)
+            {
+                return true;
+            }
+
             for (int i = 0; i < endConditions.Length; i++)
             {
                 if (!(bool)endConditions[i].GetValue())
