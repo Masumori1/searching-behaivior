@@ -93,10 +93,6 @@ public class KalmanFilter : MonoBehaviour
             // ãLâØÇÃçXêV
             float belief = DevToBelief(matPs[i]);
             character.Memory.UpdateMemory(i, new Vector3(x[0], x[1], x[2]), belief);
-            if (character.Memory.Memories[i].gameObject.name == "Teacup")
-            {
-                Debug.Log(belief);
-            }
         }
     }
 
