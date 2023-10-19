@@ -12,7 +12,7 @@ public class KalmanFilter : MonoBehaviour
     private VisualSensor.VisualStruct[] Visual;
     private TactileSensor.TactileStruct[] Tactile;
 
-    private Matrix<float> matI;     // 基本行列(4x4)
+    private Matrix<float> matI;     // 基本行列(3x3)
     private Matrix<float> matQ;     // 予測誤差行列Q
     private Matrix<float>[] matPs;   // 位置記憶の共分散行列
 
@@ -30,22 +30,21 @@ public class KalmanFilter : MonoBehaviour
         character = GetComponent<Character>();
         matI = Matrix<float>.Build.DenseOfArray(new float[,]
         {
-            { 1, 0, 0, 0 },
-            { 0, 1, 0, 0 },
-            { 0, 0, 1, 0 },
-            { 0, 0, 0, 1 }
+            { 1, 0, 0 },
+            { 0, 1, 0 },
+            { 0, 0, 1 }
         });
         matQ = Matrix<float>.Build.DenseOfArray(new float[,]
         {
-            { 0.5f, 0.1f, 0.1f, 0 },
-            { 0.1f, 0.3f, 0.2f, 0 },
-            { 0.1f, 0.2f, 0.5f, 0 },
-            { 0, 0, 0, 0 }
+            { 0.2f, 0f, 0f},
+            { 0f, 0.1f, 0f},
+            { 0f, 0f, 0.2f}
         });
+        matQ *= 0.02f * 0.01f;
         matPs = new Matrix<float>[character.Memory.Memories.Count];
         for (int i = 0; i < matPs.Length; i++)
         {
-            matPs[i] = 1 * matQ;
+            matPs[i] = 1e3f * matQ;
         }
     }
 
@@ -58,6 +57,7 @@ public class KalmanFilter : MonoBehaviour
                 // 今の正確な位置で記憶を更新する
                 character.Memory.RevisePosture(i, 1);
             }
+            return;
         }
 
         // 感覚情報を受け取る
@@ -81,53 +81,48 @@ public class KalmanFilter : MonoBehaviour
             // 感覚情報による分布の更新
             Vector3 xVector3 = character.Memory.Memories[i].memoryPos;
             Vector<float> x = Vector<float>.Build.DenseOfArray(new float[]
-            {
-                xVector3.x, xVector3.y, xVector3.z, 1
-            });
+                { xVector3.x, xVector3.y, xVector3.z });
 
-            Matrix<float> matH = character.VisualSensor.FindObservationMatrix(x);
+            Vector<float> e = Visual[i].visPos - x;
+            Matrix<float> matS = matPs[i] + FindMatR(Visual[i], Tactile[i]);
+            Matrix<float> matK = matPs[i] * matS.Inverse();
 
-            Vector<float> e = Visual[i].polars - character.VisualSensor.FindPolars(x);
-            Matrix<float> matS = matH * matPs[i] * matH.Transpose() + FindMatR(Visual[i], Tactile[i]);
-            Matrix<float> matK = matPs[i] * matH.Transpose() * matS.Inverse();
-            x -= matK * e;
-            matPs[i] = (matI - matK * matH) * matPs[i];
-            // Debug.Log("HPH : " + matH * matPs[i] * matH.Transpose() + "\nmatR : " + FindMatR(Visual[i], Tactile[i]));
+            x += matK * e;
+            matPs[i] = (matI - matK) * matPs[i];
 
             // 記憶の更新
-            float belief = DevToBelief(character.Memory.Memories[i].belief, matPs[i]);
+            float belief = DevToBelief(matPs[i]);
             character.Memory.UpdateMemory(i, new Vector3(x[0], x[1], x[2]), belief);
+            if (character.Memory.Memories[i].gameObject.name == "Teacup")
+            {
+                Debug.Log(belief);
+            }
         }
     }
 
     // 行列Rを求める
     private Matrix<float> FindMatR (VisualSensor.VisualStruct visual, TactileSensor.TactileStruct tactile)
     {
-        Matrix<float> matR = Matrix<float>.Build.DenseOfArray(new float[,]
-        {
-            { 0.02f, 0.01f, 0.01f },
-            { 0.01f, 0.2f, 0.1f },
-            { 0.01f, 0.1f, 0.4f }
-        });
+        Matrix<float> matR = matI;
         float scale;
         if (visual.isVisual)
         {
-            scale = 1e+5f * (visual.angle / character.VisualSensor.ViewingAngle + 3 * visual.polars[0]);
+            scale = 1e-3f * (visual.angle / character.VisualSensor.ViewingAngle + visual.distance * visual.distance);
         }
         else if (tactile.isTactile)
         {
-            scale = 1e+2f;
+            scale = 1f;
         }
         else
         {
-            scale = 1e+6f;
+            scale = 1e3f;
         }
         return matR * scale;
     }
 
-    // 分散から信念を求める
-    private float DevToBelief (float currentBelief, Matrix<float> matP)
+    // 分散から信念の強さを求める
+    private float DevToBelief (Matrix<float> matP)
     {
-        return currentBelief + 0.2f / (1f + (float)matP.L1Norm());
+        return 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 100f);
     }
 }
