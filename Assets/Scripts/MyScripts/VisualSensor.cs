@@ -58,7 +58,7 @@ public class VisualSensor : MonoBehaviour
             Vector3 targetPos = memories[i].transform.position;
             VisualStruct temp = FindVisualStruct(targetPos);
             // 求められた位置情報に誤差を与える
-            float e = maxError * temp.distance * temp.distance;
+            float e = maxError * (0.2f * temp.angle + 1) * temp.distance;
             targetPos.x += Random.Range(-e, e);
             targetPos.y += Random.Range(-e, e);
             targetPos.z += Random.Range(-e, e);

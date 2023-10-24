@@ -71,7 +71,6 @@ public class KalmanFilter : MonoBehaviour
             if (character.Memory.Memories[i].state != Memory.STATE.RELEASED)
             {
                 character.Memory.RevisePosture(i, 1);
-                matPs[i] = matQ;
                 continue;
             }
 
@@ -103,7 +102,7 @@ public class KalmanFilter : MonoBehaviour
         float scale;
         if (visual.isVisual)
         {
-            scale = 1e-3f * (visual.angle / character.VisualSensor.ViewingAngle + visual.distance * visual.distance);
+            scale = 0.03f * (0.2f * visual.angle + 1) * visual.distance;
         }
         else if (tactile.isTactile)
         {
@@ -119,6 +118,7 @@ public class KalmanFilter : MonoBehaviour
     // ï™éUÇ©ÇÁêMîOÇÃã≠Ç≥ÇãÅÇﬂÇÈ
     private float DevToBelief (Matrix<float> matP)
     {
-        return 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 100f);
+        Debug.Log(matP.Diagonal().L2Norm());
+        return 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 20f);
     }
 }
