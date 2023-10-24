@@ -59,8 +59,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   input:
-    position: {x: 0.08444488, y: 0.92131156, z: 0.356155}
-    rotation: {x: 0, y: 0.028707944, z: 0, w: 0.99958783}
+    position: {x: 0.23542401, y: 0.9155876, z: 0.33562392}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
     position: {x: 0.021951638, y: 0.066980064, z: -0.0726697}
@@ -98,9 +98,6 @@ MonoBehaviour:
         reroutePoints: []
       - fieldName: input
         node: {fileID: -3535269031316677613}
-        reroutePoints: []
-      - fieldName: input
-        node: {fileID: -4450283451090844459}
         reroutePoints: []
       _direction: 1
       _connectionType: 0
@@ -175,7 +172,7 @@ MonoBehaviour:
         PublicKeyToken=null
       connections:
       - fieldName: output
-        node: {fileID: -4450283451090844459}
+        node: {fileID: -3535269031316677613}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -370,7 +367,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   boneKeyPose:
     boneId: 0
     boneIdString: 
@@ -396,73 +393,6 @@ MonoBehaviour:
   useRotation: 1
   useSpringDamper: 1
   enablePlay: 1
---- !u!114 &-4450283451090844459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85b1433c048cc8f4b99e1c5f5b15fb23, type: 3}
-  m_Name: Relative Pos Rot Scale
-  m_EditorClassIdentifier: 
-  graph: {fileID: 11400000}
-  position: {x: 88, y: 1368}
-  ports:
-    keys:
-    - output
-    - input
-    - relative
-    values:
-    - _fieldName: output
-      _node: {fileID: -4450283451090844459}
-      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
-      connections:
-      - fieldName: posRotScale
-        node: {fileID: -8967429719152033744}
-        reroutePoints: []
-      _direction: 1
-      _connectionType: 0
-      _typeConstraint: 0
-      _dynamic: 0
-    - _fieldName: input
-      _node: {fileID: -4450283451090844459}
-      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
-      connections:
-      - fieldName: output
-        node: {fileID: -8987118789639646654}
-        reroutePoints: []
-      _direction: 0
-      _connectionType: 0
-      _typeConstraint: 2
-      _dynamic: 0
-    - _fieldName: relative
-      _node: {fileID: -4450283451090844459}
-      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
-      connections: []
-      _direction: 0
-      _connectionType: 0
-      _typeConstraint: 2
-      _dynamic: 0
-  visualize: 0
-  output:
-    position: {x: 0, y: 0, z: 0}
-    rotation: {x: 0, y: 0, z: 0, w: 1}
-    scale: {x: 1, y: 1, z: 1}
-  input:
-    position: {x: 0.08444488, y: 0.92131156, z: 0.356155}
-    rotation: {x: 0, y: 0.028707944, z: 0, w: 0.99958783}
-    scale: {x: 1, y: 1, z: 1}
-  relative:
-    position: {x: 0.026636325, y: 0.06804019, z: -0.07432091}
-    rotation: {x: -0.6156673, y: -0.3514902, z: -0.27450776, w: 0.6496569}
-    scale: {x: 1, y: 1, z: 1}
-  saveWorldPose: 0
 --- !u!114 &-4346279643485887687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,7 +424,7 @@ MonoBehaviour:
         PublicKeyToken=null
       connections:
       - fieldName: output
-        node: {fileID: 4157875740508832473}
+        node: {fileID: -3126193889625270974}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -620,7 +550,7 @@ MonoBehaviour:
         PublicKeyToken=null
       connections:
       - fieldName: output
-        node: {fileID: 2305072944562310388}
+        node: {fileID: 7226105938666800962}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -743,6 +673,9 @@ MonoBehaviour:
       - fieldName: posRotScale
         node: {fileID: 2832832414931584953}
         reroutePoints: []
+      - fieldName: posRotScale
+        node: {fileID: -8967429719152033744}
+        reroutePoints: []
       _direction: 1
       _connectionType: 0
       _typeConstraint: 0
@@ -774,15 +707,15 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   input:
-    position: {x: 0.08444488, y: 0.92131156, z: 0.356155}
-    rotation: {x: 0, y: 0.028707944, z: 0, w: 0.99958783}
+    position: {x: 0.23542401, y: 0.9155876, z: 0.33562392}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
     position: {x: 0.02313181, y: 0.056242645, z: -0.072624}
     rotation: {x: -0.6546192, y: -0.24124227, z: -0.22843044, w: 0.67904013}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
---- !u!114 &-2577144127579983634
+--- !u!114 &-3126193889625270974
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -791,62 +724,129 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd4dcefd05144ea4f880f63f4a124629, type: 3}
-  m_Name: Coaster
+  m_Script: {fileID: 11500000, guid: 85b1433c048cc8f4b99e1c5f5b15fb23, type: 3}
+  m_Name: Relative Pos Rot Scale
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
-  position: {x: -328, y: 2040}
+  position: {x: 88, y: 2024}
   ports:
     keys:
-    - posRotScale
-    - pos
-    - rot
+    - output
+    - input
+    - relative
     values:
-    - _fieldName: posRotScale
-      _node: {fileID: -2577144127579983634}
+    - _fieldName: output
+      _node: {fileID: -3126193889625270974}
       _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       connections:
-      - fieldName: input
-        node: {fileID: 4157875740508832473}
-        reroutePoints: []
-      - fieldName: input
-        node: {fileID: 2305072944562310388}
+      - fieldName: posRotScale
+        node: {fileID: -4346279643485887687}
         reroutePoints: []
       _direction: 1
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-    - _fieldName: pos
-      _node: {fileID: -2577144127579983634}
+    - _fieldName: input
+      _node: {fileID: -3126193889625270974}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: output
+        node: {fileID: 2226034130248655453}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: relative
+      _node: {fileID: -3126193889625270974}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+  visualize: 1
+  output:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  input:
+    position: {x: 0.23542401, y: 0.9155876, z: 0.33562392}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  relative:
+    position: {x: 0.043444395, y: 0.066680014, z: -0.07244927}
+    rotation: {x: -0.6546192, y: -0.24124227, z: -0.22843044, w: 0.67904013}
+    scale: {x: 1, y: 1, z: 1}
+  saveWorldPose: 0
+--- !u!114 &-1135752076896672003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093360d31f81c2741bed5330443b6c1f, type: 3}
+  m_Name: Teacup
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -584, y: 1928}
+  ports:
+    keys:
+    - output
+    - x
+    - y
+    - z
+    values:
+    - _fieldName: output
+      _node: {fileID: -1135752076896672003}
       _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-      connections: []
+      connections:
+      - fieldName: pos
+        node: {fileID: 2226034130248655453}
+        reroutePoints: []
       _direction: 1
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-    - _fieldName: rot
-      _node: {fileID: -2577144127579983634}
-      _typeQualifiedName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
+    - _fieldName: x
+      _node: {fileID: -1135752076896672003}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
       connections: []
-      _direction: 1
+      _direction: 0
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
-  perceptionObj: {fileID: 0}
-  dummyPosRotScale:
-    position: {x: 0.2286728, y: 0.92131156, z: 0.30519688}
-    rotation: {x: 0, y: 0, z: 0, w: 1}
-    scale: {x: 1, y: 1, z: 1}
-  posRotScale:
-    position: {x: 0.2286728, y: 0.92131156, z: 0.30519688}
-    rotation: {x: 0, y: 0, z: 0, w: 1}
-    scale: {x: 1, y: 1, z: 1}
-  pos: {x: 0, y: 0, z: 0}
-  rot: {x: 0, y: 0, z: 0, w: 0}
+    - _fieldName: y
+      _node: {fileID: -1135752076896672003}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: z
+      _node: {fileID: -1135752076896672003}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  visualize: 1
+  output: {x: 0, y: 0, z: 0}
+  x: 0.23542401
+  y: 0.9155876
+  z: 0.33562392
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -864,17 +864,17 @@ MonoBehaviour:
   - {fileID: -6389116074518232834}
   - {fileID: -3535269031316677613}
   - {fileID: 2832832414931584953}
-  - {fileID: -4450283451090844459}
   - {fileID: -8967429719152033744}
-  - {fileID: 2305072944562310388}
   - {fileID: -4130156549264766949}
-  - {fileID: -2577144127579983634}
-  - {fileID: 4157875740508832473}
   - {fileID: -4346279643485887687}
   - {fileID: -8987118789639646654}
   - {fileID: 7791013833592416857}
+  - {fileID: 7226105938666800962}
+  - {fileID: 2226034130248655453}
+  - {fileID: -1135752076896672003}
+  - {fileID: -3126193889625270974}
   manager: {fileID: 0}
---- !u!114 &2305072944562310388
+--- !u!114 &2226034130248655453
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -883,64 +883,71 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85b1433c048cc8f4b99e1c5f5b15fb23, type: 3}
-  m_Name: Relative Pos Rot Scale
+  m_Script: {fileID: 11500000, guid: cbd2d2ef19bb531468588d9c6176cda2, type: 3}
+  m_Name: Pos Rot Scale
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
-  position: {x: 88, y: 1640}
+  position: {x: -312, y: 1912}
   ports:
     keys:
     - output
-    - input
-    - relative
+    - pos
+    - rot
+    - scale
     values:
     - _fieldName: output
-      _node: {fileID: 2305072944562310388}
+      _node: {fileID: 2226034130248655453}
       _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       connections:
-      - fieldName: posRotScale
-        node: {fileID: -4130156549264766949}
+      - fieldName: input
+        node: {fileID: 7226105938666800962}
+        reroutePoints: []
+      - fieldName: input
+        node: {fileID: -3126193889625270974}
         reroutePoints: []
       _direction: 1
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-    - _fieldName: input
-      _node: {fileID: 2305072944562310388}
-      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+    - _fieldName: pos
+      _node: {fileID: 2226034130248655453}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       connections:
-      - fieldName: posRotScale
-        node: {fileID: -2577144127579983634}
+      - fieldName: output
+        node: {fileID: -1135752076896672003}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
-      _typeConstraint: 2
+      _typeConstraint: 0
       _dynamic: 0
-    - _fieldName: relative
-      _node: {fileID: 2305072944562310388}
-      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
+    - _fieldName: rot
+      _node: {fileID: 2226034130248655453}
+      _typeQualifiedName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       connections: []
       _direction: 0
       _connectionType: 0
-      _typeConstraint: 2
+      _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+    - _fieldName: scale
+      _node: {fileID: 2226034130248655453}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  visualize: 1
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
-  input:
-    position: {x: 0.2286728, y: 0.92131156, z: 0.30519688}
-    rotation: {x: 0, y: 0, z: 0, w: 1}
-    scale: {x: 1, y: 1, z: 1}
-  relative:
-    position: {x: 0.026200116, y: 0.091564715, z: -0.07029764}
-    rotation: {x: -0.64779234, y: -0.2606364, z: -0.24712908, w: 0.6718341}
-    scale: {x: 1, y: 1, z: 1}
-  saveWorldPose: 0
+  pos: {x: 0, y: 0, z: 0}
+  rot: {x: 0, y: 0, z: 0, w: 1}
+  scale: {x: 1, y: 1, z: 1}
 --- !u!114 &2832832414931584953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1067,7 +1074,7 @@ MonoBehaviour:
   useRotation: 1
   useSpringDamper: 1
   enablePlay: 1
---- !u!114 &4157875740508832473
+--- !u!114 &7226105938666800962
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1080,7 +1087,7 @@ MonoBehaviour:
   m_Name: Relative Pos Rot Scale
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
-  position: {x: 88, y: 2024}
+  position: {x: 88, y: 1704}
   ports:
     keys:
     - output
@@ -1088,31 +1095,31 @@ MonoBehaviour:
     - relative
     values:
     - _fieldName: output
-      _node: {fileID: 4157875740508832473}
+      _node: {fileID: 7226105938666800962}
       _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       connections:
       - fieldName: posRotScale
-        node: {fileID: -4346279643485887687}
+        node: {fileID: -4130156549264766949}
         reroutePoints: []
       _direction: 1
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
     - _fieldName: input
-      _node: {fileID: 4157875740508832473}
+      _node: {fileID: 7226105938666800962}
       _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       connections:
-      - fieldName: posRotScale
-        node: {fileID: -2577144127579983634}
+      - fieldName: output
+        node: {fileID: 2226034130248655453}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
     - _fieldName: relative
-      _node: {fileID: 4157875740508832473}
+      _node: {fileID: 7226105938666800962}
       _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       connections: []
@@ -1126,12 +1133,12 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   input:
-    position: {x: 0.2286728, y: 0.92131156, z: 0.30519688}
+    position: {x: 0.23542401, y: 0.9155876, z: 0.33562392}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.026831746, y: 0.07054883, z: -0.07082066}
-    rotation: {x: -0.64779234, y: -0.2606364, z: -0.24712908, w: 0.6718341}
+    position: {x: 0.022213995, y: 0.0883593, z: -0.07177061}
+    rotation: {x: -0.6546192, y: -0.24124227, z: -0.22843044, w: 0.67904013}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &7791013833592416857
@@ -1196,6 +1203,6 @@ MonoBehaviour:
       _dynamic: 0
   visualize: 1
   output: {x: 0, y: 0, z: 0}
-  x: 0
-  y: 0
-  z: 0
+  x: 0.23542401
+  y: 0.9155876
+  z: 0.33562392
