@@ -2,6 +2,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[DefaultExecutionOrder(-1)]
 public class Memory : MonoBehaviour
 {
     [SerializeField] private List<MemoryStruct> memories;
@@ -43,7 +44,7 @@ public class Memory : MonoBehaviour
         // Inspectorで設定した数だけにサイズを絞る
         foreach (MemoryStruct memory in memories)
         {
-            if (memory.gameObject == null)
+            if (memory.target == null)
             {
                 memories.Remove(memory);
             }
@@ -184,16 +185,16 @@ public class MemoryEditor : Editor
         //　記憶の位置姿勢をSceneで調整する
         for (int i = 0; i < memories.Count; i++)
         {
-            if (memories[i].isDrawing && memories[i].gameObject != null)
+            if (memories[i].isDrawing && memories[i].target != null)
             {
                 // ハンドルのオブジェクト名表示
-                Handles.Label(memories[i].memoryPos, memories[i].gameObject.name, style);
+                Handles.Label(memories[i].memoryPos, memories[i].target.gameObject.name, style);
 
                 Memory.MemoryStruct temp = memories[i];
 
                 // 位置のハンドル
                 EditorGUI.BeginChangeCheck();
-                Vector3 newPos = Handles.PositionHandle(memories[i].memoryPos, Quaternion.Euler(memories[i].gameObject.transform.rotation.eulerAngles));
+                Vector3 newPos = Handles.PositionHandle(memories[i].memoryPos, Quaternion.Euler(memories[i].target.gameObject.transform.rotation.eulerAngles));
                 if (EditorGUI.EndChangeCheck())
                 {
                     temp.memoryPos = newPos;

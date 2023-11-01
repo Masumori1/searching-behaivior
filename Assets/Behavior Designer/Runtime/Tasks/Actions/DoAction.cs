@@ -52,6 +52,15 @@ namespace BehaviorDesigner.Runtime.Tasks
             ResetStatus();
         }
 
+        public override void OnStart()
+        {
+            base.OnStart();
+            foreach (DoAction.PreCondition condition in preConditions)
+            {
+                character.AttentionController.AddList(condition.target, condition.belief);
+            }
+        }
+
         public override TaskStatus OnUpdate()
         {
             // 終了条件があり、それを満たしていれば成功とする
@@ -134,6 +143,15 @@ namespace BehaviorDesigner.Runtime.Tasks
 
 
             return TaskStatus.Running;      // 動作中を返し続行する
+        }
+
+        public override void OnEnd()
+        {
+            base.OnStart();
+            foreach (DoAction.PreCondition condition in preConditions)
+            {
+                character.AttentionController.RemoveList(condition.target, condition.belief);
+            }
         }
 
         // 動作の終わるまでにかかる時間を返す

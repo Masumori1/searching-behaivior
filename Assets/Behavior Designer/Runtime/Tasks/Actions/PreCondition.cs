@@ -5,7 +5,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 {
     [TaskIcon("{SkinColor}PerformInterruptionIcon.png")]
 
-    public class ParentPreCon : Action, NodeInterface
+    public class PreCondition : Action, NodeInterface
     {
         [SerializeField] private DoAction.PreCondition[] preConditions;
         [SerializeField] private float startTime;
@@ -32,6 +32,15 @@ namespace BehaviorDesigner.Runtime.Tasks
             character = (Character)this.Owner.GetVariable("Character").GetValue();
         }
 
+        public override void OnStart()
+        {
+            base.OnStart();
+            foreach (DoAction.PreCondition condition in preConditions)
+            {
+                character.AttentionController.AddList(condition.target, condition.belief);
+            }
+        }
+
         public override TaskStatus OnUpdate()
         {
             if (activeTime >= startTime)
@@ -44,6 +53,15 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
             activeTime += Time.deltaTime;
             return TaskStatus.Running;
+        }
+
+        public override void OnEnd()
+        {
+            base.OnStart();
+            foreach (DoAction.PreCondition condition in preConditions)
+            {
+                character.AttentionController.RemoveList(condition.target, condition.belief);
+            }
         }
 
         public virtual void ResetStatus ()

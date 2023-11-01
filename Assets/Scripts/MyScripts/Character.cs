@@ -52,6 +52,19 @@ namespace VGent
             }
         }
 
+        AttentionController attentionController;
+        public AttentionController AttentionController
+        {
+            get
+            {
+                if (attentionController == null)
+                {
+                    attentionController = GetComponent<AttentionController>();
+                }
+                return attentionController;
+            }
+        }
+
 
         GrabController grabController;
         public GrabController GrabController
