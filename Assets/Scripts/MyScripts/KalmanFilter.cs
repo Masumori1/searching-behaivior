@@ -1,7 +1,6 @@
 using MathNet.Numerics.LinearAlgebra;
 using UnityEngine;
 
-using SprCs;
 using VGent;
 
 [DefaultExecutionOrder(0)]
@@ -14,6 +13,7 @@ public class KalmanFilter : MonoBehaviour
 
     private Matrix<float> matI;     // 基本行列(3x3)
     private Matrix<float> matQ;     // 予測誤差行列Q
+    private Matrix<float> matR;     // 観測誤差行列Rの基準
     private Matrix<float>[] matPs;   // 位置記憶の共分散行列
 
     public struct BeliefDistribution
@@ -30,11 +30,19 @@ public class KalmanFilter : MonoBehaviour
         character = GetComponent<Character>();
         matI = Matrix<float>.Build.DenseOfArray(new float[,]
         {
-            { 1, 0, 0 },
-            { 0, 1, 0 },
-            { 0, 0, 1 }
+            { 1, 0, 0, 0 },
+            { 0, 1, 0, 0 },
+            { 0, 0, 1, 0 },
+            { 0, 0, 0, 1 }
         });
         matQ = Matrix<float>.Build.DenseOfArray(new float[,]
+        {
+            { 0.2f, 0f, 0f, 0 },
+            { 0f, 0.1f, 0f, 0 },
+            { 0f, 0f, 0.2f, 0 },
+            { 0, 0, 0, 0 }
+        });
+        matR = Matrix<float>.Build.DenseOfArray(new float[,]
         {
             { 0.2f, 0f, 0f},
             { 0f, 0.1f, 0f},
@@ -71,6 +79,7 @@ public class KalmanFilter : MonoBehaviour
             if (character.Memory.Memories[i].state != Memory.STATE.RELEASED)
             {
                 character.Memory.RevisePosture(i, 1);
+                matPs[i] = matQ;
                 continue;
             }
 
@@ -80,14 +89,15 @@ public class KalmanFilter : MonoBehaviour
             // 感覚情報による分布の更新
             Vector3 xVector3 = character.Memory.Memories[i].memoryPos;
             Vector<float> x = Vector<float>.Build.DenseOfArray(new float[]
-                { xVector3.x, xVector3.y, xVector3.z });
+                { xVector3.x, xVector3.y, xVector3.z, 1 });
 
-            Vector<float> e = Visual[i].visPos - x;
-            Matrix<float> matS = matPs[i] + FindMatR(Visual[i], Tactile[i]);
-            Matrix<float> matK = matPs[i] * matS.Inverse();
+            Vector<float> e = Visual[i].polar - character.VisualSensor.FindPolar(x);
+            Matrix<float> matH = character.VisualSensor.FindObservationMatrix(x);
+            Matrix<float> matS = matH * matPs[i] * matH.Transpose() + FindMatR(Visual[i], Tactile[i]);
+            Matrix<float> matK = matPs[i] * matH.Transpose() * matS.Inverse();
 
             x += matK * e;
-            matPs[i] = (matI - matK) * matPs[i];
+            matPs[i] = (matI - matK * matH) * matPs[i];
 
             // 記憶の更新
             float belief = DevToBelief(matPs[i]);
@@ -98,11 +108,10 @@ public class KalmanFilter : MonoBehaviour
     // 行列Rを求める
     private Matrix<float> FindMatR (VisualSensor.VisualStruct visual, TactileSensor.TactileStruct tactile)
     {
-        Matrix<float> matR = matI;
         float scale;
         if (visual.isVisual)
         {
-            scale = 0.03f * (0.2f * visual.angle + 1) * visual.distance;
+            scale = (0.2f * visual.angle + 1) * visual.polar[0] * visual.polar[0] * 0.03f;
         }
         else if (tactile.isTactile)
         {
@@ -110,7 +119,7 @@ public class KalmanFilter : MonoBehaviour
         }
         else
         {
-            scale = 1e3f;
+            scale = 1e4f;
         }
         return matR * scale;
     }
@@ -118,7 +127,6 @@ public class KalmanFilter : MonoBehaviour
     // 分散から信念の強さを求める
     private float DevToBelief (Matrix<float> matP)
     {
-        Debug.Log(matP.Diagonal().L2Norm());
-        return 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 20f);
+        return 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 100f);
     }
 }
