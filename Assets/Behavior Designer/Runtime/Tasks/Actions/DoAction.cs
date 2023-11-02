@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using VGent;
 using SimpleStateMachine;
+using SprCs;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -28,6 +29,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         protected STATUS nowStatus;
 
+
         [SerializeField] protected PreCondition[] preConditions;
         public struct PreCondition
         {
@@ -36,6 +38,17 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         protected bool actionEnd = false;   // 動作終了したか、親に戻ってもリセットされない
         [SerializeField] protected SharedVariable[] endConditions;      // 終了条件
+
+        // 動作中断
+        public enum STOP_MODE
+        {
+            IMMEDIATELY,
+            GRADUALLY
+        }
+        public STOP_MODE stopMode = STOP_MODE.GRADUALLY;
+        private const string stopActionName = "stopAction";
+        protected ActionTargetOutputNodeBase stopAction;
+        protected PHSolidBehaviour moveBody;        // actionによって動かされる体の部位
 
         // 前ノードからの開始タイミング
         [SerializeField]
@@ -48,6 +61,12 @@ namespace BehaviorDesigner.Runtime.Tasks
             actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
             executer = new StateMachine.ExecutionStatus();
             character = (Character)this.Owner.GetVariable("Character").GetValue();
+            if (stopAction == null)
+            {
+                stopAction = (ActionTargetOutputNodeBase)this.Owner.GetVariable(stopActionName).GetValue();
+            }
+            stopAction.boneId = action.boneId;
+            moveBody = character.Body[action.boneId].GetComponent<PHSolidBehaviour>();
 
             ResetStatus();
         }
@@ -69,6 +88,12 @@ namespace BehaviorDesigner.Runtime.Tasks
                 if (IfSatisfyEndConditions())
                 {
                     actionManager.QuitAction(action.name);
+
+                    // 動作中に終了する場合は動作を中断する
+                    if (nowStatus == STATUS.MOVING)
+                    {
+                        StopAction();
+                    }
                     return TaskStatus.Success;
                 }
             }
@@ -204,6 +229,31 @@ namespace BehaviorDesigner.Runtime.Tasks
                 }
             }
             return true;
+        }
+
+        protected void StopAction ()
+        {
+            ActionTargetGraph graph = (ActionTargetGraph)stopAction.graph;
+            Vec3d nowPosVec3d = moveBody.phSolid.GetCenterPosition();
+            Vector3 nowPos = new Vector3((float)nowPosVec3d.x, (float)nowPosVec3d.y, (float)nowPosVec3d.z);
+            Vec3d nowSpeedVec3d = moveBody.phSolid.GetVelocity();
+            Vector3 nowSpeed = new Vector3((float)nowSpeedVec3d.x, (float)nowSpeedVec3d.y, (float)nowSpeedVec3d.z);
+
+            // stopModeに合わせて目標位置を調整して動きを止める
+            switch (stopMode)
+            {
+                case STOP_MODE.IMMEDIATELY:
+                    graph.SetInput<Vector3>("Target", nowPos + nowSpeed * 0.01f);
+                    SubMovement subMoveMent1 = stopAction.GetActionTarget().ActionWithBoneController
+                        (character.Body, 0.000001f, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
+                    break;
+
+                case STOP_MODE.GRADUALLY:
+                    graph.SetInput<Vector3>("Target", nowPos + nowSpeed * 0.2f);
+                    SubMovement subMoveMent2 = stopAction.GetActionTarget().ActionWithBoneController
+                        (character.Body, nowSpeed.sqrMagnitude * 0.8f, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
+                    break;
+            }
         }
 
         public virtual void ResetStatus ()
