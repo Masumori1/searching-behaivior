@@ -22,7 +22,15 @@ public class VisualSensor : MonoBehaviour
     }
 
     private Vector3 currentEyeDir;
+    public Vector3 CurrentEyeDir
+    {
+        get { return currentEyeDir; }
+    }
     private Transform headTransform;
+    public Transform HeadTransform
+    {
+        get { return headTransform; }
+    }
 
     private Matrix<float> toHeadLocalMatrix;    // 数式上のA
 
@@ -154,8 +162,8 @@ public class VisualSensor : MonoBehaviour
         if (EditorApplication.isPlaying)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawRay(character.Body[HumanBodyBones.Head].transform.position, vrmLookController.FindEyeDir() * 0.3f);
+            // Gizmos.DrawRay(character.Body[HumanBodyBones.Head].transform.position, vrmLookController.FindEyeDir() * 0.3f);
         }
     }
 }
-# endif
+#endif

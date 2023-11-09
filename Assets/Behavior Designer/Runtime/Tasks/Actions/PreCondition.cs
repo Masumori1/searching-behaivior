@@ -1,6 +1,7 @@
 using UnityEngine;
 using VGent;
-
+/* 親の前提条件を最初の子ノードとして設定するためのノード
+ * 親にそのまま書くことになって使わなくなった
 namespace BehaviorDesigner.Runtime.Tasks
 {
     [TaskIcon("{SkinColor}PerformInterruptionIcon.png")]
@@ -84,3 +85,4 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
     }
 }
+*/

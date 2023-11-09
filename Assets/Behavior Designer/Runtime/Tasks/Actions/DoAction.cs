@@ -3,11 +3,18 @@ using System.Collections;
 using VGent;
 using SimpleStateMachine;
 using SprCs;
+using System.Collections.Generic;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
     public class DoAction : Action, NodeInterface
     {
+        protected ParentTask parent;
+        public ParentTask Parent
+        {
+            set { parent = value; }
+        }
+
         protected ActionManager actionManager;
         protected StateMachine.ExecutionStatus executer;
         public ActionTargetOutputNodeBase action;
@@ -29,8 +36,8 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         protected STATUS nowStatus;
 
-
         [SerializeField] protected PreCondition[] preConditions;
+        private List<PreCondition> parentPreConditions;     // 数が最初把握できないためリスト
         public struct PreCondition
         {
             public GameObject target;
@@ -61,6 +68,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             actionManager = GameObject.Find("ActionManager").GetComponent<ActionManager>();
             executer = new StateMachine.ExecutionStatus();
             character = (Character)this.Owner.GetVariable("Character").GetValue();
+
             if (stopAction == null)
             {
                 stopAction = (ActionTargetOutputNodeBase)this.Owner.GetVariable(stopActionName).GetValue();
@@ -74,9 +82,20 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override void OnStart()
         {
             base.OnStart();
+            // 親の前提条件を確認して注意モジュールに伝える
+            if (parentPreConditions == null)
+            {
+                SetParentPreConditions();
+                foreach (DoAction.PreCondition condition in parentPreConditions)
+                {
+                    character.AttentionController.AddListForParent(condition.target, condition.belief);
+                }
+            }
+
+            // 自分の前提条件を注意モジュールに伝える
             foreach (DoAction.PreCondition condition in preConditions)
             {
-                character.AttentionController.AddList(condition.target, condition.belief);
+                character.AttentionController.AddListForLeaf(condition.target, condition.belief);
             }
         }
 
@@ -87,13 +106,6 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 if (IfSatisfyEndConditions())
                 {
-                    actionManager.QuitAction(action.name);
-
-                    // 動作中に終了する場合は動作を中断する
-                    if (nowStatus == STATUS.MOVING)
-                    {
-                        StopAction();
-                    }
                     return TaskStatus.Success;
                 }
             }
@@ -231,7 +243,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             return true;
         }
 
-        protected void StopAction ()
+        public void StopAction ()
         {
             ActionTargetGraph graph = (ActionTargetGraph)stopAction.graph;
             Vec3d nowPosVec3d = moveBody.phSolid.GetCenterPosition();
@@ -253,6 +265,25 @@ namespace BehaviorDesigner.Runtime.Tasks
                     SubMovement subMoveMent2 = stopAction.GetActionTarget().ActionWithBoneController
                         (character.Body, nowSpeed.sqrMagnitude * 0.8f, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
                     break;
+            }
+        }
+
+        // 親の前提条件をできるだけルートまでたどって入れる
+        protected void SetParentPreConditions ()
+        {
+            parentPreConditions = new List<PreCondition>();
+            MyComposite tempParent = (MyComposite)parent;
+            while (tempParent != null)
+            {
+                if (tempParent.PreConditions != null)
+                {
+                    foreach (PreCondition cond in tempParent.PreConditions)
+                    {
+                        // 同じオブジェクトが入っていても良いものとする
+                        parentPreConditions.Add(cond);
+                    }
+                }
+                tempParent = tempParent.Parent;
             }
         }
 

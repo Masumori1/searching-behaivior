@@ -5,7 +5,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                      "Like the sequence class, the parallel task will return success once all of its children tasks have return success. " +
                      "If one tasks returns failure the parallel task will end all of the child tasks and return failure.")]
     [TaskIcon("{SkinColor}ParallelIcon.png")]
-    public class Parallel : Composite
+    public class Parallel : MyComposite
     {
         // The index of the child that is currently running or is about to run.
         private int currentChildIndex;
@@ -14,6 +14,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnAwake()
         {
+            base.OnAwake();
             // Create a new task status array that will hold the execution status of all of the children tasks.
             executionStatus = new TaskStatus[children.Count];
         }
