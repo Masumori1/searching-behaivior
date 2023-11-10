@@ -1,10 +1,12 @@
 ﻿using UnityEditor;
 using UnityEngine;
 using System.Collections.Generic;
+using VGent;
 
 [DefaultExecutionOrder(-1)]
 public class Memory : MonoBehaviour
 {
+    private Character character;
     [SerializeField] private List<MemoryStruct> memories;
     public List<MemoryStruct> Memories
     {
@@ -34,6 +36,8 @@ public class Memory : MonoBehaviour
 
     public void Start()
     {
+        character = GetComponent<Character>();
+
         // 記憶情報の初期化
         InitMemories();
     }
@@ -140,6 +144,22 @@ public class Memory : MonoBehaviour
         int index = memories.IndexOf(memory);
         memory.belief = belief;
         memories[index] = memory;
+    }
+
+    // 動作の成功によって信念を強める
+    public void RaiseBelief(GameObject obj)
+    {
+        // GameObjectからIndexを求めて後はFilterに任せる
+        int ind = FindIndexOfMemories(obj);
+        character.Filter.RaiseBelief(ind, memories[ind].belief);
+    }
+
+    // 動作の失敗によって信念を弱める
+    public void LowerBelief(GameObject obj)
+    {
+        // GameObjectからIndexを求めて後はFilterに任せる
+        int ind = FindIndexOfMemories(obj);
+        character.Filter.LowerBelief(ind, memories[ind].belief);
     }
 
     public Vector3 GetPos (GameObject obj)

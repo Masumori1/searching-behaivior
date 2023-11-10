@@ -25,6 +25,19 @@ namespace VGent
             get { return memory; }
         }
 
+        KalmanFilter filter;
+        public KalmanFilter Filter
+        {
+            get
+            {
+                if (filter == null)
+                {
+                    filter = GetComponent<KalmanFilter>();
+                }
+                return filter;
+            }
+        }
+
         VisualSensor visualSensor;
         public VisualSensor VisualSensor
         {

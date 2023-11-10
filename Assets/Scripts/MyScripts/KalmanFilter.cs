@@ -16,12 +16,8 @@ public class KalmanFilter : MonoBehaviour
     private Matrix<float> matR;     // 観測誤差行列Rの基準
     private Matrix<float>[] matPs;   // 位置記憶の共分散行列
 
-    public struct BeliefDistribution
-    {
-        public float belief;
-        public Vector3 meanPos, meanRot;    // 位置と姿勢の平均
-        public Vector3 devPos, devRot;      // 位置と姿勢に対する標準偏差
-    }
+    private const float beliefAddition = 0.1f;      // 動作の結果によって増える信念の強さ
+    private const float beliefReduction = 0.2f;      // 動作の結果によって減る信念の強さ
 
     private Character character;
 
@@ -103,6 +99,30 @@ public class KalmanFilter : MonoBehaviour
             float belief = DevToBelief(matPs[i]);
             character.Memory.UpdateMemory(i, new Vector3(x[0], x[1], x[2]), belief);
         }
+    }
+
+    // 動作の成功によってi番目のオブジェクトの信念を強める
+    public void RaiseBelief(int ind, float currentBelief)
+    {
+        // 信念の強さの求め方に応じて、currentBelief+additionalBeliefがbeliefになるようPを更新する
+        float belief = Mathf.Clamp01(currentBelief + beliefAddition);
+        float norm1 = (float)(matPs[ind].Diagonal().L2Norm());
+        float norm2 = ((1f / belief) - 1f) / 100f;
+        matPs[ind] *= norm2 / norm1;
+
+        character.Memory.UpdateBelief(character.Memory.Memories[ind], DevToBelief(matPs[ind]));
+    }
+
+    // 動作の失敗によってi番目のオブジェクトの信念を弱める
+    public void LowerBelief(int ind, float currentBelief)
+    {
+        // 信念の強さの求め方に応じて、currentBelief+additionalBeliefがbeliefになるようPを更新する
+        float belief = Mathf.Clamp01(currentBelief + beliefReduction);
+        float norm1 = (float)(matPs[ind].Diagonal().L2Norm());
+        float norm2 = ((1f / belief) - 1f) / 100f;
+        matPs[ind] *= norm2 / norm1;
+
+        character.Memory.UpdateBelief(character.Memory.Memories[ind], DevToBelief(matPs[ind]));
     }
 
     // 行列Rを求める
