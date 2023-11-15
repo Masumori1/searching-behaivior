@@ -134,7 +134,7 @@ public class AttentionController : MonoBehaviour
         if (needAdditionalBelief)
         {
             // 必要な信念の強さ+αに今の信念が届いていなければfalseを返す
-            if (Mathf.Clamp(listResult.Item2 + additionalBelief, 0f, 0.95f) > character.Memory.GetBelief(target.gameObject))
+            if (Mathf.Clamp01(listResult.Item2 + additionalBelief) > character.Memory.GetBelief(target.gameObject))
             {
                 result = false;
             }
