@@ -131,7 +131,6 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // 前提条件を満たしていなければ動作は開始しない
                     if (!IfSatisfyPreConditions())
                     {
-                        Debug.Log("条件満たしていない：" + perceptionObject.name + ", " + character.Memory.GetBelief(perceptionObject));
                         break;
                     }
 

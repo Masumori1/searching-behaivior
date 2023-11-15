@@ -147,6 +147,12 @@ public class KalmanFilter : MonoBehaviour
     // •ªU‚©‚çM”O‚Ì‹­‚³‚ğ‹‚ß‚é
     private float DevToBelief (Matrix<float> matP)
     {
-        return 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 100f);
+        float result = 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 100f);
+        // M”O‚ª\•ª‚É‹­‚¢‚È‚ç‚P‚Æ‚·‚é‚±‚Æ‚ÅA0`1‚ª•Ô‚é‚æ‚¤‚É‚·‚é
+        if (result > 0.97f)
+        {
+            result = 1f;
+        }
+        return result;
     }
 }
