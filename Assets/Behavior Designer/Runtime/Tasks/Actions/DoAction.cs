@@ -131,6 +131,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // 前提条件を満たしていなければ動作は開始しない
                     if (!IfSatisfyPreConditions())
                     {
+                        Debug.Log("条件満たしていない：" + perceptionObject.name + ", " + character.Memory.GetBelief(perceptionObject));
                         break;
                     }
 
@@ -169,11 +170,21 @@ namespace BehaviorDesigner.Runtime.Tasks
                     if (IfSatisfyEndConditions())
                     {
                         // 終了条件が無い、もしくは終了条件を全て満たしていれば成功
+                        // 動作対象があれば信念を強める
+                        if (perceptionObject != null)
+                        {
+                            character.Memory.RaiseBelief(perceptionObject);
+                        }
                         return TaskStatus.Success;
                     }
                     else
                     {
                         // 終了条件があるが満たされていなければ失敗
+                        // 動作対象があれば信念の弱める
+                        if (perceptionObject != null)
+                        {
+                            character.Memory.LowerBelief(perceptionObject);
+                        }
                         return TaskStatus.Failure;
                     }
             }
