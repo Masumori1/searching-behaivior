@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using SprCs;
 using VGent;
+using BehaviorDesigner.Runtime.Tasks;
 
 public class TactileSensor : MonoBehaviour
 {
@@ -10,6 +11,10 @@ public class TactileSensor : MonoBehaviour
     private Vec3d zeros;
     private PHSceneIf phScene;
     private PHSolidIf rightHand;
+    private PHSolidIf leftHand;
+
+    private List<Reflex> reflex;
+    [SerializeField] private float reflexForceNorm = 10f;
 
     // 記憶上の物それぞれに対する触覚情報
     // 今は要素が1つしかないけど、今後増えるかもしれないので構造体にしておく
@@ -22,10 +27,65 @@ public class TactileSensor : MonoBehaviour
     {
         character = GetComponent<Character>();
         phScene = character.PHScene;
-
+        rightHand = character.Body[HumanBodyBones.RightHand].solid.phSolid;
+        leftHand = character.Body[HumanBodyBones.LeftHand].solid.phSolid;
     }
 
-    // 体とぶつかっている体以外の物をまとめる
+    private void FixedUpdate()
+    {
+        List<(PHSolidIf, PHSolidIf, Vector3)> forces = DetectStronglyCollideWithHands();
+        if (reflex != null)
+        {
+            foreach (Reflex node in reflex)
+            {
+                node.IfStronglyCollideWithHands(forces);
+            }
+        }
+    }
+
+    // 右手か左手と強く接触している物があれば、接触している方の手と接触した物、衝突力のベクトルを返す
+    public List<(PHSolidIf, PHSolidIf, Vector3)> DetectStronglyCollideWithHands ()
+    {
+        List<(PHSolidIf, PHSolidIf, Vector3)> result = new List<(PHSolidIf, PHSolidIf, Vector3)>();
+        for (int i = 0; i < phScene.NContacts(); i++)
+        {
+            PHContactPointIf contactPoint = phScene.GetContact(i);
+
+            // ぶつかっている力を求める
+            Vec3d force = new Vec3d();
+            contactPoint.GetConstraintForce(force, new Vec3d());
+            Vector3 forceVector3 = new Vector3((float)force.x, (float)force.y, (float)force.z);
+
+
+            // 力の大きさが小さければリストに追加しないので飛ばす
+            if (force.norm() < reflexForceNorm)
+            {
+                continue;
+            }
+
+            // 体以外で手とぶつかっている物があればリストに追加
+            if ((contactPoint.GetSocketSolid() == rightHand) && !IfIncludeBody(contactPoint.GetPlugSolid()))
+            {
+                result.Add((rightHand, contactPoint.GetPlugSolid(), -forceVector3));
+            }
+            else if ((contactPoint.GetPlugSolid() == rightHand) && !IfIncludeBody(contactPoint.GetSocketSolid()))
+            {
+                result.Add((rightHand, contactPoint.GetSocketSolid(), forceVector3));
+            }
+            else if ((contactPoint.GetSocketSolid() == leftHand) && !IfIncludeBody(contactPoint.GetPlugSolid()))
+            {
+                result.Add((leftHand, contactPoint.GetPlugSolid(), -forceVector3));
+            }
+            else if ((contactPoint.GetPlugSolid() == leftHand) && !IfIncludeBody(contactPoint.GetSocketSolid()))
+            {
+                result.Add((leftHand, contactPoint.GetSocketSolid(), forceVector3));
+            }
+        }
+
+        return result;
+    }
+
+    // 右手とぶつかっている体以外の物をまとめる
     public TactileStruct[] FindTactileInfo ()
     {
         TactileStruct[] result = new TactileStruct[character.Memory.Memories.Count];
@@ -36,7 +96,7 @@ public class TactileSensor : MonoBehaviour
             PHContactPointIf contactPoint = phScene.GetContact(i);
             GameObject other;
 
-            // 体以外で体とぶつかっている物があるか調べる
+            // 右手以外で体とぶつかっている物があるか調べる
             if (contactPoint.GetSocketSolid() == rightHand)
             {
                 if (IfIncludeBody(contactPoint.GetPlugSolid()))
@@ -104,5 +164,14 @@ public class TactileSensor : MonoBehaviour
             }
         }
         return -1;
+    }
+
+    public void AddToReflex (Reflex node)
+    {
+        if (reflex == null)
+        {
+            reflex = new List<Reflex>();
+        }
+        reflex.Add(node);
     }
 }

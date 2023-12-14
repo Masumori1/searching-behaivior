@@ -159,6 +159,11 @@ public class Memory : MonoBehaviour
     {
         // GameObjectからIndexを求めて後はFilterに任せる
         int ind = FindIndexOfMemories(obj);
+        if (ind < 0)
+        {
+            Debug.Log(obj.name + "は記憶対象ではありません");
+            return;
+        }
         character.Filter.LowerBelief(ind, memories[ind].belief);
     }
 

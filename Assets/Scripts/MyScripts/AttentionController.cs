@@ -8,6 +8,11 @@ public class AttentionController : MonoBehaviour
     private Character character;
     private LookController lookController;
 
+    static int nextId = 0;
+
+    int nowId;
+
+    private MentalObject keepLookingTarget;     // 下のリストとは違い、値が入っていれば必ずそれを見る
     private List<AttentionStruct> currentAttentionList;
     private List<AttentionStruct> parentAttentionList;
     public struct AttentionStruct
@@ -47,6 +52,11 @@ public class AttentionController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (keepLookingTarget != null)
+        {
+            lookController.target = keepLookingTarget;
+            return;
+        }
         if (currentTarget == null)
         {
             // リスト内で信念が足りていないものがあればそれを見る
@@ -80,6 +90,19 @@ public class AttentionController : MonoBehaviour
         parentAttentionList.Add(new AttentionStruct(obj, belief));
     }
 
+    public void SetKeepLookingTarget (GameObject obj)
+    {
+        keepLookingTarget = obj.GetComponent<MentalObject>();
+    }
+
+    public void RemoveKeepLookingTarget (GameObject obj)
+    {
+        if (obj == keepLookingTarget.gameObject)
+        {
+            keepLookingTarget = null;
+        }
+    }
+
     public void RemoveList(GameObject obj, float belief)
     {
         foreach (AttentionStruct component in currentAttentionList)
@@ -92,13 +115,25 @@ public class AttentionController : MonoBehaviour
         }
     }
 
+    public void RemoveParentList(GameObject obj, float belief)
+    {
+        foreach (AttentionStruct component in parentAttentionList)
+        {
+            if ((component.obj == obj) && (component.belief == belief))
+            {
+                parentAttentionList.Remove(component);
+            }
+            return;
+        }
+    }
+
     // リストの中から信念が足りないものを返す
     private MentalObject FindInsufficientObject()
     {
         // 親ノードの必要な信念が足りているかから見ていく
         foreach (AttentionStruct component in parentAttentionList)
         {
-            if (component.belief > character.Memory.GetBelief(component.obj))
+            if (component.belief >= character.Memory.GetBelief(component.obj))
             {
                 return component.mentalObj;
             }
@@ -107,7 +142,7 @@ public class AttentionController : MonoBehaviour
         // 子ノードの必要な信念が足りているかを見ていく
         foreach (AttentionStruct component in currentAttentionList)
         {
-            if (component.belief > character.Memory.GetBelief(component.obj))
+            if (component.belief >= character.Memory.GetBelief(component.obj))
             {
                 return component.mentalObj;
             }

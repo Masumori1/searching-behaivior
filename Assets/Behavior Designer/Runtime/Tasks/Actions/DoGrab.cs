@@ -62,6 +62,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                         grabController.Add(grabbedObject);
                         return TaskStatus.Success;
                     }
+                    SendActionFailureToParent();
                     return TaskStatus.Failure;
                 }
                 else

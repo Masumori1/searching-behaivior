@@ -27,7 +27,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float actionTime;
         protected float movingTime = 0;
 
-        protected enum STATUS
+        public enum STATUS
         {
             BEFORE_WAIT,
             BEFORE_MOVE,
@@ -184,6 +184,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                         {
                             character.Memory.LowerBelief(perceptionObject);
                         }
+                        SendActionFailureToParent();
                         return TaskStatus.Failure;
                     }
             }
@@ -194,10 +195,14 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnEnd()
         {
-            base.OnStart();
+            ResetStatus();
             foreach (DoAction.PreCondition condition in preConditions)
             {
                 character.AttentionController.RemoveList(condition.target, condition.belief);
+            }
+            foreach (DoAction.PreCondition condition in parentPreConditions)
+            {
+                character.AttentionController.RemoveParentList(condition.target, condition.belief);
             }
         }
 
@@ -275,6 +280,15 @@ namespace BehaviorDesigner.Runtime.Tasks
                     SubMovement subMoveMent2 = stopAction.GetActionTarget().ActionWithBoneController
                         (character.Body, nowSpeed.sqrMagnitude * 0.8f, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
                     break;
+            }
+        }
+
+        protected void SendActionFailureToParent ()
+        {
+            OverlappingSequence parentSequence = parent as OverlappingSequence;
+            if (parentSequence != null)
+            {
+                parentSequence.SendActionFailure();
             }
         }
 

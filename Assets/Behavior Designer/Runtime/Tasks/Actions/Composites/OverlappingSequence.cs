@@ -7,7 +7,7 @@ namespace BehaviorDesigner.Runtime.Tasks
     [TaskDescription("The sequence task is similar to an \"and\" operation. It will return failure as soon as one of its child tasks return failure. " +
                      "If a child task returns success then it will sequentially run the next task. If all child tasks return success then it will return success.")]
     [TaskIcon("{SkinColor}SequenceIcon.png")]
-    public class OverlappingSequence : MyComposite
+    public class OverlappingSequence : MyComposite, NodeInterface
     {
         // The index of the child that is currently running or is about to run.
         private int currentChildIndex;
@@ -19,6 +19,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         private bool ifWatch = false;
 
         private Coroutine updateCoroutine;
+        private bool ifActionFailure = false;
 
 
         public override void OnAwake()
@@ -36,7 +37,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                 }
                 else
                 {
-                    Debug.Log(children.Count + "番目の子ノードがNodeInterfaceを継承していない");
+                    Debug.Log((i+1).ToString() + "番目の子ノードがNodeInterfaceを継承していない");
                 }
             }
         }
@@ -95,18 +96,12 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override bool CanExecute()
         {
             // 子ノードの１つでも失敗していれば子ノードをリセットしてやり直す
-            for (int i = 0; i < executionStatus.Length; i++)
+            if (ifActionFailure)
             {
-                if (executionStatus[i] == TaskStatus.Failure)
-                {
-                    for (int j = 0; j < executionStatus.Length; j++)
-                    {
-                        actionChildlen[j].ResetStatus();
-                        executionStatus[j] = TaskStatus.Inactive;
-                    }
-                    currentChildIndex = 0;
-                    return true;
-                }
+                ifActionFailure = false;
+                ResetStatus();
+                currentChildIndex = 0;
+                return true;
             }
 
             if (currentChildIndex < children.Count)
@@ -117,14 +112,9 @@ namespace BehaviorDesigner.Runtime.Tasks
             else
             {
                 // 動作が全て終了したらおしまい
-                if (currentChildIndex >= children.Count)
+                if (TaskStatus.Inactive == executionStatus[executionStatus.Length-1])
                 {
-                    // 子ノード全て動作前に戻しておく(やり直しができるよう)
-                    foreach (NodeInterface child in actionChildlen)
-                    {
-                        child.ResetStatus();
-                    }
-                    return false;
+                    ResetStatus();
                 }
                 return false;
             }
@@ -135,7 +125,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             executionStatus[childIndex] = childStatus;
             // 次の子ノードが実行していなければ実行する
-            if (childIndex == currentChildIndex)
+            if (childIndex == currentChildIndex && childStatus != TaskStatus.Failure)
             {
                 currentChildIndex++;
                 if (currentChildIndex < executionStatus.Length)
@@ -167,12 +157,20 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override void OnEnd()
         {
             StopCoroutine("CallOnUpdatePerFlame");
+            bool keep = false;
             // All of the children have run. Reset the variables back to their starting values.
             for (int i = 0; i < executionStatus.Length; ++i)
             {
-                executionStatus[i] = TaskStatus.Inactive;
+                if (executionStatus[i] == TaskStatus.Running || executionStatus[i] == TaskStatus.Failure)
+                {
+                    keep = true;
+                }
             }
-            currentChildIndex = 0;
+            if (!keep)
+            {
+                currentChildIndex = 0;
+            }
+            ResetStatus();
         }
 
         private IEnumerator CallOnUpdatePerFlame ()
@@ -181,6 +179,30 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 yield return null;
                 OnUpdate();
+            }
+        }
+
+        public void SendActionFailure ()
+        {
+            ifActionFailure = true;
+        }
+
+        public float Duration()
+        {
+            return float.MaxValue;
+        }
+
+        public float StartTime()
+        {
+            return 0;
+        }
+
+        public void ResetStatus()
+        {
+            for (int j = 0; j < executionStatus.Length; j++)
+            {
+                actionChildlen[j].ResetStatus();
+                executionStatus[j] = TaskStatus.Inactive;
             }
         }
     }

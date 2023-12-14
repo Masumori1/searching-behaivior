@@ -117,10 +117,12 @@ public class KalmanFilter : MonoBehaviour
     public void LowerBelief(int ind, float currentBelief)
     {
         // 信念の強さの求め方に応じて、currentBelief+additionalBeliefがbeliefになるようPを更新する
-        float belief = Mathf.Clamp01(currentBelief + beliefReduction);
+        Debug.Log("P_before : " + matPs[ind]);
+        float belief = Mathf.Clamp(currentBelief - beliefReduction, 0.1f, 1f);
         float norm1 = (float)(matPs[ind].Diagonal().L2Norm());
         float norm2 = ((1f / belief) - 1f) / 100f;
         matPs[ind] *= norm2 / norm1;
+        Debug.Log("P : " + matPs[ind]);
 
         character.Memory.UpdateBelief(character.Memory.Memories[ind], DevToBelief(matPs[ind]));
     }

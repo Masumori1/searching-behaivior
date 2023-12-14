@@ -23,6 +23,11 @@
 
         public override void OnChildExecuted(TaskStatus childStatus)
         {
+            if (childStatus == TaskStatus.Failure)
+            {
+                executionStatus = TaskStatus.Inactive;
+                return;
+            }
             // Increase the child index and update the execution status after a child has finished running.
             currentChildIndex++;
             executionStatus = childStatus;
@@ -38,8 +43,11 @@
         public override void OnEnd()
         {
             // All of the children have run. Reset the variables back to their starting values.
-            executionStatus = TaskStatus.Inactive;
-            currentChildIndex = 0;
+            if (executionStatus == TaskStatus.Success)
+            {
+                executionStatus = TaskStatus.Inactive;
+                currentChildIndex = 0;
+            }
         }
     }
 }

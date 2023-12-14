@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 093360d31f81c2741bed5330443b6c1f, type: 3}
-  m_Name: Table
+  m_Name: TableRight
   m_EditorClassIdentifier: 
   graph: {fileID: 11400000}
   position: {x: -1272, y: 168}
@@ -62,9 +62,9 @@ MonoBehaviour:
       _dynamic: 0
   visualize: 1
   output: {x: 0, y: 0, z: 0}
-  x: 0.175
-  y: 0.868
-  z: 0.301
+  x: 1
+  y: 1
+  z: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -272,7 +272,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.014149085, y: 0.18761724, z: -0.12930968}
+    position: {x: -0.018663406, y: 0.17996585, z: -0.21582401}
     rotation: {x: 0, y: -0.5680569, z: 0, w: 0.8229893}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
