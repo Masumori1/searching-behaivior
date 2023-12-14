@@ -54,8 +54,11 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
         public STOP_MODE stopMode = STOP_MODE.GRADUALLY;
         private const string stopActionName = "stopAction";
-        protected ActionTargetOutputNodeBase stopAction;
+        static protected ActionTargetOutputNodeBase stopAction;
         protected PHSolidBehaviour moveBody;        // actionによって動かされる体の部位
+
+        static protected DispCurrentAction dispActionScript;
+        private const string dispScriptName = "DispActionScript";
 
         // 前ノードからの開始タイミング
         [SerializeField]
@@ -75,6 +78,11 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
             stopAction.boneId = action.boneId;
             moveBody = character.Body[action.boneId].GetComponent<PHSolidBehaviour>();
+
+            if (dispActionScript == null)
+            {
+                dispActionScript = (DispCurrentAction)this.Owner.GetVariable(dispScriptName).GetValue();
+            }
 
             ResetStatus();
         }
@@ -106,6 +114,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 if (IfSatisfyEndConditions())
                 {
+                    Debug.Log("Skip " + FriendlyName);
                     return TaskStatus.Success;
                 }
             }
@@ -136,6 +145,8 @@ namespace BehaviorDesigner.Runtime.Tasks
 
                     // モーションスタート
                     Debug.Log("Start " + FriendlyName);
+                    dispActionScript.StartAction(FriendlyName);
+
                     // 対象位置の調整
                     if (perceptionObject != null && action != null)
                     {
@@ -195,6 +206,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnEnd()
         {
+            dispActionScript.EndAction(FriendlyName);
             ResetStatus();
             foreach (DoAction.PreCondition condition in preConditions)
             {
