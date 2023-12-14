@@ -1,5 +1,6 @@
 using UnityEngine;
 using VGent;
+using System.Collections.Generic;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -7,7 +8,7 @@ namespace BehaviorDesigner.Runtime.Tasks
      * 掴む場合
      * 動作後掴めるか判定する
      * 掴めればバネを設置して成功
-     * 掴めなければ失敗
+     * 掴めなければ失敗、指を広げる
      *
      * 放す場合
      * 動作後バネを破壊して成功
@@ -20,6 +21,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         [SerializeField] private GrabbedObject grabbedObject;
 
         private GrabController grabController;
+        private List<(FingerController.FINGERS, float)> grabMissFingers;
 
         public override void OnAwake()
         {
@@ -40,6 +42,9 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
 
             grabController = this.gameObject.GetComponent<Character>().GrabController;
+
+            grabMissFingers = new List<(FingerController.FINGERS, float)>();
+            grabMissFingers.Add((FingerController.FINGERS.RALL, 0f));
         }
 
         public override TaskStatus OnUpdate()
@@ -63,6 +68,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                         return TaskStatus.Success;
                     }
                     SendActionFailureToParent();
+                    character.FingerController.Action(grabMissFingers);
                     return TaskStatus.Failure;
                 }
                 else

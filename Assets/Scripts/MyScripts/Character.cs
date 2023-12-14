@@ -91,5 +91,18 @@ namespace VGent
                 return grabController;
             }
         }
+
+        FingerController fingerController;
+        public FingerController FingerController
+        {
+            get
+            {
+                if (fingerController == null)
+                {
+                    fingerController = GetComponent<FingerController>();
+                }
+                return fingerController;
+            }
+        }
     }
 }

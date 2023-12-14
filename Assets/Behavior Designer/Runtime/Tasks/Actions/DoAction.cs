@@ -65,6 +65,8 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float startTime = 0;
         protected float waitTime = 0;
 
+        [SerializeField] protected List<(FingerController.FINGERS, float)> fingers = new List<(FingerController.FINGERS, float)>();
+
         public override void OnAwake()
         {
             base.OnAwake();
@@ -146,6 +148,8 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // モーションスタート
                     Debug.Log("Start " + FriendlyName);
                     dispActionScript.StartAction(FriendlyName);
+                    character.FingerController.Action(fingers);
+
 
                     // 対象位置の調整
                     if (perceptionObject != null && action != null)
