@@ -1,6 +1,8 @@
 ﻿using UnityEditor;
 using UnityEngine;
 using VGent;
+using System;
+using System.Collections;
 
 namespace BehaviorDesigner.Runtime.Tasks
 {
@@ -19,6 +21,8 @@ namespace BehaviorDesigner.Runtime.Tasks
         private PHSolidBehaviour rightHandSolid;
         [SerializeField] private GameObject table;
         [SerializeField] private GameObject grabTarget;
+        [SerializeField] private Transform handleTransform;
+        private Vector3 handleOffset;
         [SerializeField] private float tableHight = 0.1f;
         [SerializeField] private float grabbableDistance = 0.1f;
 
@@ -45,7 +49,8 @@ namespace BehaviorDesigner.Runtime.Tasks
                 this.Owner.GetVariable(ifAboveName).SetValue(ifAbove);
             }
 
-            bool isCloseTemp = grabbableDistance > Vector3.Distance(handPos, character.Memory.GetPos(grabTarget));
+            handleOffset = handleTransform.position - grabTarget.transform.position;
+            bool isCloseTemp = grabbableDistance > Vector3.Distance(handPos, character.Memory.GetPos(grabTarget) + handleOffset);
             if (isClose != isCloseTemp)
             {
                 isClose = !isClose;
@@ -60,5 +65,6 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
             return TaskStatus.Running;
         }
+
     }
 }
