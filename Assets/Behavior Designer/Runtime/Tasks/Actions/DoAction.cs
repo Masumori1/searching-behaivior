@@ -65,6 +65,9 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float startTime = 0;
         protected float waitTime = 0;
 
+        // 動作目標位置に与える標準的な誤差
+        private float actionNormalError = 0.01f;
+
         [SerializeField] protected List<(FingerController.FINGERS, float)> fingers = new List<(FingerController.FINGERS, float)>();
 
         public override void OnAwake()
@@ -155,9 +158,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     if (perceptionObject != null && action != null)
                     {
                         // 動作対象が指定されていればそれに合わせる
-                        // TargetGraph上で動作対象の名前はperceptionObjectの名前と同じ必要がある
-                        ActionTargetGraph graph = (ActionTargetGraph)action.graph;
-                        graph.SetInput<Vector3>(perceptionObject.name, character.Memory.GetPos(perceptionObject));
+                        SetGraphPos();
                     }
 
                     if (action != null && character.Body != null)
@@ -297,6 +298,19 @@ namespace BehaviorDesigner.Runtime.Tasks
                         (character.Body, nowSpeed.sqrMagnitude * 0.8f, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
                     break;
             }
+        }
+
+        protected void SetGraphPos ()
+        {
+            // TargetGraph上で動作対象の名前はperceptionObjectの名前と同じ必要がある
+            ActionTargetGraph graph = (ActionTargetGraph)action.graph;
+            Vector3 actionErrorPos = new Vector3();
+            actionErrorPos.x = Random.Range(-actionNormalError, actionNormalError);
+            actionErrorPos.y = Random.Range(-actionNormalError, actionNormalError);
+            actionErrorPos.z = Random.Range(-actionNormalError, actionNormalError);
+            actionErrorPos *= character.ActionErrorRate;
+            Vector3 actionTargetPos = character.Memory.GetPos(perceptionObject) + actionErrorPos;
+            graph.SetInput<Vector3>(perceptionObject.name, actionTargetPos);
         }
 
         protected void SendActionFailureToParent ()

@@ -104,5 +104,26 @@ namespace VGent
                 return fingerController;
             }
         }
+
+        // 与える誤差の大きさとそれに関するフィルターの値のスケール、1がちょうど良いようにする
+        // 感覚情報に与える誤差の割合（フィルターのRの大きさにも使う）
+        private float sensorErrorRate = 1f;
+        public float SensorErrorRate
+        {
+            get
+            {
+                return sensorErrorRate;
+            }
+        }
+
+        // 運動の目標位置に与える誤差の割合
+        private float actionErrorRate = 1f;
+        public float ActionErrorRate
+        {
+            get
+            {
+                return actionErrorRate;
+            }
+        }
     }
 }
