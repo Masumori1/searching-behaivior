@@ -27,7 +27,7 @@ public class GrabbedObject : MonoBehaviour
 
     public bool Grabed()
     {
-        if (Vector3.Distance(handleTransform.position, rightHandTransform.position) > 0.1f)
+        if (Vector3.Distance(handleTransform.position, rightHandTransform.position) > 0.05f)
         {
             Debug.Log(Vector3.Distance(handleTransform.position, rightHandTransform.position));
             return false;
