@@ -1,12 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using VGent;
 
 public class FingerController : MonoBehaviour
 {
     private VRoidFingers fingerScript;
-    [SerializeField] float leftFingers;
     [SerializeField] float ratio = 0.3f;
 
     // 最初を全ての指とすることで、探索の手間を省く
@@ -40,6 +38,7 @@ public class FingerController : MonoBehaviour
         {
             return;
         }
+        Debug.Log(fingers_origin[0].Item1 + ", " + fingers_origin[0].Item2);
         /*
         Right/LeftFingersの指定があればそれだけ伝える
         この指定が0だと変わらないので、小さい値を入れる
@@ -61,8 +60,9 @@ public class FingerController : MonoBehaviour
                 fingers.RemoveAt(0);
             }
         }
-        else
+        else if (fingers[0].Item1 < FINGERS.RALL)
         {
+            fingerScript.LeftFingers = 0f;
             while (fingers.Count > 0 && fingers[0].Item1 < FINGERS.RALL)
             {
                 switch (fingers[0].Item1)
@@ -100,8 +100,9 @@ public class FingerController : MonoBehaviour
             }
             fingers.RemoveAt(0);
         }
-        else
+        else if (fingers.Count > 0)
         {
+            fingerScript.RightFingers = 0f;
             while (fingers.Count > 0)
             {
                 switch (fingers[0].Item1)
