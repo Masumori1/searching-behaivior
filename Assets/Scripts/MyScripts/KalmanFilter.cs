@@ -41,7 +41,7 @@ public class KalmanFilter : MonoBehaviour
         matR = Matrix<float>.Build.DenseOfArray(new float[,]
         {
             { 0.2f, 0f, 0f},
-            { 0f, 0.1f, 0f},
+            { 0f, 0.05f, 0f},
             { 0f, 0f, 0.2f}
         });
         matQ *= 0.02f * 0.01f;
@@ -141,7 +141,7 @@ public class KalmanFilter : MonoBehaviour
         {
             scale = 1e4f;
         }
-        return matR * scale;
+        return matR * scale * character.SensorErrorRate;
     }
 
     // •ªU‚©‚çM”O‚Ì‹­‚³‚ğ‹‚ß‚é

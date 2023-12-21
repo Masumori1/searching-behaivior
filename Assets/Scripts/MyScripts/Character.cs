@@ -107,7 +107,7 @@ namespace VGent
 
         // 与える誤差の大きさとそれに関するフィルターの値のスケール、1がちょうど良いようにする
         // 感覚情報に与える誤差の割合（フィルターのRの大きさにも使う）
-        private float sensorErrorRate = 1f;
+        [SerializeField] private float sensorErrorRate = 1f;
         public float SensorErrorRate
         {
             get
@@ -117,7 +117,7 @@ namespace VGent
         }
 
         // 運動の目標位置に与える誤差の割合
-        private float actionErrorRate = 1f;
+        [SerializeField] private float actionErrorRate = 1f;
         public float ActionErrorRate
         {
             get

@@ -92,9 +92,9 @@ public class VisualSensor : MonoBehaviour
     private Vector<float> AddErrorForPolar (Vector<float> polar, float scale)
     {
         polar[0] += Random.Range(-scale, scale);
-        polar[1] += Random.Range(-scale, scale) * 0.1f;
+        polar[1] += Random.Range(-scale, scale) * 0.05f;
         polar[2] += Random.Range(-scale, scale) * 0.2f;
-        return polar;
+        return polar * character.SensorErrorRate;
     }
 
     // 与えられた推定位置から観測行列（数式上のH_k）を求める
