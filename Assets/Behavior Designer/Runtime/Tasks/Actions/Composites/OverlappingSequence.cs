@@ -44,6 +44,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnStart ()
         {
+            base.OnStart();
             // 毎フレームOnUpdate関数を呼ぶコルーチンを開始
             StartCoroutine("CallOnUpdatePerFlame");
         }
@@ -156,6 +157,7 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnEnd()
         {
+            base.OnEnd();
             StopCoroutine("CallOnUpdatePerFlame");
             bool keep = false;
             // All of the children have run. Reset the variables back to their starting values.

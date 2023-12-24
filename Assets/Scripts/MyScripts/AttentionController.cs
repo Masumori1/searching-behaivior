@@ -81,7 +81,7 @@ public class AttentionController : MonoBehaviour
     {
         currentAttentionList.Add(new AttentionStruct(obj, belief));
     }
-    public void AddListForParent(GameObject obj, float belief)
+    public void AddParentList(GameObject obj, float belief)
     {
         parentAttentionList.Add(new AttentionStruct(obj, belief));
     }

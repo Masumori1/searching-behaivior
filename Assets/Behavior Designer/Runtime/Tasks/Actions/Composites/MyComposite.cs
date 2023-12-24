@@ -1,10 +1,12 @@
 using UnityEngine;
+using VGent;
 namespace BehaviorDesigner.Runtime.Tasks
 {
     [TaskDescription("親オブジェクトにpreConditionsを付けたやつ")]
     [TaskIcon("{SkinColor}ParallelIcon.png")]
     public class MyComposite : Composite
     {
+        Character character;
         protected MyComposite parent;
         public MyComposite Parent
         {
@@ -32,6 +34,32 @@ namespace BehaviorDesigner.Runtime.Tasks
                 if (action != null)
                 {
                     action.Parent = this;
+                }
+            }
+            character = (Character)this.Owner.GetVariable("Character").GetValue();
+        }
+
+        public override void OnStart()
+        {
+            base.OnStart();
+            // 前提条件を注意モジュールに親条件のものとして伝える
+            if (preConditions.Length > 0)
+            {
+                foreach (DoAction.PreCondition cond in preConditions)
+                {
+                    character.AttentionController.AddParentList(cond.target, cond.belief);
+                }
+            }
+        }
+
+        public override void OnEnd ()
+        {
+            // 前提条件を注意モジュールに親条件のものとして伝える
+            if (preConditions.Length > 0)
+            {
+                foreach (DoAction.PreCondition cond in preConditions)
+                {
+                    character.AttentionController.RemoveParentList(cond.target, cond.belief);
                 }
             }
         }

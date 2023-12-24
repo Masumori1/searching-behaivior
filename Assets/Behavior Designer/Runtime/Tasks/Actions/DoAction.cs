@@ -95,16 +95,6 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override void OnStart()
         {
             base.OnStart();
-            // 親の前提条件を確認して注意モジュールに伝える
-            if (parentPreConditions == null)
-            {
-                SetParentPreConditions();
-                foreach (DoAction.PreCondition condition in parentPreConditions)
-                {
-                    character.AttentionController.AddListForParent(condition.target, condition.belief);
-                }
-            }
-
             // 自分の前提条件を注意モジュールに伝える
             foreach (DoAction.PreCondition condition in preConditions)
             {
@@ -216,10 +206,6 @@ namespace BehaviorDesigner.Runtime.Tasks
             foreach (DoAction.PreCondition condition in preConditions)
             {
                 character.AttentionController.RemoveList(condition.target, condition.belief);
-            }
-            foreach (DoAction.PreCondition condition in parentPreConditions)
-            {
-                character.AttentionController.RemoveParentList(condition.target, condition.belief);
             }
         }
 
