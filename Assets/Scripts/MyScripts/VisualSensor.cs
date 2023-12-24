@@ -91,10 +91,11 @@ public class VisualSensor : MonoBehaviour
 
     private Vector<float> AddErrorForPolar (Vector<float> polar, float scale)
     {
+        scale *= character.SensorErrorRate;
         polar[0] += Random.Range(-scale, scale);
-        polar[1] += Random.Range(-scale, scale) * 0.05f;
+        polar[1] += Random.Range(-scale, scale) * 0.1f;
         polar[2] += Random.Range(-scale, scale) * 0.2f;
-        return polar * character.SensorErrorRate;
+        return polar;
     }
 
     // 与えられた推定位置から観測行列（数式上のH_k）を求める
@@ -112,7 +113,7 @@ public class VisualSensor : MonoBehaviour
         Matrix<float> matH = Matrix<float>.Build.DenseOfArray(new float[,]
         {
             { pos2[0] / depth, pos2[1] / depth, pos2[2]/depth, 0 },
-            { pos2[0] * pos2[1] / (depth * sqrtx2plusz2), -sqrtx2plusz2 / depth, pos2[1] * pos2[2] / (depth * sqrtx2plusz2), 0 },
+            { pos2[0] * pos2[1] / (depth2 * sqrtx2plusz2), -sqrtx2plusz2 / depth2, pos2[1] * pos2[2] / (depth2 * sqrtx2plusz2), 0 },
             { pos2[2] / x2plusz2, 0, -pos2[0] / x2plusz2, 0 }
         });
         return matH * toHeadLocalMatrix;
