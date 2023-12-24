@@ -139,6 +139,13 @@ public class Memory : MonoBehaviour
         memories[index] = memory;
     }
 
+    public void UpdateBelief(int index, float belief)
+    {
+        MemoryStruct result = memories[index];
+        result.belief = belief;
+        memories[index] = result;
+    }
+
     public void UpdateBelief (MemoryStruct memory, float belief)
     {
         int index = memories.IndexOf(memory);

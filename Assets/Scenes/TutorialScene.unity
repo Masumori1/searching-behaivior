@@ -270,7 +270,7 @@ Transform:
   - {fileID: 431501733}
   - {fileID: 520233769}
   m_Father: {fileID: 0}
-  m_RootOrder: 12
+  m_RootOrder: 14
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &20906985
 MonoBehaviour:
@@ -959,6 +959,125 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6fb0b8694cd67e4b8680df69dc87ad3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &197784663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 197784669}
+  - component: {fileID: 197784668}
+  - component: {fileID: 197784667}
+  - component: {fileID: 197784666}
+  - component: {fileID: 197784665}
+  - component: {fileID: 197784664}
+  m_Layer: 0
+  m_Name: Potmat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &197784664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197784663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efaacc10ee9a56341b53fbcb8ba255c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  confidence: 0
+--- !u!114 &197784665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197784663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6fb0b8694cd67e4b8680df69dc87ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!65 &197784666
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197784663}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 0
+  serializedVersion: 2
+  m_Size: {x: 1, y: 0.56614876, z: 1}
+  m_Center: {x: 0, y: 0.71275234, z: 0}
+--- !u!23 &197784667
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197784663}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!33 &197784668
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197784663}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &197784669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197784663}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.254, y: 0.9192, z: 0.341}
+  m_LocalScale: {x: 0.13, y: 0.002, z: 0.13}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 13
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &398401442 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 761351556394147417, guid: d5fa8b51f299df746af94b1b63f9195c,
@@ -1943,7 +2062,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 422442, guid: 94e0036eb54fdb4438e1f4276e4f6abe, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.23
+      value: 0.087
       objectReference: {fileID: 0}
     - target: {fileID: 422442, guid: 94e0036eb54fdb4438e1f4276e4f6abe, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1951,7 +2070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 422442, guid: 94e0036eb54fdb4438e1f4276e4f6abe, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.329
+      value: 0.295
       objectReference: {fileID: 0}
     - target: {fileID: 422442, guid: 94e0036eb54fdb4438e1f4276e4f6abe, type: 3}
       propertyPath: m_LocalRotation.x
@@ -2279,7 +2398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd8264c6697ce5c48ae23997dadd16af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grabSuccessRate: 0.5
+  grabSuccessRate: 1
 --- !u!65 &689224725
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2597,8 +2716,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: -3.0316488e-13, y: -6.3424417e-28, z: 6.344131e-17,
-    w: 0}
+  m_BoundingSphereOverride: {x: 5, y: -7, z: 4, w: 1.3e-44}
   m_UseBoundingSphereOverride: 0
   m_ShadowRadius: 0
   m_ShadowAngle: 0
@@ -2893,9 +3011,10 @@ GameObject:
   - component: {fileID: 724297179}
   - component: {fileID: 724297180}
   - component: {fileID: 724297181}
-  - component: {fileID: 724297182}
   - component: {fileID: 724297184}
   - component: {fileID: 724297183}
+  - component: {fileID: 724297185}
+  - component: {fileID: 724297182}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -2928,7 +3047,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724297171}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8d7b55c7ecdb49a4a89fa5e6f9022861, type: 3}
   m_Name: 
@@ -2950,8 +3069,8 @@ MonoBehaviour:
       startIndex: 
       variableStartIndex: 
       JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(501.731323,-147.233063)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(9.945801,139.433792)"},"ID":1,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.GameManagerTest","NodeData":{"Offset":"(-110,140)"},"ID":2,"Name":"Root","Instant":true,"Int32currentChildIndexTest":0,"BooleanchangeCurrentChildIndex":false,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.MyParallel","NodeData":{"Offset":"(-420.202118,160)"},"ID":3,"Name":"My
-        Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-70,146.851868)"},"ID":4,"Name":"StandBy_RightHand","Instant":true,"ActionTargetOutputNodeBaseaction":0,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(50,136.851868)"},"ID":5,"Name":"StandBy_LeftHand","Instant":true,"ActionTargetOutputNodeBaseaction":1,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-49.0909729,140)"},"ID":6,"Name":"Sequence","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(-192.727264,150)"},"ID":7,"Name":"GrabTeacup","Instant":true,"PreCondition[]preConditions":[{"GameObjecttarget":2,"Singlebelief":0.7}],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-199.999939,130)"},"ID":8,"Name":"UpToTable","Instant":true,"ActionTargetOutputNodeBaseaction":3,"GameObjectperceptionObject":4,"Singlespeed":0.3,"PreCondition[]preConditions":[{"GameObjecttarget":5,"Singlebelief":0.7}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-100.847961,135.508362)"},"ID":9,"Name":"Reach","Instant":true,"ActionTargetOutputNodeBaseaction":6,"GameObjectperceptionObject":7,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(10.4422417,135.508362)"},"ID":10,"Name":"Grab","Instant":true,"BooleanwantToGrab":true,"GrabbedObjectgrabbedObject":8,"ActionTargetOutputNodeBaseaction":9,"GameObjectperceptionObject":10,"Singlespeed":0.04,"PreCondition[]preConditions":[{"GameObjecttarget":11,"Singlebelief":0.8}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RTHUMB","SingleItem2":0.8},{"FINGERSItem1":"RINDEX","SingleItem2":1},{"FINGERSItem1":"RMIDDLE","SingleItem2":0.8},{"FINGERSItem1":"RRING","SingleItem2":0.7},{"FINGERSItem1":"RLITTLE","SingleItem2":0.1}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(66.3637,130)"},"ID":11,"Name":"Drink","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-120,160)"},"ID":12,"Name":"ReachToMouth","Instant":true,"ActionTargetOutputNodeBaseaction":12,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-2.13851929,166.4761)"},"ID":13,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBaseaction":13,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(95.80641,170)"},"ID":14,"Name":"DrinkEnd","Instant":true,"ActionTargetOutputNodeBaseaction":14,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":1,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(286.363678,140)"},"ID":15,"Name":"PutTeacup","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-1.81610107,160.0245)"},"ID":16,"Name":"Put","Instant":true,"ActionTargetOutputNodeBaseaction":15,"GameObjectperceptionObject":16,"Singlespeed":0.2,"PreCondition[]preConditions":[{"GameObjecttarget":17,"Singlebelief":0.9}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(99.79675,151.959991)"},"ID":17,"Name":"Release","Instant":true,"BooleanwantToGrab":false,"GrabbedObjectgrabbedObject":18,"ActionTargetOutputNodeBaseaction":19,"GameObjectperceptionObject":20,"Singlespeed":0.1,"PreCondition[]preConditions":[{"GameObjecttarget":21,"Singlebelief":0.7}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RALL","SingleItem2":0}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(393.095825,150)"},"ID":18,"Name":"StandBy","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-20.8485184,140.347076)"},"ID":19,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBaseaction":22,"Singlespeed":0.3,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.1192,148.411591)"},"ID":20,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBaseaction":23,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":-0.1,"List`1fingers":[]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.VariablesController","NodeData":{"Offset":"(97.32684,138.719391)"},"ID":21,"Name":"Variables
-        Controller","Instant":true,"GameObjecttable":24,"GameObjectgrabTarget":25,"TransformhandleTransform":26,"SingletableHight":0.05,"SinglegrabbableDistance":0.03}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"Character","IsShared":true,"ObjectmValue":27},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"stopAction","IsShared":true,"ObjectmValue":28},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionRightHand","IsShared":true,"ObjectmValue":29},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionLeftHand","IsShared":true,"ObjectmValue":30},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"DispActionScript","IsShared":true,"ObjectmValue":31}]}'
+        Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-70,146.851868)"},"ID":4,"Name":"StandBy_RightHand","Instant":true,"ActionTargetOutputNodeBaseaction":0,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(50,136.851868)"},"ID":5,"Name":"StandBy_LeftHand","Instant":true,"ActionTargetOutputNodeBaseaction":1,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-49.0909729,140)"},"ID":6,"Name":"Sequence","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(-192.727264,150)"},"ID":7,"Name":"GrabTeacup","Instant":true,"PreCondition[]preConditions":[{"GameObjecttarget":2,"Singlebelief":0.7}],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-199.999939,130)"},"ID":8,"Name":"UpToTable","Instant":true,"ActionTargetOutputNodeBaseaction":3,"GameObjectperceptionObject":4,"Singlespeed":0.3,"PreCondition[]preConditions":[{"GameObjecttarget":5,"Singlebelief":0.7}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-100.847961,135.508362)"},"ID":9,"Name":"Reach","Instant":true,"ActionTargetOutputNodeBaseaction":6,"GameObjectperceptionObject":7,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(10.4422417,135.508362)"},"ID":10,"Name":"Grab","Instant":true,"BooleanwantToGrab":true,"GrabbedObjectgrabbedObject":8,"ActionTargetOutputNodeBaseaction":9,"GameObjectperceptionObject":10,"Singlespeed":0.04,"PreCondition[]preConditions":[{"GameObjecttarget":11,"Singlebelief":0.8}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RTHUMB","SingleItem2":0.8},{"FINGERSItem1":"RINDEX","SingleItem2":1},{"FINGERSItem1":"RMIDDLE","SingleItem2":0.8},{"FINGERSItem1":"RRING","SingleItem2":0.7},{"FINGERSItem1":"RLITTLE","SingleItem2":0.1}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(66.3637,130)"},"ID":11,"Name":"Drink","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-120,160)"},"ID":12,"Name":"ReachToMouth","Instant":true,"ActionTargetOutputNodeBaseaction":12,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-2.13851929,166.4761)"},"ID":13,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBaseaction":13,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(95.80641,170)"},"ID":14,"Name":"DrinkEnd","Instant":true,"ActionTargetOutputNodeBaseaction":14,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":1,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(286.363678,140)"},"ID":15,"Name":"PutTeacup","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-1.81610107,160.0245)"},"ID":16,"Name":"Put","Instant":true,"ActionTargetOutputNodeBaseaction":15,"GameObjectperceptionObject":16,"Singlespeed":0.2,"PreCondition[]preConditions":[{"GameObjecttarget":17,"Singlebelief":0.9}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(99.79675,151.959991)"},"ID":17,"Name":"Release","Instant":true,"BooleanwantToGrab":false,"GrabbedObjectgrabbedObject":18,"ActionTargetOutputNodeBaseaction":19,"GameObjectperceptionObject":20,"Singlespeed":0.1,"PreCondition[]preConditions":[{"GameObjecttarget":21,"Singlebelief":0.7},{"GameObjecttarget":22,"Singlebelief":0.6}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RALL","SingleItem2":0}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(393.095825,150)"},"ID":18,"Name":"StandBy","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-20.8485184,140.347076)"},"ID":19,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBaseaction":23,"Singlespeed":0.3,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.1192,148.411591)"},"ID":20,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBaseaction":24,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":-0.1,"List`1fingers":[]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.VariablesController","NodeData":{"Offset":"(97.32684,138.719391)"},"ID":21,"Name":"Variables
+        Controller","Instant":true,"GameObjecttable":25,"GameObjectgrabTarget":26,"TransformhandleTransform":27,"SingletableHight":0.05,"SinglegrabbableDistance":0.03}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"Character","IsShared":true,"ObjectmValue":28},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"stopAction","IsShared":true,"ObjectmValue":29},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionRightHand","IsShared":true,"ObjectmValue":30},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionLeftHand","IsShared":true,"ObjectmValue":31},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"DispActionScript","IsShared":true,"ObjectmValue":32}]}'
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
@@ -2980,6 +3099,7 @@ MonoBehaviour:
         - {fileID: -8967429719152033744, guid: b3e71c87365425749888d826bb571f25, type: 2}
         - {fileID: 1744032785}
         - {fileID: 689224718}
+        - {fileID: 1744032785}
         - {fileID: 1155974799678971312, guid: 7784eb9c16c4a2740bb06819551e300b, type: 2}
         - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
         - {fileID: 535862076}
@@ -3011,7 +3131,7 @@ MonoBehaviour:
   body: {fileID: 7962441013160689461}
   memory: {fileID: 724297176}
   sensorErrorRate: 1
-  actionErrorRate: 3
+  actionErrorRate: 0
 --- !u!114 &724297175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3153,7 +3273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 703eac0eb5773c14e893ec8c6b9b6394, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isUsing: 1
+  isUsing: 0
 --- !u!114 &724297181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3194,34 +3314,32 @@ MonoBehaviour:
   resetValuesOnRestart: 0
   externalBehavior: {fileID: 0}
   mBehaviorSource:
-    behaviorName: Behavior 2
+    behaviorName: GrabPutx2
     behaviorDescription: 
     mTaskData:
       types: []
       parentIndex: 
       startIndex: 
       variableStartIndex: 
-      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(177.1107,-229.349426)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(6.032875,123.231125)"},"ID":1,"Name":"Parallel","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.ContinueUtilitySelector","NodeData":{"Offset":"(-60,130)"},"ID":2,"Name":"Continue
-        Utility Selector","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Reflex","NodeData":{"Offset":"(-94.0889,130)"},"ID":3,"Name":"Reflex","Instant":true,"SingleactionSpeed":1,"SingleactionScale":0.3,"SingleconfirmationTime":0.3,"ActionTargetOutputNodeBaseactionRightHand":0,"ActionTargetOutputNodeBaseactionLeftHand":1,"Singleutility":-1},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(30,130)"},"ID":4,"Name":"ActionRoot","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.MyParallel","NodeData":{"Offset":"(-53.87419,120.606071)"},"ID":5,"Name":"My
-        Parallel","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-57.3898849,135.257065)"},"ID":6,"Name":"RightHand","Instant":true,"ActionTargetOutputNodeBaseaction":2,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(45.94345,141.923767)"},"ID":7,"Name":"LeftHand","Instant":true,"ActionTargetOutputNodeBaseaction":3,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(120.7691,140)"},"ID":8,"Name":"Drink","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(0.9090271,123.636421)"},"ID":9,"Name":"UpToTable","Instant":true,"ActionTargetOutputNodeBaseaction":4,"GameObjectperceptionObject":5,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true}],"STOP_MODEstopMode":"IMMEDIATELY","SinglestartTime":0,"List`1fingers":[]}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.VariablesController","NodeData":{"Offset":"(234.330566,133.214)"},"ID":10,"Name":"Variables
-        Controller","Instant":true,"GameObjecttable":6,"GameObjectgrabTarget":7,"TransformhandleTransform":8,"SingletableHight":0.1,"SinglegrabbableDistance":0.1}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"Character","IsShared":true,"ObjectmValue":9},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"stopAction","IsShared":true,"ObjectmValue":10},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"DispActionScript","IsShared":true,"ObjectmValue":11}]}'
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(501.731323,-147.233063)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(9.945801,139.433792)"},"ID":1,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(-90,150)"},"ID":2,"Name":"Repeater","Instant":true,"SharedIntcount":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":5},"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-10,110)"},"ID":3,"Name":"Pour","Instant":true,"ActionTargetOutputNodeBaseaction":0,"GameObjectperceptionObject":1,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.VariablesController","NodeData":{"Offset":"(97.32684,138.719391)"},"ID":4,"Name":"Variables
+        Controller","Instant":true,"GameObjecttable":2,"GameObjectteacup":3,"TransformhandleTransform":4,"GameObjectpot":5,"TransformpotHandleTransform":6,"SingletableHight":0.05,"SinglegrabbableDistance":0.03}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrabPot","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"Character","IsShared":true,"ObjectmValue":7},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"stopAction","IsShared":true,"ObjectmValue":8},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionRightHand","IsShared":true,"ObjectmValue":9},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionLeftHand","IsShared":true,"ObjectmValue":10},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"DispActionScript","IsShared":true,"ObjectmValue":11}]}'
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
         startIndex: 
         dataPosition: 
         unityObjects:
-        - {fileID: 5918141889239320281, guid: b4399df5e6fc273469067984ee26fe20, type: 2}
-        - {fileID: 7210825317192971735, guid: b4399df5e6fc273469067984ee26fe20, type: 2}
-        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
-        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
-        - {fileID: 753958877588581903, guid: 1e2216d2e2e1056448659917c6d3a182, type: 2}
-        - {fileID: 535862076}
+        - {fileID: 2832832414931584953, guid: e6a1a3985b0038c43a79e309cee542f2, type: 2}
+        - {fileID: 2053141402}
         - {fileID: 535862076}
         - {fileID: 689224718}
         - {fileID: 1256843138}
+        - {fileID: 2053141402}
+        - {fileID: 1479302743}
         - {fileID: 724297174}
         - {fileID: 5918141889239320281, guid: 7d7a53d69a48a6f42a9c8436c17ef71a, type: 2}
+        - {fileID: 5918141889239320281, guid: b4399df5e6fc273469067984ee26fe20, type: 2}
+        - {fileID: 7210825317192971735, guid: b4399df5e6fc273469067984ee26fe20, type: 2}
         - {fileID: 724297184}
         byteData: 
         byteDataArray: 
@@ -3264,6 +3382,107 @@ MonoBehaviour:
   - 
   - 
   - 
+--- !u!114 &724297185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724297171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d7b55c7ecdb49a4a89fa5e6f9022861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startWhenEnabled: 1
+  asynchronousLoad: 0
+  pauseWhenDisabled: 0
+  restartWhenComplete: 0
+  logTaskChanges: 0
+  group: 0
+  resetValuesOnRestart: 0
+  externalBehavior: {fileID: 0}
+  mBehaviorSource:
+    behaviorName: GrabPutx2
+    behaviorDescription: 
+    mTaskData:
+      types: []
+      parentIndex: 
+      startIndex: 
+      variableStartIndex: 
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(501.731323,-147.233063)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(9.945801,139.433792)"},"ID":1,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.GameManagerTest","NodeData":{"Offset":"(-110,140)"},"ID":2,"Name":"Root","Instant":true,"Int32currentChildIndexTest":0,"BooleanchangeCurrentChildIndex":false,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.MyParallel","NodeData":{"Offset":"(-420.202118,160)"},"ID":3,"Name":"My
+        Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-70,146.851868)"},"ID":4,"Name":"StandBy_RightHand","Instant":true,"ActionTargetOutputNodeBaseaction":0,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(50,136.851868)"},"ID":5,"Name":"StandBy_LeftHand","Instant":true,"ActionTargetOutputNodeBaseaction":1,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-230.909027,276.363525)"},"ID":6,"Name":"Sequence","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(-192.727264,150)"},"ID":7,"Name":"GrabPot","Instant":true,"PreCondition[]preConditions":[{"GameObjecttarget":2,"Singlebelief":0.7}],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-199.999939,130)"},"ID":8,"Name":"UpToTable","Instant":true,"ActionTargetOutputNodeBaseaction":3,"GameObjectperceptionObject":4,"Singlespeed":0.3,"PreCondition[]preConditions":[{"GameObjecttarget":5,"Singlebelief":0.7}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-100.847961,135.508362)"},"ID":9,"Name":"Reach","Instant":true,"ActionTargetOutputNodeBaseaction":6,"GameObjectperceptionObject":7,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrabPot","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(10.4422417,135.508362)"},"ID":10,"Name":"Grab","Instant":true,"BooleanwantToGrab":true,"GrabbedObjectgrabbedObject":8,"ActionTargetOutputNodeBaseaction":9,"GameObjectperceptionObject":10,"Singlespeed":0.04,"PreCondition[]preConditions":[{"GameObjecttarget":11,"Singlebelief":0.8}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbingPot","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RTHUMB","SingleItem2":0.8},{"FINGERSItem1":"RINDEX","SingleItem2":0.9},{"FINGERSItem1":"RMIDDLE","SingleItem2":0.9},{"FINGERSItem1":"RRING","SingleItem2":0.9},{"FINGERSItem1":"RLITTLE","SingleItem2":0.8}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(66.3637,130)"},"ID":11,"Name":"Pour","Instant":true,"PreCondition[]preConditions":[{"GameObjecttarget":12,"Singlebelief":1}],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-120,160)"},"ID":12,"Name":"Adjust","Instant":true,"ActionTargetOutputNodeBaseaction":13,"GameObjectperceptionObject":14,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-2.13851929,166.4761)"},"ID":13,"Name":"Pour","Instant":true,"ActionTargetOutputNodeBaseaction":15,"GameObjectperceptionObject":16,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(95.80641,170)"},"ID":14,"Name":"PourEnd","Instant":true,"ActionTargetOutputNodeBaseaction":17,"GameObjectperceptionObject":18,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":1,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(286.363678,140)"},"ID":15,"Name":"PutPot","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-1.81610107,160.0245)"},"ID":16,"Name":"Put","Instant":true,"ActionTargetOutputNodeBaseaction":19,"GameObjectperceptionObject":20,"Singlespeed":0.2,"PreCondition[]preConditions":[{"GameObjecttarget":21,"Singlebelief":0.9}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(99.79675,151.959991)"},"ID":17,"Name":"Release","Instant":true,"BooleanwantToGrab":false,"GrabbedObjectgrabbedObject":22,"ActionTargetOutputNodeBaseaction":23,"GameObjectperceptionObject":24,"Singlespeed":0.1,"PreCondition[]preConditions":[{"GameObjecttarget":25,"Singlebelief":0.7},{"GameObjecttarget":26,"Singlebelief":0.8}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RALL","SingleItem2":0}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(691.7641,231.176514)"},"ID":18,"Name":"Sequence","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(-217.646729,210)"},"ID":19,"Name":"GrabTeacup","Instant":true,"PreCondition[]preConditions":[{"GameObjecttarget":27,"Singlebelief":0.7}],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-200,130)"},"ID":20,"Name":"UpToTable","Instant":true,"ActionTargetOutputNodeBaseaction":28,"GameObjectperceptionObject":29,"Singlespeed":0.3,"PreCondition[]preConditions":[{"GameObjecttarget":30,"Singlebelief":0.7}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-100,140)"},"ID":21,"Name":"Reach","Instant":true,"ActionTargetOutputNodeBaseaction":31,"GameObjectperceptionObject":32,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(10,140)"},"ID":22,"Name":"Grab","Instant":true,"BooleanwantToGrab":true,"GrabbedObjectgrabbedObject":33,"ActionTargetOutputNodeBaseaction":34,"GameObjectperceptionObject":35,"Singlespeed":0.04,"PreCondition[]preConditions":[{"GameObjecttarget":36,"Singlebelief":0.8}],"SharedVariable[]endConditions":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false}],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RTHUMB","SingleItem2":0.8},{"FINGERSItem1":"RINDEX","SingleItem2":1},{"FINGERSItem1":"RMIDDLE","SingleItem2":0.8},{"FINGERSItem1":"RRING","SingleItem2":0.7},{"FINGERSItem1":"RLITTLE","SingleItem2":0.1}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(42.35193,190)"},"ID":23,"Name":"Drink","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-120,160)"},"ID":24,"Name":"ReachToMouth","Instant":true,"ActionTargetOutputNodeBaseaction":37,"Singlespeed":0.2,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(0,170)"},"ID":25,"Name":"Drink","Instant":true,"ActionTargetOutputNodeBaseaction":38,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.000061,170)"},"ID":26,"Name":"DrinkEnd","Instant":true,"ActionTargetOutputNodeBaseaction":39,"Singlespeed":0.1,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":1,"List`1fingers":[]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(262.350342,200)"},"ID":27,"Name":"PutTeacup","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(0,160)"},"ID":28,"Name":"Put","Instant":true,"ActionTargetOutputNodeBaseaction":40,"GameObjectperceptionObject":41,"Singlespeed":0.2,"PreCondition[]preConditions":[{"GameObjecttarget":42,"Singlebelief":0.9}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoGrab","NodeData":{"Offset":"(100.000061,150)"},"ID":29,"Name":"Release","Instant":true,"BooleanwantToGrab":false,"GrabbedObjectgrabbedObject":43,"ActionTargetOutputNodeBaseaction":44,"GameObjectperceptionObject":45,"Singlespeed":0.1,"PreCondition[]preConditions":[{"GameObjecttarget":46,"Singlebelief":0.7}],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[{"FINGERSItem1":"RALL","SingleItem2":0}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.OverlappingSequence","NodeData":{"Offset":"(900.0406,122.222237)"},"ID":30,"Name":"StandBy","Instant":true,"PreCondition[]preConditions":[],"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(-20.8485184,140.347076)"},"ID":31,"Name":"PullHand","Instant":true,"ActionTargetOutputNodeBaseaction":47,"Singlespeed":0.3,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":0,"List`1fingers":[]},{"Type":"BehaviorDesigner.Runtime.Tasks.DoAction","NodeData":{"Offset":"(100.1192,148.411591)"},"ID":32,"Name":"StandBy","Instant":true,"ActionTargetOutputNodeBaseaction":48,"Singlespeed":0.5,"PreCondition[]preConditions":[],"SharedVariable[]endConditions":[],"STOP_MODEstopMode":"GRADUALLY","SinglestartTime":-0.1,"List`1fingers":[]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.VariablesController","NodeData":{"Offset":"(97.32684,138.719391)"},"ID":33,"Name":"Variables
+        Controller","Instant":true,"GameObjecttable":49,"GameObjectteacup":50,"TransformhandleTransform":51,"GameObjectpot":52,"TransformpotHandleTransform":53,"SingletableHight":0.05,"SinglegrabbableDistance":0.06}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"aboveTable","IsShared":true,"BooleanmValue":true},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrab","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"closeToGrabPot","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbing","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"grabbingPot","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"Character","IsShared":true,"ObjectmValue":54},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"stopAction","IsShared":true,"ObjectmValue":55},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionRightHand","IsShared":true,"ObjectmValue":56},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"reflexActionLeftHand","IsShared":true,"ObjectmValue":57},{"Type":"BehaviorDesigner.Runtime.SharedObject","Name":"DispActionScript","IsShared":true,"ObjectmValue":58}]}'
+      fieldSerializationData:
+        typeName: []
+        fieldNameHash: 
+        startIndex: 
+        dataPosition: 
+        unityObjects:
+        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 6508166602943087256, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 2053141402}
+        - {fileID: 753958877588581903, guid: 1e2216d2e2e1056448659917c6d3a182, type: 2}
+        - {fileID: 535862076}
+        - {fileID: 535862076}
+        - {fileID: -6389116074518232834, guid: e6a1a3985b0038c43a79e309cee542f2, type: 2}
+        - {fileID: 2053141402}
+        - {fileID: 2053141408}
+        - {fileID: 2832832414931584953, guid: e6a1a3985b0038c43a79e309cee542f2, type: 2}
+        - {fileID: 2053141402}
+        - {fileID: 2053141402}
+        - {fileID: 689224718}
+        - {fileID: -4374034078853847128, guid: c8d0ffad1d6762248919f9412711d0aa, type: 2}
+        - {fileID: 689224718}
+        - {fileID: -403655217440427687, guid: c8d0ffad1d6762248919f9412711d0aa, type: 2}
+        - {fileID: 689224718}
+        - {fileID: 6233923299732392900, guid: c8d0ffad1d6762248919f9412711d0aa, type: 2}
+        - {fileID: 689224718}
+        - {fileID: -4346279643485887687, guid: e6a1a3985b0038c43a79e309cee542f2, type: 2}
+        - {fileID: 197784663}
+        - {fileID: 197784663}
+        - {fileID: 2053141408}
+        - {fileID: -8967429719152033744, guid: e6a1a3985b0038c43a79e309cee542f2, type: 2}
+        - {fileID: 197784663}
+        - {fileID: 2053141402}
+        - {fileID: 197784663}
+        - {fileID: 689224718}
+        - {fileID: 753958877588581903, guid: 1e2216d2e2e1056448659917c6d3a182, type: 2}
+        - {fileID: 535862076}
+        - {fileID: 535862076}
+        - {fileID: -6389116074518232834, guid: b3e71c87365425749888d826bb571f25, type: 2}
+        - {fileID: 689224718}
+        - {fileID: 689224722}
+        - {fileID: 2832832414931584953, guid: b3e71c87365425749888d826bb571f25, type: 2}
+        - {fileID: 689224718}
+        - {fileID: 689224718}
+        - {fileID: 5926008618781241983, guid: 972639f0b6d21694995c6cc24bf1056a, type: 2}
+        - {fileID: -5975957953848531629, guid: 972639f0b6d21694995c6cc24bf1056a, type: 2}
+        - {fileID: 5926008618781241983, guid: 972639f0b6d21694995c6cc24bf1056a, type: 2}
+        - {fileID: -4346279643485887687, guid: b3e71c87365425749888d826bb571f25, type: 2}
+        - {fileID: 1744032785}
+        - {fileID: 1744032785}
+        - {fileID: 689224722}
+        - {fileID: -8967429719152033744, guid: b3e71c87365425749888d826bb571f25, type: 2}
+        - {fileID: 1744032785}
+        - {fileID: 689224718}
+        - {fileID: 1155974799678971312, guid: 7784eb9c16c4a2740bb06819551e300b, type: 2}
+        - {fileID: 4779128217273796734, guid: 9ee9f837a4f3b574fb72b1c186e9b9e3, type: 2}
+        - {fileID: 535862076}
+        - {fileID: 689224718}
+        - {fileID: 1256843138}
+        - {fileID: 2053141402}
+        - {fileID: 1479302743}
+        - {fileID: 724297174}
+        - {fileID: 5918141889239320281, guid: 7d7a53d69a48a6f42a9c8436c17ef71a, type: 2}
+        - {fileID: 5918141889239320281, guid: b4399df5e6fc273469067984ee26fe20, type: 2}
+        - {fileID: 7210825317192971735, guid: b4399df5e6fc273469067984ee26fe20, type: 2}
+        - {fileID: 724297184}
+        byteData: 
+        byteDataArray: 
+      Version: 1.6.7
+  gizmoViewMode: 2
+  showBehaviorDesignerGizmo: 1
 --- !u!1 &775735043 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 447017102335322839, guid: d5fa8b51f299df746af94b1b63f9195c,
@@ -3294,6 +3513,101 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1839106933}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &941289995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 189154, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_Name
+      value: Teapot
+      objectReference: {fileID: 0}
+    - target: {fileID: 189154, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 189154, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.249
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.924
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.361
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9396926
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.34202018
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_RootOrder
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -140
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 161394, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 160294, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 160294, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2399452, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 6464996, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+    - {fileID: 6409760, guid: dadabfb7666c71040b774315c71951ea, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: dadabfb7666c71040b774315c71951ea, type: 3}
 --- !u!1 &964309271
 GameObject:
   m_ObjectHideFlags: 0
@@ -4901,6 +5215,84 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!1 &1479302742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1479302743}
+  - component: {fileID: 1479302745}
+  - component: {fileID: 1479302744}
+  m_Layer: 0
+  m_Name: Handle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1479302743
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1479302742}
+  m_LocalRotation: {x: -0, y: 0.33380732, z: -0, w: -0.9426414}
+  m_LocalPosition: {x: -0.145, y: 0.061, z: 0.06}
+  m_LocalScale: {x: 0.012500001, y: 0.125, z: 0.18750004}
+  m_Children: []
+  m_Father: {fileID: 2053141403}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1479302744
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1479302742}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+--- !u!33 &1479302745
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1479302742}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1512186433 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7353947752850258770, guid: d5fa8b51f299df746af94b1b63f9195c,
@@ -5703,7 +6095,6 @@ GameObject:
   - component: {fileID: 1744032789}
   - component: {fileID: 1744032788}
   - component: {fileID: 1744032787}
-  - component: {fileID: 1744032786}
   - component: {fileID: 1744032790}
   - component: {fileID: 1744032791}
   m_Layer: 0
@@ -5713,19 +6104,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &1744032786
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1744032785}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1744032787
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5771,7 +6149,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744032785}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!4 &1744032789
 Transform:
   m_ObjectHideFlags: 0
@@ -5780,8 +6158,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744032785}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.232, y: 0.9, z: 0.329}
-  m_LocalScale: {x: 0.050000116, y: 0.05, z: 0.050000116}
+  m_LocalPosition: {x: 0.08899999, y: 0.919, z: 0.295}
+  m_LocalScale: {x: 0.1, y: 0.002, z: 0.1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 11
@@ -6457,6 +6835,301 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 14
   m_Mesh: {fileID: 0}
+--- !u!1 &2053141402 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 189154, guid: dadabfb7666c71040b774315c71951ea,
+    type: 3}
+  m_PrefabInstance: {fileID: 941289995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2053141403 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 456816, guid: dadabfb7666c71040b774315c71951ea,
+    type: 3}
+  m_PrefabInstance: {fileID: 941289995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2053141404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 291872f9e548c3f4287c71b2e1667422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lateAwakeStart: 0
+  shapeObject: {fileID: 2053141402}
+  desc:
+    _flag: 0
+    material:
+      _flag: 0
+      density: 1000
+      mu: 0.35
+      mu0: 0.5
+      e: 0.4
+      rotationFriction: 0.001
+      spring: 0
+      damper: 0
+      reflexSpring: 5
+      reflexDamper: 0.1
+      frictionSpring: 5
+      frictionDamper: 0.1
+      vibA: -20
+      vibB: 90
+      vibW: 200
+      vibT: 0
+      vibContact: 0
+      vibFric: 0
+      timeVaryFrictionA: 0.1
+      timeVaryFrictionB: 1800
+      timeVaryFrictionC: 0
+      frictionViscosity: 0
+      stribeckVelocity: 0.1
+      stribeckmu: 0.1
+      velocityFieldMode: 0
+      velocityFieldAxis:
+        _flag: 0
+        x: 0
+        y: 0
+        z: 0
+      velocityFieldMagnitude: 0
+    boxsize:
+      _flag: 0
+      x: 1
+      y: 1
+      z: 1
+--- !u!114 &2053141405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80498d5d949f09640879847ff8bc4889, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lateAwakeStart: 0
+  desc:
+    _flag: 0
+    velocity:
+      _flag: 0
+      x: 0
+      y: 0
+      z: 0
+    angVelocity:
+      _flag: 0
+      x: 0
+      y: 0
+      z: 0
+    pose:
+      _flag: 0
+      w: 1
+      x: 0
+      y: 0
+      z: 0
+      px: 0
+      py: 0
+      pz: 0
+    mass: 1
+    inertia:
+      _flag: 0
+      xx: 1
+      xy: 0
+      xz: 0
+      yx: 0
+      yy: 1
+      yz: 0
+      zx: 0
+      zy: 0
+      zz: 1
+    center:
+      _flag: 0
+      x: 0
+      y: 0
+      z: 0
+    dynamical: 1
+    stationary: 0
+  autoSetInertiaTensor: 1
+  centerOfMass: {fileID: 0}
+  fixedSolid: 0
+  fixedSolidPosition: {x: 0, y: 0, z: 0}
+  fixedSolidRotation: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2053141406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3a44c68bcb149a4ba15de9c8b53ea09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lateAwakeStart: 0
+  socket: {fileID: 7962441012655123386}
+  plug: {fileID: 2053141402}
+  jointObject: {fileID: 2053141402}
+  showJointPoseHandle: 0
+  showJointTargetPositionHandle: 0
+  jointPosition: {x: 0, y: 0, z: 0}
+  jointOrientation: {x: 0, y: 0, z: 0, w: 1}
+  disableCollision: 0
+  autoSetSockPlugPose: 1
+  desc:
+    _flag: 0
+    bEnabled: 0
+    poseSocket:
+      _flag: 0
+      w: 1
+      x: 0
+      y: 0
+      z: 0
+      px: 0
+      py: 0
+      pz: 0
+    posePlug:
+      _flag: 0
+      w: 1
+      x: 0
+      y: 0
+      z: 0
+      px: 0
+      py: 0
+      pz: 0
+    fMax: 3.4028234663852886e+38
+    targetPosition:
+      _flag: 0
+      x: 0
+      y: 0
+      z: 0
+    targetOrientation:
+      _flag: 0
+      x: 0
+      y: 0
+      z: 0
+      w: 1
+    spring:
+      _flag: 0
+      x: 1000
+      y: 1000
+      z: 1000
+    damper:
+      _flag: 0
+      x: 30
+      y: 30
+      z: 30
+    secondDamper:
+      _flag: 0
+      x: 3.4028234663852886e+38
+      y: 3.4028234663852886e+38
+      z: 3.4028234663852886e+38
+    springOri: 10
+    damperOri: 1
+    secondDamperOri: 3.4028234663852886e+38
+    yieldStress: 3.4028234663852886e+38
+    hardnessRate: 1
+    secondMoment:
+      _flag: 0
+      x: 0
+      y: 0
+      z: 0
+    targetVelocity:
+      _flag: 0
+      vx: 0
+      vy: 0
+      vz: 0
+      wx: 0
+      wy: 0
+      wz: 0
+    offsetForce:
+      _flag: 0
+      vx: 0
+      vy: 0
+      vz: 0
+      wx: 0
+      wy: 0
+      wz: 0
+--- !u!114 &2053141407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6fb0b8694cd67e4b8680df69dc87ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2053141408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd8264c6697ce5c48ae23997dadd16af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  grabSuccessRate: 1
+--- !u!114 &2053141409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd36d006d46fed34aa59cc166e846324, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2053141410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e9ed5d2a4d4ed04ca44a2eedc57f70d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Object: {fileID: 0}
+--- !u!114 &2053141411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efaacc10ee9a56341b53fbcb8ba255c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  confidence: 0
+--- !u!65 &2053141412
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053141402}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 0.106588, y: 0.13046189, z: 0.12269113}
+  m_Center: {x: 0.000565541, y: 0.059891712, z: -0.0012880843}
 --- !u!114 &2091249757 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6439298317831196467, guid: d5fa8b51f299df746af94b1b63f9195c,

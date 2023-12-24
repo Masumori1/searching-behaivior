@@ -50,7 +50,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override TaskStatus OnUpdate()
         {
             // すでに掴めて/放せていれば成功
-            if (wantToGrab == (bool)this.Owner.GetVariable(VariablesController.isGrabbingName).GetValue())
+            if (wantToGrab == character.GrabController.IfGrab(grabbedObject.gameObject))
             {
                 return TaskStatus.Success;
             }

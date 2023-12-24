@@ -38,7 +38,6 @@ public class FingerController : MonoBehaviour
         {
             return;
         }
-        Debug.Log(fingers_origin[0].Item1 + ", " + fingers_origin[0].Item2);
         /*
         Right/LeftFingersの指定があればそれだけ伝える
         この指定が0だと変わらないので、小さい値を入れる

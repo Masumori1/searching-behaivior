@@ -60,6 +60,8 @@ public class KalmanFilter : MonoBehaviour
             {
                 // 今の正確な位置で記憶を更新する
                 character.Memory.RevisePosture(i, 1);
+                // 信念も1とする
+                character.Memory.UpdateBelief(i, 1);
             }
             return;
         }
@@ -76,6 +78,7 @@ public class KalmanFilter : MonoBehaviour
             {
                 character.Memory.RevisePosture(i, 1);
                 matPs[i] = matQ;
+                character.Memory.UpdateBelief(i, 1);
                 continue;
             }
 

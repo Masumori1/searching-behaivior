@@ -8,10 +8,6 @@ public class AttentionController : MonoBehaviour
     private Character character;
     private LookController lookController;
 
-    static int nextId = 0;
-
-    int nowId;
-
     private MentalObject keepLookingTarget;     // 下のリストとは違い、値が入っていれば必ずそれを見る
     private List<AttentionStruct> currentAttentionList;
     private List<AttentionStruct> parentAttentionList;
@@ -30,7 +26,7 @@ public class AttentionController : MonoBehaviour
     }
 
     [SerializeField] private MentalObject defaultTarget;    // 特に見るものが無い場合の注視対象
-    private MentalObject currentTarget;                     // 今信念が足りずに見ないといけないもの
+    [SerializeField] private MentalObject currentTarget;                     // 今信念が足りずに見ないといけないもの
 
     // 目を離す条件設定、それぞれが満たされたら目を離す
     [SerializeField] private bool needAdditionalBelief = false;     // 必要な信念+α(上限あり)
