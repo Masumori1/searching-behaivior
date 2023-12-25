@@ -13,7 +13,7 @@ namespace BehaviorDesigner.Runtime.Tasks
      * 放す場合
      * 動作後バネを破壊して成功
      */
-    public class DoGrab : DoAction
+    public class DoGrab : DoBase
     {
         [SerializeField]
         private bool wantToGrab;
@@ -65,10 +65,12 @@ namespace BehaviorDesigner.Runtime.Tasks
                     if (grabbedObject.Grabed())
                     {
                         grabController.Add(grabbedObject);
+                        OnSuccess();
                         return TaskStatus.Success;
                     }
                     SendActionFailureToParent();
                     character.FingerController.Action(grabMissFingers);
+                    OnFailure();
                     return TaskStatus.Failure;
                 }
                 else
@@ -76,6 +78,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // 放して成功を返す
                     grabbedObject.Released();
                     grabController.Remove(grabbedObject);
+                    OnSuccess();
                     return TaskStatus.Success;
                 }
             }

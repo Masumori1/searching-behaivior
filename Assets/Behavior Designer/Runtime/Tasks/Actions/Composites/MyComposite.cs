@@ -43,7 +43,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             base.OnStart();
             // 前提条件を注意モジュールに親条件のものとして伝える
-            if (preConditions.Length > 0)
+            if (preConditions != null && preConditions.Length > 0)
             {
                 foreach (DoAction.PreCondition cond in preConditions)
                 {

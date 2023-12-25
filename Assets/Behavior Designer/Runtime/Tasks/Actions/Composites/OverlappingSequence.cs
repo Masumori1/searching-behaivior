@@ -96,15 +96,6 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override bool CanExecute()
         {
-            // 子ノードの１つでも失敗していれば子ノードをリセットしてやり直す
-            if (ifActionFailure)
-            {
-                ifActionFailure = false;
-                ResetStatus();
-                currentChildIndex = 0;
-                return true;
-            }
-
             if (currentChildIndex < children.Count)
             {
                 // 今のノードが子ノードに収まっているならOK
@@ -124,6 +115,14 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnChildExecuted(int childIndex, TaskStatus childStatus)
         {
+            // 子ノードの１つでも失敗していれば子ノードをリセットしてやり直す
+            if (ifActionFailure)
+            {
+                ifActionFailure = false;
+                ResetStatus();
+                currentChildIndex = 0;
+            }
+
             executionStatus[childIndex] = childStatus;
             // 次の子ノードが実行していなければ実行する
             if (childIndex == currentChildIndex && childStatus != TaskStatus.Failure)
@@ -168,11 +167,11 @@ namespace BehaviorDesigner.Runtime.Tasks
                     keep = true;
                 }
             }
+            ResetStatus();
             if (!keep)
             {
                 currentChildIndex = 0;
             }
-            ResetStatus();
         }
 
         private IEnumerator CallOnUpdatePerFlame ()
@@ -203,8 +202,8 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             for (int j = 0; j < executionStatus.Length; j++)
             {
-                actionChildlen[j].ResetStatus();
                 executionStatus[j] = TaskStatus.Inactive;
+                actionChildlen[j].ResetStatus();
             }
         }
     }
