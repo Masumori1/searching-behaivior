@@ -122,15 +122,17 @@ namespace BehaviorDesigner.Runtime.Tasks
                 ResetStatus();
                 currentChildIndex = 0;
             }
-
-            executionStatus[childIndex] = childStatus;
-            // 次の子ノードが実行していなければ実行する
-            if (childIndex == currentChildIndex && childStatus != TaskStatus.Failure)
+            else
             {
-                currentChildIndex++;
-                if (currentChildIndex < executionStatus.Length)
+                executionStatus[childIndex] = childStatus;
+                // 次の子ノードが実行していなければ実行する
+                if (childIndex == currentChildIndex && childStatus != TaskStatus.Failure)
                 {
-                    // executionStatus[currentChildIndex] = TaskStatus.Running;
+                    currentChildIndex++;
+                    if (currentChildIndex < executionStatus.Length)
+                    {
+                        // executionStatus[currentChildIndex] = TaskStatus.Running;
+                    }
                 }
             }
         }
