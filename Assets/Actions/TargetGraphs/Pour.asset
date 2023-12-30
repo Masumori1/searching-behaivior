@@ -53,7 +53,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -191,7 +191,7 @@ MonoBehaviour:
   springDamper: {x: 1, y: 1}
   usePosition: 1
   useRotation: 1
-  useSpringDamper: 0
+  useSpringDamper: 1
   enablePlay: 1
 --- !u!114 &-1364704140185229777
 MonoBehaviour:
@@ -246,7 +246,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -381,10 +381,10 @@ MonoBehaviour:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
-  springDamper: {x: 1, y: 1}
+  springDamper: {x: 10, y: 10}
   usePosition: 1
   useRotation: 1
-  useSpringDamper: 0
+  useSpringDamper: 1
   enablePlay: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -597,7 +597,7 @@ MonoBehaviour:
   springDamper: {x: 1, y: 1}
   usePosition: 1
   useRotation: 1
-  useSpringDamper: 0
+  useSpringDamper: 1
   enablePlay: 1
 --- !u!114 &6907317112900996259
 MonoBehaviour:
@@ -729,7 +729,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}

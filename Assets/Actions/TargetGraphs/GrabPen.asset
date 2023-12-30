@@ -1,0 +1,547 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8857752056686967852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b1433c048cc8f4b99e1c5f5b15fb23, type: 3}
+  m_Name: Relative Pos Rot Scale
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: 8, y: 24}
+  ports:
+    keys:
+    - output
+    - input
+    - relative
+    values:
+    - _fieldName: output
+      _node: {fileID: -8857752056686967852}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: posRotScale
+        node: {fileID: 6860579057405959473}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: input
+      _node: {fileID: -8857752056686967852}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: output
+        node: {fileID: -2394037011880375757}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: relative
+      _node: {fileID: -8857752056686967852}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+  visualize: 1
+  output:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  input:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  relative:
+    position: {x: 0.0281398, y: 0.049583733, z: -0.021236598}
+    rotation: {x: 0, y: -0.5409759, z: 0, w: 0.8410381}
+    scale: {x: 1, y: 1, z: 1}
+  saveWorldPose: 0
+--- !u!114 &-2394037011880375757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbd2d2ef19bb531468588d9c6176cda2, type: 3}
+  m_Name: Pos Rot Scale
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -264, y: 40}
+  ports:
+    keys:
+    - output
+    - pos
+    - rot
+    - scale
+    values:
+    - _fieldName: output
+      _node: {fileID: -2394037011880375757}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: input
+        node: {fileID: -8857752056686967852}
+        reroutePoints: []
+      - fieldName: input
+        node: {fileID: 2525189624272904392}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: pos
+      _node: {fileID: -2394037011880375757}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: output
+        node: {fileID: 5621342973438737239}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: rot
+      _node: {fileID: -2394037011880375757}
+      _typeQualifiedName: UnityEngine.Quaternion, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: scale
+      _node: {fileID: -2394037011880375757}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  visualize: 1
+  output:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  pos: {x: 0, y: 0, z: 0}
+  rot: {x: 0, y: 0, z: 0, w: 1}
+  scale: {x: 1, y: 1, z: 1}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3df0b7258a767d64b849e295f5da0caa, type: 3}
+  m_Name: GrabPen
+  m_EditorClassIdentifier: 
+  nodes:
+  - {fileID: 5621342973438737239}
+  - {fileID: -2394037011880375757}
+  - {fileID: -8857752056686967852}
+  - {fileID: 6860579057405959473}
+  - {fileID: 2525189624272904392}
+  - {fileID: 5044133604134204446}
+  manager: {fileID: 0}
+--- !u!114 &2525189624272904392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b1433c048cc8f4b99e1c5f5b15fb23, type: 3}
+  m_Name: Relative Pos Rot Scale
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: 8, y: -264}
+  ports:
+    keys:
+    - output
+    - input
+    - relative
+    values:
+    - _fieldName: output
+      _node: {fileID: 2525189624272904392}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: posRotScale
+        node: {fileID: 5044133604134204446}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: input
+      _node: {fileID: 2525189624272904392}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: output
+        node: {fileID: -2394037011880375757}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: relative
+      _node: {fileID: 2525189624272904392}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+  visualize: 1
+  output:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  input:
+    position: {x: 0.087, y: 0.918, z: 0.3}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  relative:
+    position: {x: 0.0281398, y: 0.049583733, z: -0.021236598}
+    rotation: {x: 0, y: -0.5409759, z: 0, w: 0.8410381}
+    scale: {x: 1, y: 1, z: 1}
+  saveWorldPose: 0
+--- !u!114 &5044133604134204446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2328e59ccc5a44a94a50152db978ff, type: 3}
+  m_Name: Adjust
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: 296, y: -312}
+  ports:
+    keys:
+    - posRotScale
+    - springDamper
+    - usePosition
+    - useRotation
+    - useSpringDamper
+    - boneKeyPose
+    - boneId
+    - boneLabel
+    values:
+    - _fieldName: posRotScale
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: output
+        node: {fileID: 2525189624272904392}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: springDamper
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: usePosition
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: useRotation
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: useSpringDamper
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: boneKeyPose
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: VGent.ActionTarget, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: boneId
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: UnityEngine.HumanBodyBones, UnityEngine.AnimationModule,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: boneLabel
+      _node: {fileID: 5044133604134204446}
+      _typeQualifiedName: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  visualize: 1
+  boneKeyPose:
+    boneId: 0
+    boneIdString: 
+    localPosition: {x: 0, y: 0, z: 0}
+    localRotation: {x: 0, y: 0, z: 0, w: 0}
+    springDamper: {x: 1, y: 1}
+    usePosition: 1
+    useRotation: 1
+    useSpringDamper: 1
+    orientationMode: 0
+    ikLocalTargetDirection: {x: 0, y: 0, z: 0}
+    lookTargetPos: {x: 0, y: 0, z: 0}
+    direction: {x: 0, y: 0, z: 0}
+    targetMentalObject: {fileID: 0}
+  boneId: 18
+  boneLabel: 
+  posRotScale:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  springDamper: {x: 1, y: 1}
+  usePosition: 1
+  useRotation: 1
+  useSpringDamper: 0
+  enablePlay: 1
+--- !u!114 &5621342973438737239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093360d31f81c2741bed5330443b6c1f, type: 3}
+  m_Name: Pen
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -536, y: 72}
+  ports:
+    keys:
+    - output
+    - x
+    - y
+    - z
+    values:
+    - _fieldName: output
+      _node: {fileID: 5621342973438737239}
+      _typeQualifiedName: UnityEngine.Vector3, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: pos
+        node: {fileID: -2394037011880375757}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: x
+      _node: {fileID: 5621342973438737239}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: y
+      _node: {fileID: 5621342973438737239}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: z
+      _node: {fileID: 5621342973438737239}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  visualize: 1
+  output: {x: 0, y: 0, z: 0}
+  x: 0.087
+  y: 0.918
+  z: 0.3
+--- !u!114 &6860579057405959473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b2328e59ccc5a44a94a50152db978ff, type: 3}
+  m_Name: Grab
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: 296, y: -24}
+  ports:
+    keys:
+    - posRotScale
+    - springDamper
+    - usePosition
+    - useRotation
+    - useSpringDamper
+    - boneKeyPose
+    - boneId
+    - boneLabel
+    values:
+    - _fieldName: posRotScale
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: VGent.PosRotScale, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections:
+      - fieldName: output
+        node: {fileID: -8857752056686967852}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: springDamper
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: usePosition
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: useRotation
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: useSpringDamper
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: boneKeyPose
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: VGent.ActionTarget, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: boneId
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: UnityEngine.HumanBodyBones, UnityEngine.AnimationModule,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: boneLabel
+      _node: {fileID: 6860579057405959473}
+      _typeQualifiedName: System.String, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  visualize: 1
+  boneKeyPose:
+    boneId: 0
+    boneIdString: 
+    localPosition: {x: 0, y: 0, z: 0}
+    localRotation: {x: 0, y: 0, z: 0, w: 0}
+    springDamper: {x: 1, y: 1}
+    usePosition: 1
+    useRotation: 1
+    useSpringDamper: 1
+    orientationMode: 0
+    ikLocalTargetDirection: {x: 0, y: 0, z: 0}
+    lookTargetPos: {x: 0, y: 0, z: 0}
+    direction: {x: 0, y: 0, z: 0}
+    targetMentalObject: {fileID: 0}
+  boneId: 18
+  boneLabel: 
+  posRotScale:
+    position: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+  springDamper: {x: 1, y: 1}
+  usePosition: 1
+  useRotation: 1
+  useSpringDamper: 0
+  enablePlay: 1

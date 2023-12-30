@@ -18,7 +18,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         [SerializeField]
         private bool wantToGrab;
 
-        [SerializeField] private GrabbedObject grabbedObject;
+        private GrabbedObject grabbedObject;
 
         private GrabController grabController;
         private List<(FingerController.FINGERS, float)> grabMissFingers;
@@ -42,6 +42,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             }
 
             grabController = this.gameObject.GetComponent<Character>().GrabController;
+            grabbedObject = perceptionObject.GetComponent<GrabbedObject>();
 
             grabMissFingers = new List<(FingerController.FINGERS, float)>();
             grabMissFingers.Add((FingerController.FINGERS.RALL, 0f));
