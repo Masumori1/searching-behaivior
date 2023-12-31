@@ -14,7 +14,10 @@ public class TactileSensor : MonoBehaviour
     private PHSolidIf leftHand;
 
     private List<Reflex> reflex;
-    [SerializeField] private float reflexForceNorm = 10f;
+    [SerializeField] private float recognizableMin = 5f;
+    [SerializeField] private float allowableDiff = 10f;
+
+    private List<(PHSolidIf, PHSolidIf, Vector3)> expectedCols; // １フレーム後の予測される手との衝突物
 
     // 記憶上の物それぞれに対する触覚情報
     // 今は要素が1つしかないけど、今後増えるかもしれないので構造体にしておく
@@ -29,22 +32,77 @@ public class TactileSensor : MonoBehaviour
         phScene = character.PHScene;
         rightHand = character.Body[HumanBodyBones.RightHand].solid.phSolid;
         leftHand = character.Body[HumanBodyBones.LeftHand].solid.phSolid;
+        expectedCols = new List<(PHSolidIf, PHSolidIf, Vector3)>();
     }
 
     private void FixedUpdate()
     {
-        List<(PHSolidIf, PHSolidIf, Vector3)> forces = DetectStronglyCollideWithHands();
+        // 予測される衝突力との差が大きい場合、反射ノードに伝える
+        List<(PHSolidIf, PHSolidIf, Vector3)> forces = FindHandsUnexpectedCollision();
         if (reflex != null)
         {
             foreach (Reflex node in reflex)
             {
-                node.IfStronglyCollideWithHands(forces);
+                node.IfUnexpectedCollideWithHands(forces);
             }
         }
+
+        FindHandsExpectedCollision();
     }
 
-    // 右手か左手と強く接触している物があれば、接触している方の手と接触した物、衝突力のベクトルを返す
-    public List<(PHSolidIf, PHSolidIf, Vector3)> DetectStronglyCollideWithHands ()
+    // 右手か左手と予測と外れた接触をしている物があれば、接触している方の手と接触した物、衝突力のベクトルを返す
+    public List<(PHSolidIf, PHSolidIf, Vector3)> FindHandsUnexpectedCollision ()
+    {
+        List<(PHSolidIf, PHSolidIf, Vector3)> realCols = FindHandsCollision();
+        if (expectedCols == null)
+        {
+            return realCols;
+        }
+
+        List<(PHSolidIf, PHSolidIf, Vector3)> result = new List<(PHSolidIf, PHSolidIf, Vector3)>();
+
+        // 予測の中に同じ衝突物がある場合、衝突力の差が大きければresultに加える
+        // 予測の中に同じ衝突物がない場合、実際の衝突力が大きければresultに加える
+        foreach ((PHSolidIf, PHSolidIf, Vector3) real in realCols)
+        {
+            if (Mathf.Abs(real.Item3.magnitude - FindForceInExpectedList(real.Item1, real.Item2).magnitude) > allowableDiff)
+            {
+                result.Add(real);
+            }
+        }
+        return result;
+    }
+
+    // 予測される次ステップの手との衝突物のリストを作る
+    private void FindHandsExpectedCollision ()
+    {
+        // 今の状態を保存する
+        ObjectStatesIf state = ObjectStatesIf.Create();
+        state.SaveState(character.PHScene);
+
+        // 記憶位置にオブジェクトを置きなおす
+        foreach (Memory.MemoryStruct component in character.Memory.Memories)
+        {
+            Vec3d memoryPos = new Vec3d(component.memoryPos.x, component.memoryPos.y, component.memoryPos.z);
+            if (component.phSolidBehaviour == null)
+            {
+                Debug.Log(component.gameObject.name + " : PHSolidBehavior");
+            }
+            else if (component.phSolidBehaviour.phSolid == null)
+            {
+                Debug.Log("PHSolid");
+            }
+        }
+
+        // １ステップ進めて次の予測感覚情報を受け取る
+        character.PHScene.Step();
+        expectedCols = FindHandsCollision();
+
+        // 元の状態に戻す
+        state.LoadState(character.PHScene);
+    }
+
+    public List<(PHSolidIf, PHSolidIf, Vector3)> FindHandsCollision ()
     {
         List<(PHSolidIf, PHSolidIf, Vector3)> result = new List<(PHSolidIf, PHSolidIf, Vector3)>();
         for (int i = 0; i < phScene.NContacts(); i++)
@@ -56,9 +114,8 @@ public class TactileSensor : MonoBehaviour
             contactPoint.GetConstraintForce(force, new Vec3d());
             Vector3 forceVector3 = new Vector3((float)force.x, (float)force.y, (float)force.z);
 
-
             // 力の大きさが小さければリストに追加しないので飛ばす
-            if (force.norm() < reflexForceNorm)
+            if (force.norm() <= recognizableMin)
             {
                 continue;
             }
@@ -151,6 +208,19 @@ public class TactileSensor : MonoBehaviour
             }
         }
         return false;
+    }
+
+    // handとotherの衝突が予測された手との衝突の中にあればその衝突力を、無ければ(0, 0, 0)を返す
+    private Vector3 FindForceInExpectedList (PHSolidIf hand, PHSolidIf other)
+    {
+        foreach ((PHSolidIf, PHSolidIf, Vector3) temp in expectedCols)
+        {
+            if ((temp.Item1 == hand) && (temp.Item2 == other))
+            {
+                return temp.Item3;
+            }
+        }
+        return default;
     }
 
     // otherが記憶対象に含まれていればインデックスを、含まれていなければ-1を返す

@@ -38,6 +38,9 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         [SerializeField] private float utility = 0f;
 
+        static protected DispCurrentAction dispActionScript;
+        private const string dispScriptName = "DispActionScript";
+        private const string dispName = "Reflex";
 
 
         public override void OnAwake()
@@ -51,10 +54,16 @@ namespace BehaviorDesigner.Runtime.Tasks
             rightHand = character.Body[HumanBodyBones.RightHand].solid.phSolid;
             leftHand = character.Body[HumanBodyBones.LeftHand].solid.phSolid;
 
+
+            if (dispActionScript == null)
+            {
+                dispActionScript = (DispCurrentAction)this.Owner.GetVariable(dispScriptName).GetValue();
+            }
+
             ResetStatus();
         }
 
-        public void IfStronglyCollideWithHands (List<(PHSolidIf, PHSolidIf, Vector3)> currentForces)
+        public void IfUnexpectedCollideWithHands (List<(PHSolidIf, PHSolidIf, Vector3)> currentForces)
         {
             // すでに反射動作を始めている場合は無視
             if (ifRightHandAction || ifLeftHandAction)
@@ -121,6 +130,8 @@ namespace BehaviorDesigner.Runtime.Tasks
                     (character.Body, actionTime, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
             }
             nowStatus = STATUS.MOVING;
+            Debug.Log("Start Reflex");
+            dispActionScript.StartAction(dispName);
             // 動作分待つ
             StartCoroutine(WaitAndUpdateStatus(actionTime));
         }
@@ -145,6 +156,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         public override void OnEnd ()
         {
             character.AttentionController.RemoveKeepLookingTarget(colliderObj);
+            dispActionScript.EndAction(dispName);
             ResetStatus();
         }
 
