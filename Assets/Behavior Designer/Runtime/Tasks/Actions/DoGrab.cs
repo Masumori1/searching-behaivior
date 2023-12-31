@@ -15,10 +15,9 @@ namespace BehaviorDesigner.Runtime.Tasks
      */
     public class DoGrab : DoBase
     {
-        [SerializeField]
-        private bool wantToGrab;
+        [SerializeField] private bool wantToGrab;
 
-        private GrabbedObject grabbedObject;
+        [SerializeField] private GrabbedObject grabbedObject;
 
         private GrabController grabController;
         private List<(FingerController.FINGERS, float)> grabMissFingers;
@@ -37,12 +36,15 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 if (grabbedObject == null)
                 {
-                    Debug.Log("PerceptionObjectにTargetObjectクラスが入っていません");
+                    grabbedObject = perceptionObject.GetComponent<GrabbedObject>();
+                    if (grabbedObject == null)
+                    {
+                        Debug.Log("PerceptionObjectにGrabbedObjectクラスが入っていません");
+                    }
                 }
             }
 
             grabController = this.gameObject.GetComponent<Character>().GrabController;
-            grabbedObject = perceptionObject.GetComponent<GrabbedObject>();
 
             grabMissFingers = new List<(FingerController.FINGERS, float)>();
             grabMissFingers.Add((FingerController.FINGERS.RALL, 0f));
