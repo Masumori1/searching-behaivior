@@ -48,39 +48,40 @@ public class AttentionController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // 見なければいけないものがあればそれを見る
         if (keepLookingTarget != null)
         {
             lookController.target = keepLookingTarget;
             return;
         }
+
+        // 今見ている物が目を離して良ければ他に必要なものを見る
+        if ((currentTarget != null) && IfSufficient(currentTarget))
+        {
+            ResetCondition();
+        }
+        currentTarget = FindInsufficientObject();
+
+        // 他に見ないといけないものが無い場合はdefaultか今と同じものを見る
         if (currentTarget == null)
         {
-            // リスト内で信念が足りていないものがあればそれを見る
-            currentTarget = FindInsufficientObject();
-        }
-        else
-        {
-            // 今のtargetから目を離して良い条件が揃っているか調べる
-            if (IfSufficient(currentTarget))
+            if (defaultTarget == null)
             {
-                // 目を離す条件に必要な変数の初期化
-                ResetCondition();
-                currentTarget = FindInsufficientObject();   // 足りているなら他に足りないものを見る
+                currentTarget = lookController.target;
+            }
+            else
+            {
+                currentTarget = defaultTarget;
             }
         }
         lookController.target = currentTarget;
-
-        // 何も見るものが無い場合にはデフォルトへ視線を戻す
-        if ((currentTarget == null) && (defaultTarget != null))
-        {
-            lookController.target = defaultTarget;
-        }
     }
 
     public void AddListForLeaf(GameObject obj, float belief)
     {
         currentAttentionList.Add(new AttentionStruct(obj, belief));
     }
+
     public void AddParentList(GameObject obj, float belief)
     {
         parentAttentionList.Add(new AttentionStruct(obj, belief));
@@ -89,14 +90,6 @@ public class AttentionController : MonoBehaviour
     public void SetKeepLookingTarget (GameObject obj)
     {
         keepLookingTarget = obj.GetComponent<MentalObject>();
-    }
-
-    public void RemoveKeepLookingTarget (GameObject obj)
-    {
-        if (obj == keepLookingTarget.gameObject)
-        {
-            keepLookingTarget = null;
-        }
     }
 
     public void RemoveList(GameObject obj, float belief)
@@ -120,6 +113,14 @@ public class AttentionController : MonoBehaviour
                 parentAttentionList.Remove(component);
             }
             return;
+        }
+    }
+
+    public void RemoveKeepLookingTarget(GameObject obj)
+    {
+        if (obj == keepLookingTarget.gameObject)
+        {
+            keepLookingTarget = null;
         }
     }
 
