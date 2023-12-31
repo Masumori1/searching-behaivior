@@ -76,6 +76,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 foreach ((PHSolidIf, PHSolidIf, Vector3) force in currentForces)
                 {
+                    // Debug.Log(force.Item1.GetName() + " + " + force.Item2.GetName() + " : " + force.Item3);
                     Vec3d nowPosVec3d;
                     ActionTargetGraph graph;
                     if ((force.Item1 == rightHand) && !ifRightHandAction)

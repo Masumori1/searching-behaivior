@@ -123,19 +123,19 @@ public class TactileSensor : MonoBehaviour
             // 体以外で手とぶつかっている物があればリストに追加
             if ((contactPoint.GetSocketSolid() == rightHand) && !IfIncludeBody(contactPoint.GetPlugSolid()))
             {
-                result.Add((rightHand, contactPoint.GetPlugSolid(), -forceVector3));
+                result.Add((rightHand, contactPoint.GetPlugSolid(), forceVector3));
             }
             else if ((contactPoint.GetPlugSolid() == rightHand) && !IfIncludeBody(contactPoint.GetSocketSolid()))
             {
-                result.Add((rightHand, contactPoint.GetSocketSolid(), forceVector3));
+                result.Add((rightHand, contactPoint.GetSocketSolid(), -forceVector3));
             }
             else if ((contactPoint.GetSocketSolid() == leftHand) && !IfIncludeBody(contactPoint.GetPlugSolid()))
             {
-                result.Add((leftHand, contactPoint.GetPlugSolid(), -forceVector3));
+                result.Add((leftHand, contactPoint.GetPlugSolid(), forceVector3));
             }
             else if ((contactPoint.GetPlugSolid() == leftHand) && !IfIncludeBody(contactPoint.GetSocketSolid()))
             {
-                result.Add((leftHand, contactPoint.GetSocketSolid(), forceVector3));
+                result.Add((leftHand, contactPoint.GetSocketSolid(), -forceVector3));
             }
         }
 
