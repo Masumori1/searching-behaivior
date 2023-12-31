@@ -74,6 +74,8 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         [SerializeField] protected List<(FingerController.FINGERS, float)> fingers = new List<(FingerController.FINGERS, float)>();
 
+        private IEnumerator coroutine;
+
         public override void OnAwake()
         {
             base.OnAwake();
@@ -164,7 +166,12 @@ namespace BehaviorDesigner.Runtime.Tasks
                         nowStatus = STATUS.MOVING;
                         movingTime = 0;
                         // 動作分待つ
-                        StartCoroutine(WaitAndUpdateStatus(actionTime));
+                        if (coroutine != null)
+                        {
+                            StopCoroutine(coroutine);
+                        }
+                        coroutine = WaitAndUpdateStatus(actionTime);
+                        StartCoroutine(coroutine);
                     }
                     break;
 
@@ -204,7 +211,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         }
 
         // waitTime待って状態を進める
-        protected IEnumerator WaitAndUpdateStatus(float waitTime)
+        protected IEnumerator WaitAndUpdateStatus (float waitTime)
         {
             yield return new WaitForSeconds(waitTime);
             nowStatus++;
@@ -316,6 +323,10 @@ namespace BehaviorDesigner.Runtime.Tasks
             nowStatus = (int)STATUS.BEFORE_WAIT;
             waitTime = 0f;
             movingTime = 0f;
+            if (coroutine != null)
+            {
+                StopCoroutine(coroutine);
+            }
         }
 
         // 動作成功時に行う処理、動作をスキップした場合には使わない
