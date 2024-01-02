@@ -47,7 +47,9 @@ namespace BehaviorDesigner.Runtime.Tasks
             public GameObject target;
             public float belief;
         }
-        protected bool actionEnd = false;   // 動作終了したか、親に戻ってもリセットされない
+        protected bool actionEnd = false;   // 動作終了したかどうか、親に戻ってもリセットされない
+                                            // この動作前/中/後のいつ反射などの割り込みがあっても問題ない仕様
+                                            // trueになったらなりっぱなしなので、繰り返したい動作の場合は繰り返す前にfalseにする
         [SerializeField] protected SharedVariable[] endConditions;      // 終了条件
 
         // 動作中断
@@ -110,16 +112,6 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override TaskStatus OnUpdate()
         {
-            // 終了条件があり、それを満たしていれば成功とする
-            if ((endConditions != null) && endConditions.Length > 0)
-            {
-                if (IfSatisfyEndConditions())
-                {
-                    Debug.Log("Skip " + FriendlyName);
-                    return TaskStatus.Success;
-                }
-            }
-
             switch (nowStatus)
             {
                 case STATUS.BEFORE_WAIT:
@@ -236,9 +228,17 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         protected bool IfSatisfyEndConditions()
         {
-            if (endConditions == null)
+            // 終了条件が無い場合は一度その動作をやったら終了条件を満たすとする
+            if ((endConditions == null) || (endConditions.Length == 0))
             {
-                return true;
+                if (actionEnd)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
 
             for (int i = 0; i < endConditions.Length; i++)

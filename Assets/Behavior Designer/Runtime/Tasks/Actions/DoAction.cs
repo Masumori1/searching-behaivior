@@ -11,6 +11,13 @@ namespace BehaviorDesigner.Runtime.Tasks
     {
         public override TaskStatus OnUpdate()
         {
+            // 終了条件があり、それを満たしていれば成功とする
+            if (IfSatisfyEndConditions())
+            {
+                Debug.Log("Skip " + FriendlyName);
+                return TaskStatus.Success;
+            }
+
             if (base.OnUpdate() == TaskStatus.Success)
             {
                 // 終了条件を満たしている場合だけSuccessが返ってくるので、ここでもSuccess
