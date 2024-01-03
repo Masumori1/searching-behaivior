@@ -5,7 +5,6 @@ using VGent;
 public class FingerController : MonoBehaviour
 {
     private VRoidFingers fingerScript;
-    [SerializeField] float ratio = 0.3f;
 
     // 最初を全ての指とすることで、探索の手間を省く
     public enum FINGERS
@@ -32,102 +31,162 @@ public class FingerController : MonoBehaviour
 
     // 指を指示通りに曲げる
     // 指示された指の重複は許容しない
-    public void Action (List<(FINGERS, float)> fingers_origin)
+    public void Action (List<(FINGERS, float)> fingers_origin, float actionTime)
     {
         if (fingers_origin.Count == 0)
         {
             return;
         }
-        /*
-        Right/LeftFingersの指定があればそれだけ伝える
-        この指定が0だと変わらないので、小さい値を入れる
 
-        全体の指定がなく個別の指定があればそれぞれ入れていく
-        */
+        // Right/LeftFingersの指定に関わらず値を入れていく
+        // SetFingersでVRoidFingersに適切な指示が行く
         fingers_origin.Sort();
         List<(FINGERS, float)> fingers = new List<(FINGERS, float)>(fingers_origin);
 
-        if (fingers[0].Item1 == FINGERS.LALL)
+        float[] fingerVals = new float[12];
+        for (int i = 0; i < fingerVals.Length; i++)
         {
-            fingerScript.LeftFingers = fingers[0].Item2;
-            if (fingers[0].Item2 == 0)
-            {
-                fingerScript.LeftFingers = 0.01f;
-            }
-            while (fingers.Count > 0 && fingers[0].Item1 < FINGERS.RALL)
-            {
-                fingers.RemoveAt(0);
-            }
+            fingerVals[i] = -1f;
         }
-        else if (fingers[0].Item1 < FINGERS.RALL)
+
+        // 重複している指があれば後ろの値を優先する
+        // 特にデバッグは表示しない
+        foreach ((FINGERS, float) finger in fingers)
+        {
+            fingerVals[(int)finger.Item1] = finger.Item2;
+        }
+        SetFingers(fingerVals);
+
+        // 指示された値と今の値が一番違う指でも動作終了までに曲がりきるよう、ratioを調整する
+        // 指の曲げ伸ばしが速すぎると違和感があるので、Clampで抑える
+        fingerScript.ratio = Mathf.Clamp(FindmaxDiff() / actionTime, 0f, 0.2f);
+        Debug.Log("ratio: " + fingerScript.ratio);
+    }
+
+    // それぞれの要素がFINGERSの各指と一致するような配列valsを引数とする
+    // 指示が無い場合は-1、ALLに指示があれば他の指は無視するが、実装の楽さのためleft/rightFingersは使わない
+    private void SetFingers (float[] vals)
+    {
+        if (vals[(int) FINGERS.LALL] >= 0)
+        {
+            fingerScript.LThumbV = vals[(int)FINGERS.LALL];
+            fingerScript.LIndexV = vals[(int)FINGERS.LALL];
+            fingerScript.LMiddleV = vals[(int)FINGERS.LALL];
+            fingerScript.LRingV = vals[(int)FINGERS.LALL];
+            fingerScript.LLittleV = vals[(int)FINGERS.LALL];
+        }
+        else
         {
             fingerScript.LeftFingers = 0f;
-            while (fingers.Count > 0 && fingers[0].Item1 < FINGERS.RALL)
+            if (vals[(int)FINGERS.LTHUMB] >= 0f)
             {
-                switch (fingers[0].Item1)
-                {
-                    case FINGERS.LTHUMB:
-                        fingerScript.LThumbV = fingers[0].Item2;
-                        break;
-                    case FINGERS.LINDEX:
-                        fingerScript.LIndexV = fingers[0].Item2;
-                        break;
-                    case FINGERS.LMIDDLE:
-                        fingerScript.LMiddleV = fingers[0].Item2;
-                        break;
-                    case FINGERS.LRING:
-                        fingerScript.LRingV = fingers[0].Item2;
-                        break;
-                    case FINGERS.LLITTLE:
-                        fingerScript.LLittleV = fingers[0].Item2;
-                        break;
-
-                    default:
-                        Debug.Log("指の指定が変");
-                        break;
-                }
-                fingers.RemoveAt(0);
+                fingerScript.LThumbV = vals[(int)FINGERS.LTHUMB];
+            }
+            if (vals[(int)FINGERS.LINDEX] >= 0f)
+            {
+                fingerScript.LIndexV = vals[(int)FINGERS.LINDEX];
+            }
+            if (vals[(int)FINGERS.LMIDDLE] >= 0f)
+            {
+                fingerScript.LMiddleV = vals[(int)FINGERS.LMIDDLE];
+            }
+            if (vals[(int)FINGERS.LRING] >= 0f)
+            {
+                fingerScript.LRingV = vals[(int)FINGERS.LRING];
+            }
+            if (vals[(int)FINGERS.LLITTLE] >= 0f)
+            {
+                fingerScript.LLittleV = vals[(int)FINGERS.LLITTLE];
             }
         }
-
-        if (fingers.Count > 0 && fingers[0].Item1 == FINGERS.RALL)
+        if (vals[(int)FINGERS.RALL] >= 0)
         {
-            fingerScript.RightFingers = fingers[0].Item2;
-            if (fingers[0].Item2 == 0)
-            {
-                fingerScript.RightFingers = 0.01f;
-            }
-            fingers.RemoveAt(0);
+            fingerScript.RThumbV = vals[(int)FINGERS.RALL];
+            fingerScript.RIndexV = vals[(int)FINGERS.RALL];
+            fingerScript.RMiddleV = vals[(int)FINGERS.RALL];
+            fingerScript.RRingV = vals[(int)FINGERS.RALL];
+            fingerScript.RLittleV = vals[(int)FINGERS.RALL];
         }
-        else if (fingers.Count > 0)
+        else
         {
             fingerScript.RightFingers = 0f;
-            while (fingers.Count > 0)
+            if (vals[(int)FINGERS.RTHUMB] >= 0f)
             {
-                switch (fingers[0].Item1)
-                {
-                    case FINGERS.RTHUMB:
-                        fingerScript.RThumbV = fingers[0].Item2;
-                        break;
-                    case FINGERS.RINDEX:
-                        fingerScript.RIndexV = fingers[0].Item2;
-                        break;
-                    case FINGERS.RMIDDLE:
-                        fingerScript.RMiddleV = fingers[0].Item2;
-                        break;
-                    case FINGERS.RRING:
-                        fingerScript.RRingV = fingers[0].Item2;
-                        break;
-                    case FINGERS.RLITTLE:
-                        fingerScript.RLittleV = fingers[0].Item2;
-                        break;
-
-                    default:
-                        Debug.Log("指の指定が変");
-                        break;
-                }
-                fingers.RemoveAt(0);
+                fingerScript.RThumbV = vals[(int)FINGERS.RTHUMB];
+            }
+            if (vals[(int)FINGERS.RINDEX] >= 0f)
+            {
+                fingerScript.RIndexV = vals[(int)FINGERS.RINDEX];
+            }
+            if (vals[(int)FINGERS.RMIDDLE] >= 0f)
+            {
+                fingerScript.RMiddleV = vals[(int)FINGERS.RMIDDLE];
+            }
+            if (vals[(int)FINGERS.RRING] >= 0f)
+            {
+                fingerScript.RRingV = vals[(int)FINGERS.RRING];
+            }
+            if (vals[(int)FINGERS.RLITTLE] >= 0f)
+            {
+                fingerScript.RLittleV = vals[(int)FINGERS.RLITTLE];
             }
         }
+    }
+
+    // 今の指の値と指示値の差の最大値を求めて返す
+    private float FindmaxDiff ()
+    {
+        float result = 0f;
+        float temp = fingerScript.FindCurrentDiff(FINGERS.LTHUMB, fingerScript.LThumbV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.LINDEX, fingerScript.LIndexV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.LMIDDLE, fingerScript.LMiddleV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.LRING, fingerScript.LRingV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.LLITTLE, fingerScript.LLittleV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.RTHUMB, fingerScript.RThumbV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.RINDEX, fingerScript.RIndexV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.RMIDDLE, fingerScript.RMiddleV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.RRING, fingerScript.RRingV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        temp = fingerScript.FindCurrentDiff(FINGERS.RLITTLE, fingerScript.RLittleV);
+        if (result < temp)
+        {
+            result = temp;
+        }
+        return result;
     }
 }

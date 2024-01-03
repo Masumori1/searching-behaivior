@@ -25,8 +25,8 @@ namespace BehaviorDesigner.Runtime.Tasks
         public GameObject perceptionObject;
         protected Character character;
 
-        protected float spring = 1.0f;
-        protected float damper = 1.0f;
+        protected float spring = 1f;
+        protected float damper = 1f;
         public float speed = 0.1f;
         protected float actionTime;
         protected float movingTime = 0;
@@ -139,7 +139,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     // モーションスタート
                     Debug.Log("Start " + FriendlyName);
                     dispActionScript.StartAction(FriendlyName);
-                    character.FingerController.Action(fingers);
+                    character.FingerController.Action(fingers, actionTime);
 
 
                     // 対象位置の調整
@@ -152,8 +152,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     if (action != null && character.Body != null)
                     {
                         // 設定された動作を実行する
-                        SubMovement subMoveMent = action.GetActionTarget().ActionWithBoneController
-                            (speed, character.Body, spring: spring, damper: damper, useOuterSpringDamper: false).Item1.Item1;
+                        SubMovement subMoveMent = action.GetActionTarget().ActionWithBoneController(speed, character.Body).Item1.Item1;
                         actionTime = Vector3.Distance(subMoveMent.p0, subMoveMent.p1) / speed;
                         nowStatus = STATUS.MOVING;
                         movingTime = 0;

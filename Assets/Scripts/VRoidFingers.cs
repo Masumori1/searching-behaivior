@@ -131,6 +131,10 @@ public class VRoidFingers : MonoBehaviour {
     };
 
     Dictionary<HumanBodyBones[], float> Fingers;
+    public Dictionary<HumanBodyBones[], float> GetFingers
+    {
+        get { return Fingers; }
+    }
 
     public float LThumbV = 0;
     public float LIndexV = 0;
@@ -417,7 +421,7 @@ public class VRoidFingers : MonoBehaviour {
 
     public void LoadPreset(string label) {
         foreach (var preset in presets) {
-            if (preset.label.Contains(" ") && preset.label == label || 
+            if (preset.label.Contains(" ") && preset.label == label ||
                 !preset.label.Contains(" ") && preset.label == Regex.Replace(label, " .*", "")) {
                 ratio = preset.ratio;
                 LThumbV = preset.LThumbV;
@@ -435,5 +439,42 @@ public class VRoidFingers : MonoBehaviour {
                 RightFingers = preset.RightFingers;
             }
         }
+    }
+
+    public float FindCurrentDiff (FingerController.FINGERS finger, float val)
+    {
+        switch (finger)
+        {
+            case FingerController.FINGERS.LTHUMB:
+                return Mathf.Abs(Fingers[LThumb] - val);
+
+            case FingerController.FINGERS.LINDEX:
+                return Mathf.Abs(Fingers[LIndex] - val);
+
+            case FingerController.FINGERS.LMIDDLE:
+                return Mathf.Abs(Fingers[LMiddle] - val);
+
+            case FingerController.FINGERS.LRING:
+                return Mathf.Abs(Fingers[LRing] - val);
+
+            case FingerController.FINGERS.LLITTLE:
+                return Mathf.Abs(Fingers[LLittle] - val);
+
+            case FingerController.FINGERS.RTHUMB:
+                return Mathf.Abs(Fingers[RThumb] - val);
+
+            case FingerController.FINGERS.RINDEX:
+                return Mathf.Abs(Fingers[RIndex] - val);
+
+            case FingerController.FINGERS.RMIDDLE:
+                return Mathf.Abs(Fingers[RMiddle] - val);
+
+            case FingerController.FINGERS.RRING:
+                return Mathf.Abs(Fingers[RRing] - val);
+
+            case FingerController.FINGERS.RLITTLE:
+                return Mathf.Abs(Fingers[RLittle] - val);
+        }
+        return -1f;
     }
 }

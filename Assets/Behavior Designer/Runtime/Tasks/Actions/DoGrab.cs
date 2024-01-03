@@ -47,7 +47,7 @@ namespace BehaviorDesigner.Runtime.Tasks
             grabController = this.gameObject.GetComponent<Character>().GrabController;
 
             grabMissFingers = new List<(FingerController.FINGERS, float)>();
-            grabMissFingers.Add((FingerController.FINGERS.RALL, 0f));
+            grabMissFingers.Add((FingerController.FINGERS.RALL, 0.4f));
         }
 
         public override TaskStatus OnUpdate()
@@ -72,7 +72,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                         return TaskStatus.Success;
                     }
                     SendActionFailureToParent();
-                    character.FingerController.Action(grabMissFingers);
+                    character.FingerController.Action(grabMissFingers, 0.3f);
                     OnFailure();
                     return TaskStatus.Failure;
                 }
