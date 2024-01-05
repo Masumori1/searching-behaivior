@@ -6,6 +6,7 @@ using VGent;
 [DefaultExecutionOrder(0)]
 public class KalmanFilter : MonoBehaviour
 {
+    private Character character;
     [SerializeField] private bool isUsing = true;   // falseの場合、フィルタを使わず正確な位置を記憶する
 
     private VisualSensor.VisualStruct[] Visual;
@@ -19,7 +20,8 @@ public class KalmanFilter : MonoBehaviour
     private const float beliefAddition = 0.1f;      // 動作の結果によって増える信念の強さ
     private const float beliefReduction = 0.2f;      // 動作の結果によって減る信念の強さ
 
-    private Character character;
+    [SerializeField] float fadeRate = 1f;
+
 
     private void Start()
     {
@@ -44,7 +46,7 @@ public class KalmanFilter : MonoBehaviour
             { 0f, 0.1f, 0f},
             { 0f, 0f, 0.2f}
         });
-        matQ *= 0.02f * 0.01f;
+        matQ *= 0.02f * 0.01f * fadeRate;
         matPs = new Matrix<float>[character.Memory.Memories.Count];
         for (int i = 0; i < matPs.Length; i++)
         {
