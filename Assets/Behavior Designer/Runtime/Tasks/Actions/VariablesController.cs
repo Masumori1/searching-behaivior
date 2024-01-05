@@ -38,9 +38,10 @@ namespace BehaviorDesigner.Runtime.Tasks
             {
                 if (grabbedObjs[i].grabbableDistance <= 0)
                 {
-                    grabbedObjs[i].grabbableDistance = 0.1f;
+                    grabbedObjs[i].grabbableDistance = 0.03f;
                 }
                 grabbedObjs[i].handleOffset = grabbedObjs[i].handle.position - grabbedObjs[i].gameObject.transform.position;
+                grabbedObjs[i].gameObject.GetComponent<GrabbedObject>().grabbableDistance = grabbedObjs[i].grabbableDistance;
             }
 
             rightHandSolid = character.Body[HumanBodyBones.RightHand].solid;

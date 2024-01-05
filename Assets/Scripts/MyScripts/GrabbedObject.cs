@@ -15,6 +15,8 @@ public class GrabbedObject : MonoBehaviour
     private bool jointed;
     [SerializeField] private float grabSuccessRate;
 
+    public float grabbableDistance = 0.03f;
+
     private void Start()
     {
         handleTransform = transform.Find("Handle").transform;
@@ -27,9 +29,9 @@ public class GrabbedObject : MonoBehaviour
 
     public bool Grabed()
     {
-        if (Vector3.Distance(handleTransform.position, rightHandTransform.position) > 0.05f)
+        if (Vector3.Distance(handleTransform.position, rightHandTransform.position) > grabbableDistance)
         {
-            Debug.Log(Vector3.Distance(handleTransform.position, rightHandTransform.position));
+            // Debug.Log(Vector3.Distance(handleTransform.position, rightHandTransform.position));
             return false;
         }
 
