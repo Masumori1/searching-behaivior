@@ -63,8 +63,8 @@ MonoBehaviour:
     rotation: {x: -0, y: -0, z: -0, w: 1.0000001}
     scale: {x: 1.0785494, y: 1.0785494, z: 1.0785494}
   relative:
-    position: {x: 0.0717457, y: 0.0073953904, z: 0.0945194}
-    rotation: {x: -0.528068, y: -0.46272674, z: -0.42837572, w: 0.5687904}
+    position: {x: 0.10542525, y: -0.019229895, z: 0.11552051}
+    rotation: {x: -0.35530117, y: -0.70370114, z: -0.50962824, w: 0.34473893}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-8452563183784881839
@@ -120,7 +120,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -130,8 +130,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.07197562, y: 0.0042957696, z: 0.09447569}
-    rotation: {x: -0.48935962, y: -0.41220987, z: -0.472111, w: 0.6064005}
+    position: {x: 0.1088967, y: -0.026376707, z: 0.1102447}
+    rotation: {x: -0.3077353, y: -0.67358774, z: -0.55042845, w: 0.38549608}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-5975957953848531629
@@ -234,7 +234,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   boneKeyPose:
     boneId: 0
     boneIdString: 
@@ -379,7 +379,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   boneKeyPose:
     boneId: 0
     boneIdString: 

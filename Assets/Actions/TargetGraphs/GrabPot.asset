@@ -53,7 +53,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 0
+  visualize: 1
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -63,8 +63,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.064192265, y: 0.12207091, z: -0.1180332}
-    rotation: {x: -0.6554041, y: -0.34489197, z: -0.3777955, w: 0.5556668}
+    position: {x: 0.06626852, y: 0.120915234, z: -0.08165562}
+    rotation: {x: -0.6093358, y: -0.3242537, z: -0.3037995, w: 0.6567156}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-8987118789639646654
@@ -711,8 +711,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.06707868, y: 0.122080326, z: -0.12022713}
-    rotation: {x: -0.6320237, y: -0.31338432, z: -0.3149998, w: 0.6349107}
+    position: {x: 0.05530335, y: 0.12201619, z: -0.10591675}
+    rotation: {x: -0.60933584, y: -0.32425374, z: -0.30379945, w: 0.6567156}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-3126193889625270974
@@ -768,7 +768,7 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 2
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -778,8 +778,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.06460964, y: 0.12027377, z: -0.112411335}
-    rotation: {x: -0.67833745, y: -0.28845415, z: -0.28381714, w: 0.6132703}
+    position: {x: 0.058987603, y: 0.11975819, z: -0.10814051}
+    rotation: {x: -0.6258819, y: -0.3157342, z: -0.32767844, w: 0.6334119}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &-1135752076896672003
@@ -844,9 +844,9 @@ MonoBehaviour:
       _dynamic: 0
   visualize: 0
   output: {x: 0, y: 0, z: 0}
-  x: 0.249
-  y: 0.9192
-  z: 0.361
+  x: 0.20206037
+  y: 0.9141538
+  z: 0.34916574
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -940,13 +940,13 @@ MonoBehaviour:
       _connectionType: 0
       _typeConstraint: 0
       _dynamic: 0
-  visualize: 1
+  visualize: 0
   output:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   pos: {x: 0, y: 0, z: 0}
-  rot: {x: 0, y: 0.0059399903, z: 0, w: 0.99998236}
+  rot: {x: 0, y: 0, z: 0, w: 1}
   scale: {x: 1, y: 1, z: 1}
 --- !u!114 &2832832414931584953
 MonoBehaviour:
@@ -1203,6 +1203,6 @@ MonoBehaviour:
       _dynamic: 0
   visualize: 1
   output: {x: 0, y: 0, z: 0}
-  x: 0.24899998
-  y: 0.924
-  z: 0.36100006
+  x: 0.202596
+  y: 0.90781826
+  z: 0.35081524

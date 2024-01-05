@@ -72,7 +72,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         protected float waitTime = 0;
 
         // 動作目標位置に与える標準的な誤差
-        private float actionNormalError = 0.01f;
+        private float actionNormalError = 0.005f;
 
         [SerializeField] protected List<(FingerController.FINGERS, float)> fingers = new List<(FingerController.FINGERS, float)>();
 
@@ -341,6 +341,7 @@ namespace BehaviorDesigner.Runtime.Tasks
         // 動作失敗時に行う処理、反射時には使わない
         protected void OnFailure ()
         {
+            Debug.Log("Failure : " + this.FriendlyName);
             // 動作対象があれば信念の弱める
             if (perceptionObject != null)
             {

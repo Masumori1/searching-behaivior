@@ -15,7 +15,7 @@ public class VisualSensor : MonoBehaviour
     [SerializeField] private UseVRMLookAtForVGentLookController vrmLookController;
 
     [SerializeField] private float viewingAngle = 30f;
-    [SerializeField] private float maxError = 0.03f;
+    [SerializeField] private float errorScale = 0.03f;
     public float ViewingAngle
     {
         get { return viewingAngle; }
@@ -68,7 +68,7 @@ public class VisualSensor : MonoBehaviour
             VisualStruct temp = FindVisualStruct(targetPos);
             temp.polar = FindPolar(memories[i].transform.position);
             // 求められた位置情報に誤差を与える
-            float e = maxError * (0.2f * temp.angle + 1) * temp.polar[0];
+            float e = errorScale * (0.2f * temp.angle + 1) * temp.polar[0];
             temp.polar = AddErrorForPolar(temp.polar, e);
 
             visualList[i] = temp;

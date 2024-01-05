@@ -60,7 +60,7 @@ public class FingerController : MonoBehaviour
         // 指示された値と今の値が一番違う指でも動作終了までに曲がりきるよう、ratioを調整する
         // 指の曲げ伸ばしが速すぎると違和感があるので、Clampで抑える
         fingerScript.ratio = Mathf.Clamp(FindmaxDiff() / actionTime, 0f, 0.2f);
-        Debug.Log("ratio: " + fingerScript.ratio);
+        // Debug.Log("ratio: " + fingerScript.ratio);
     }
 
     // それぞれの要素がFINGERSの各指と一致するような配列valsを引数とする

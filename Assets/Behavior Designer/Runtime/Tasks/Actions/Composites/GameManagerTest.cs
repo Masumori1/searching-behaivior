@@ -1,3 +1,6 @@
+using UnityEngine;
+using VGent;
+
 namespace BehaviorDesigner.Runtime.Tasks
 {
     [TaskDescription("The sequence task is similar to an \"and\" operation. It will return failure as soon as one of its child tasks return failure. " +
@@ -11,6 +14,9 @@ namespace BehaviorDesigner.Runtime.Tasks
         public bool changeCurrentChildIndex = false;
         // The task status of the last child ran.
         private TaskStatus executionStatus = TaskStatus.Inactive;
+        // 実験用
+        private float startTime;
+        private AttentionController attentionController;
 
         public override int CurrentChildIndex()
         {
@@ -21,15 +27,17 @@ namespace BehaviorDesigner.Runtime.Tasks
         {
             currentChildIndex = currentChildIndexTest;
             base.OnAwake();
+            Character character = (Character)this.Owner.GetVariable("Character").GetValue();
+            attentionController = character.AttentionController;
+        }
+        public override void OnStart()
+        {
+            base.OnStart();
+            startTime = Time.time;
         }
 
         public override bool CanExecute()
         {
-            // We can continue to execuate as long as we have children that haven't been executed and no child has returned failure.
-            // TODO
-            // 今は動作の成功、失敗に拘わらず次に進むけど、ここでどの子オブジェクトを実行するか決めたい
-            
-            // return currentChildIndex < children.Count && executionStatus != TaskStatus.Failure;
             return currentChildIndex < children.Count;
         }
 
@@ -49,16 +57,16 @@ namespace BehaviorDesigner.Runtime.Tasks
 
         public override void OnConditionalAbort(int childIndex)
         {
-            // Set the current child index to the index that caused the abort
             currentChildIndex = childIndex;
             executionStatus = TaskStatus.Inactive;
         }
 
         public override void OnEnd()
         {
-            // All of the children have run. Reset the variables back to their starting values.
             executionStatus = TaskStatus.Inactive;
             currentChildIndex = 0;
+            Debug.Log("ActionTime : " + (Time.time - startTime));
+            attentionController.LogAttentionResult();
         }
     }
 }
