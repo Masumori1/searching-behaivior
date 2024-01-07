@@ -67,6 +67,7 @@ public class AttentionController : MonoBehaviour
         }
 
         UpdateConditions();
+        GameObject currentTargetCopy = currentTarget;
 
         // 今見ている物が無い、もしくは確認している物が目を離して良ければ他に必要なものを見る
         if ((currentTarget == null) || ((currentTarget != null) && IfSufficient(currentTarget)))
@@ -97,16 +98,20 @@ public class AttentionController : MonoBehaviour
         // 他に見ないといけないものが無い場合はdefaultか今と同じものを見る
         if (currentTarget == null)
         {
-            if (defaultTarget == null)
-            {
-                currentTarget = lookController.target.gameObject;
-            }
-            else
+            if (defaultTarget != null)
             {
                 currentTarget = defaultTarget.gameObject;
             }
-            currentMentalTarget.transform.position = character.Memory.GetPos(currentTarget);
+            else if (lookController.target != null)
+            {
+                currentTarget = currentTargetCopy;
+            }
+            else
+            {
+                return;
+            }
         }
+        currentMentalTarget.transform.position = character.Memory.GetPos(currentTarget);
         lookController.target = currentMentalTarget;
     }
 
