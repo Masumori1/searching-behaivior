@@ -309,6 +309,11 @@ public class AttentionController : MonoBehaviour
 
     public void LogAttentionResult ()
     {
+        if (ifAttention)
+        {
+            Debug.Log("Attention count : " + attentionCount + ", Attention time : " + (attentionTimeSum + Time.time - attentionStartTime));
+            return;
+        }
         Debug.Log("Attention count : " + attentionCount + ", Attention time : " + attentionTimeSum);
     }
 }

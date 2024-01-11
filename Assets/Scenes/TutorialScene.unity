@@ -3252,8 +3252,8 @@ MonoBehaviour:
   phSceneBehaviour: {fileID: 1614931196}
   body: {fileID: 7962441013160689461}
   memory: {fileID: 724297176}
-  sensorErrorRate: 3
-  actionErrorRate: 0
+  sensorErrorRate: 1
+  actionErrorRate: 1
 --- !u!114 &724297175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3279,7 +3279,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92e4e36da2baa8c4aaf900d455e54967, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  memories: []
+  memories:
+  - isDrawing: 1
+    target: {fileID: 689224726}
+    gameObject: {fileID: 0}
+    transform: {fileID: 0}
+    phSolidBehaviour: {fileID: 0}
+    state: 0
+    memoryPos: {x: 0.094, y: 0.918, z: 0.352}
+    belief: 0.6
   defaultBelief: 0.6
 --- !u!114 &724297177
 MonoBehaviour:

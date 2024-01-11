@@ -133,7 +133,7 @@ public class KalmanFilter : MonoBehaviour
     // s—ñR‚ğ‹‚ß‚é
     private Matrix<float> FindMatR (VisualSensor.VisualStruct visual, TactileSensor.TactileStruct tactile)
     {
-        float scale = character.SensorErrorRate * 0.014f;
+        float scale = character.SensorErrorRate * 0.01f;
         if (visual.isVisual)
         {
             scale *= (0.2f * visual.angle + 1) * visual.polar[0];
@@ -154,7 +154,7 @@ public class KalmanFilter : MonoBehaviour
     {
         float result = 1f / (1f + (float)(matP.Diagonal().L2Norm()) * 100f);
         // M”O‚ª\•ª‚É‹­‚¢‚È‚ç‚P‚Æ‚·‚é‚±‚Æ‚ÅA0`1‚ª•Ô‚é‚æ‚¤‚É‚·‚é
-        if (result > 0.97f)
+        if (result > 0.95f)
         {
             result = 1f;
         }

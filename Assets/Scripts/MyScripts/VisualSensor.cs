@@ -89,7 +89,7 @@ public class VisualSensor : MonoBehaviour
 
     private Vector<float> AddErrorForPolar (VisualStruct visual,  bool tactile)
     {
-        float scale = character.SensorErrorRate * 0.005f;
+        float scale = character.SensorErrorRate * 0.01f;
         if (visual.isVisual)
         {
             scale *= (0.2f * visual.angle + 1) * visual.polar[0];
