@@ -42,9 +42,9 @@ public class KalmanFilter : MonoBehaviour
         });
         matR = Matrix<float>.Build.DenseOfArray(new float[,]
         {
-            { 0.2f, 0f, 0f},
-            { 0f, 0.1f, 0f},
-            { 0f, 0f, 0.2f}
+            { 1f, 0f, 0f},
+            { 0f, 1f, 0f},
+            { 0f, 0f, 2f}
         });
         matQ *= 0.02f * 0.01f * fadeRate;
         matPs = new Matrix<float>[character.Memory.Memories.Count];
@@ -69,8 +69,8 @@ public class KalmanFilter : MonoBehaviour
         }
 
         // ä¥äoèÓïÒÇéÛÇØéÊÇÈ
-        Visual = character.VisualSensor.FindVisualInfo();
         Tactile = character.TactileSensor.FindTactileInfo();
+        Visual = character.VisualSensor.FindVisualInfo(Tactile);
 
 
         for (int i = 0; i < matPs.Length; i++)
@@ -133,20 +133,20 @@ public class KalmanFilter : MonoBehaviour
     // çsóÒRÇãÅÇﬂÇÈ
     private Matrix<float> FindMatR (VisualSensor.VisualStruct visual, TactileSensor.TactileStruct tactile)
     {
-        float scale;
+        float scale = character.SensorErrorRate * 0.014f;
         if (visual.isVisual)
         {
-            scale = (0.2f * visual.angle + 1) * visual.polar[0] * visual.polar[0] * 0.03f;
+            scale *= (0.2f * visual.angle + 1) * visual.polar[0];
         }
         else if (tactile.isTactile)
         {
-            scale = 1f;
+            scale *= 1f;
         }
         else
         {
-            scale = 1e4f;
+            scale *= 1000f;
         }
-        return matR * scale * character.SensorErrorRate;
+        return matR * scale;
     }
 
     // ï™éUÇ©ÇÁêMîOÇÃã≠Ç≥ÇãÅÇﬂÇÈ

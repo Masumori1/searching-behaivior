@@ -15,7 +15,6 @@ public class VisualSensor : MonoBehaviour
     [SerializeField] private UseVRMLookAtForVGentLookController vrmLookController;
 
     [SerializeField] private float viewingAngle = 30f;
-    [SerializeField] private float errorScale = 0.03f;
     public float ViewingAngle
     {
         get { return viewingAngle; }
@@ -56,7 +55,7 @@ public class VisualSensor : MonoBehaviour
     }
 
     // 頭から記憶対象までと目の角度を視覚情報としてまとめて返す
-    public VisualStruct[] FindVisualInfo ()
+    public VisualStruct[] FindVisualInfo (TactileSensor.TactileStruct[] tactileInfos)
     {
         VisualStruct[] visualList = new VisualStruct[character.Memory.Memories.Count];
         List<Memory.MemoryStruct> memories = character.Memory.Memories;
@@ -68,8 +67,7 @@ public class VisualSensor : MonoBehaviour
             VisualStruct temp = FindVisualStruct(targetPos);
             temp.polar = FindPolar(memories[i].transform.position);
             // 求められた位置情報に誤差を与える
-            float e = errorScale * (0.2f * temp.angle + 1) * temp.polar[0];
-            temp.polar = AddErrorForPolar(temp.polar, e);
+            temp.polar = AddErrorForPolar(temp, tactileInfos[i].isTactile);
 
             visualList[i] = temp;
         }
@@ -89,13 +87,27 @@ public class VisualSensor : MonoBehaviour
         return result;
     }
 
-    private Vector<float> AddErrorForPolar (Vector<float> polar, float scale)
+    private Vector<float> AddErrorForPolar (VisualStruct visual,  bool tactile)
     {
+        float scale = character.SensorErrorRate * 0.005f;
+        if (visual.isVisual)
+        {
+            scale *= (0.2f * visual.angle + 1) * visual.polar[0];
+        }
+        else if (tactile)
+        {
+            scale *= 1f;
+        }
+        else
+        {
+            scale *= 10f;
+        }
         scale *= character.SensorErrorRate;
-        polar[0] += Random.Range(-scale, scale);
-        polar[1] += Random.Range(-scale, scale) * 0.1f;
-        polar[2] += Random.Range(-scale, scale) * 0.2f;
-        return polar;
+
+        visual.polar[0] += Random.Range(-scale, scale);
+        visual.polar[1] += Random.Range(-scale, scale);
+        visual.polar[2] += Random.Range(-scale, scale) * 2f;
+        return visual.polar;
     }
 
     // 与えられた推定位置から観測行列（数式上のH_k）を求める
