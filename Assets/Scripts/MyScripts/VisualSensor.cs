@@ -102,7 +102,6 @@ public class VisualSensor : MonoBehaviour
         {
             scale *= 10f;
         }
-        scale *= character.SensorErrorRate;
 
         visual.polar[0] += Random.Range(-scale, scale);
         visual.polar[1] += Random.Range(-scale, scale);
