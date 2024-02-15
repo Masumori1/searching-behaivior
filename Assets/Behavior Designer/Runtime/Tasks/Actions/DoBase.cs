@@ -137,7 +137,7 @@ namespace BehaviorDesigner.Runtime.Tasks
                     }
 
                     // モーションスタート
-                    Debug.Log("Start " + FriendlyName);
+                    // Debug.Log("Start " + FriendlyName);
                     dispActionScript.StartAction(FriendlyName);
                     character.FingerController.Action(fingers, actionTime);
 

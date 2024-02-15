@@ -63,7 +63,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.0281398, y: 0.049583733, z: -0.021236598}
+    position: {x: 0.04102543, y: 0.03550619, z: -0.02939852}
     rotation: {x: 0, y: -0.5409759, z: 0, w: 0.8410381}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
@@ -139,7 +139,7 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   pos: {x: 0, y: 0, z: 0}
-  rot: {x: 0, y: 0, z: 0, w: 1}
+  rot: {x: 0, y: -0.36202517, z: 0, w: 0.9321683}
   scale: {x: 1, y: 1, z: 1}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -224,8 +224,8 @@ MonoBehaviour:
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
   relative:
-    position: {x: 0.0281398, y: 0.049583733, z: -0.021236598}
-    rotation: {x: 0, y: -0.5409759, z: 0, w: 0.8410381}
+    position: {x: -0.19302708, y: 0.043923795, z: -0.007994772}
+    rotation: {x: 0.003969672, y: -0.8420659, z: -0.027872154, w: 0.5386394}
     scale: {x: 1, y: 1, z: 1}
   saveWorldPose: 0
 --- !u!114 &5044133604134204446
@@ -349,7 +349,7 @@ MonoBehaviour:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
-  springDamper: {x: 1, y: 1}
+  springDamper: {x: 10, y: 10}
   usePosition: 1
   useRotation: 1
   useSpringDamper: 1
@@ -416,9 +416,9 @@ MonoBehaviour:
       _dynamic: 0
   visualize: 1
   output: {x: 0, y: 0, z: 0}
-  x: -0.042907465
-  y: 1.0842696
-  z: 0.08080401
+  x: -0.07700162
+  y: 0.93036467
+  z: 0.3631563
 --- !u!114 &6860579057405959473
 MonoBehaviour:
   m_ObjectHideFlags: 0
