@@ -10,3 +10,6 @@
 	path = Assets/Libraries/SprUnity
 	url = https://github.com/Springhead/SprUnity.git
 	branch = develop
+[submodule "Assets/Libraries/BehaviorTree"]
+	path = Assets/Libraries/BehaviorTree
+	url = https://github.com/Riho-Taniguchi/BehaviorTree.git
