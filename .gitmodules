@@ -12,7 +12,7 @@
 	branch = develop
 [submodule "Assets/Libraries/BehaviorTree"]
 	path = Assets/Libraries/BehaviorTree
-	url = https://github.com/Riho-Taniguchi/BehaviorTree.git
+	url = https://github.com/VGentLab/BehaviorTree.git
 [submodule "Assets/Libraries/CharacterAI"]
 	path = Assets/Libraries/CharacterAI
-	url = https://github.com/Riho-Taniguchi/CharacterAI.git
+	url = https://github.com/VGentLab/CharacterAI.git
