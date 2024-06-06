@@ -1,10 +1,10 @@
 [submodule "Assets/Libraries/VGent"]
 	path = Assets/Libraries/VGent
-	url = https://github.com/haselab-net/VGent.git
+	url = https://github.com/VGentLab/VGent.git
 	branch = feature/taniguchi
 [submodule "Assets/Libraries/VGentCore"]
 	path = Assets/Libraries/VGentCore
-	url = https://github.com/haselab-net/VGentCore.git
+	url = https://github.com/VGentLab/VGentCore.git
 	branch = feature/taniguchi
 [submodule "Assets/Libraries/SprUnity"]
 	path = Assets/Libraries/SprUnity
