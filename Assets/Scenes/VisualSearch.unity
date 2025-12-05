@@ -2455,6 +2455,7 @@ GameObject:
   - component: {fileID: 724297184}
   - component: {fileID: 724297183}
   - component: {fileID: 724297177}
+  - component: {fileID: 724297182}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -2719,6 +2720,20 @@ MonoBehaviour:
   integralScale: 1
   attentionCount: 0
   attentionTimeSum: 0
+--- !u!114 &724297182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724297171}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a99c9c799ed86684b9095a8564a4e46f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isUsing: 0
+  fadeRate: 1
 --- !u!114 &724297183
 MonoBehaviour:
   m_ObjectHideFlags: 0
